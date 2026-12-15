@@ -8,7 +8,7 @@ type GalleryProps = {
   content: GallerySection;
 };
 
-/** Mosaic: the first photo is large, the rest fill a 2 by 2 grid beside it on desktop. */
+/** Mosaic: the first image is large, the rest fill a 2 by 2 grid beside it on desktop. */
 export function Gallery({ content }: GalleryProps) {
   return (
     <Section id="gallery" labelledBy="gallery-heading">
@@ -24,7 +24,7 @@ export function Gallery({ content }: GalleryProps) {
           const lead = index === 0;
           return (
             <li
-              key={image.src}
+              key={image.kind === "photo" ? image.src : image.description}
               className={cn(lead ? "col-span-2 lg:row-span-2" : "col-span-1")}
             >
               <Media

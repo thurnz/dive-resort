@@ -1,0 +1,66 @@
+/*
+ * Pirate Divers theme: modern pirate, dark. Values from docs/clients/pirate-divers/DESIGN.md §2 and §3.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="pirate-divers"]) {
+  color-scheme: dark;
+
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, system-ui,
+    sans-serif;
+  --display-tracking: 0;
+
+  --color-page: #121111; /* flag */
+  --color-band: #1a1817; /* hull */
+  --color-card: #211e1c; /* deck */
+  --color-media-fallback: #10262e; /* deep water */
+  --color-footer: #0b0a0a; /* powder */
+
+  --color-ink: #f3ede2; /* bone */
+  --color-ink-muted: #b3aa9d; /* driftwood */
+  --color-accent: #5ed0c9; /* shallows */
+
+  --color-media-ink: #f3ede2; /* bone */
+  --color-media-muted: #ddd5c8; /* sand */
+  --color-media-accent: #5ed0c9; /* shallows */
+
+  --color-glass-ink: #f3ede2;
+  --color-glass-muted: #d2cabd;
+
+  --color-control: #211e1c; /* deck */
+  --color-control-ink: #f3ede2;
+  --color-control-placeholder: #9a9184;
+
+  --color-action: #c8352b; /* jolly red */
+  --color-on-action: #ffffff; /* sailcloth */
+  --color-highlight: #f2c14e; /* doubloon */
+
+  --color-footer-ink: #f3ede2;
+  --color-footer-muted: #a79e91;
+  --color-footer-accent: #5ed0c9; /* shallows */
+  --color-footer-line: rgb(243 237 226 / 0.1);
+
+  --color-placeholder-1: #1c2a2d;
+  --color-placeholder-2: #1f2e30;
+  --color-placeholder-3: #233335;
+  --color-placeholder-label: #8fa9a8;
+
+  --color-scrim-hero: rgb(18 17 17 / 0.55);
+  --color-scrim-cta: rgb(18 17 17 / 0.65);
+  --color-glass-nav: rgb(18 17 17 / 0.6);
+  --color-glass-card: rgb(18 17 17 / 0.75);
+  --color-glass-form: rgb(18 17 17 / 0.85);
+
+  --color-line-subtle: rgb(243 237 226 / 0.08);
+  --color-line: rgb(243 237 226 / 0.1);
+  --color-line-glass: rgb(243 237 226 / 0.14);
+  --color-line-strong: rgb(243 237 226 / 0.2);
+  --color-line-button: rgb(243 237 226 / 0.35);
+
+  --color-heading-from: #ffffff; /* sailcloth */
+  --color-heading-to: #b3aa9d; /* driftwood */
+
+  /* Flat: no card shadow (DESIGN.md §6). */
+}

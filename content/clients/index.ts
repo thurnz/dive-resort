@@ -1,11 +1,13 @@
 import type { SiteContent } from "@/content/types";
 import { passionDive } from "./passion-dive";
+import { pirateDivers } from "./pirate-divers";
 import { talimPoint } from "./talim-point";
 
 /** Every client demo, keyed by URL slug. Add a client here and it gets /<slug> and its sub pages. */
 export const clients = {
   "talim-point": talimPoint,
   "passion-dive": passionDive,
+  "pirate-divers": pirateDivers,
 } satisfies Record<string, SiteContent>;
 
 export type ClientSlug = keyof typeof clients;

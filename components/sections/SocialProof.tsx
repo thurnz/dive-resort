@@ -10,6 +10,7 @@ type SocialProofProps = {
 
 export function SocialProof({ content }: SocialProofProps) {
   const hasStats = content.stats.length > 0;
+  const hasTestimonials = content.testimonials.length > 0;
 
   return (
     <Section id="reviews" labelledBy="reviews-heading">
@@ -36,20 +37,22 @@ export function SocialProof({ content }: SocialProofProps) {
         </dl>
       ) : null}
 
-      <ul
-        className={cn(
-          "grid gap-4 md:gap-6 lg:grid-cols-3",
-          hasStats
-            ? "mt-12 md:mt-16"
-            : content.headingVisible && "mt-8 md:mt-12",
-        )}
-      >
-        {content.testimonials.map((testimonial) => (
-          <li key={testimonial.name}>
-            <TestimonialCard testimonial={testimonial} />
-          </li>
-        ))}
-      </ul>
+      {hasTestimonials ? (
+        <ul
+          className={cn(
+            "grid gap-4 md:gap-6 lg:grid-cols-3",
+            hasStats
+              ? "mt-12 md:mt-16"
+              : content.headingVisible && "mt-8 md:mt-12",
+          )}
+        >
+          {content.testimonials.map((testimonial) => (
+            <li key={testimonial.name}>
+              <TestimonialCard testimonial={testimonial} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </Section>
   );
 }

@@ -6,10 +6,11 @@ Website demos for dive centers and resorts. Every client runs on the same compon
 |---|---|---|---|
 | Talim Point Dive Resort, Anilao | `/talim-point` | Sample, from a design mockup | Check availability |
 | Passion Dive, Mactan, Cebu | `/passion-dive` | From the client's public site | Plan your dive |
+| Pirate Divers, Grand Cayman | `/pirate-divers` | From the client's public site | Book your dive |
 
 `/` lists the demos. Everything is `noindex`.
 
-> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation.
+> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos.
 
 ## Stack
 
@@ -64,6 +65,8 @@ Each client gets a home page at `/<slug>` and placeholder sub pages at `/<slug>/
 | `/talim-point/diving`, `courses`, `stay`, `gallery`, `about`, `contact`, `privacy`, `terms` | Placeholder pages |
 | `/passion-dive` | Hero, services, tagline, why us, pricing, reviews, story, gallery, FAQ, inquiry CTA |
 | `/passion-dive/about`, `services-pricing`, `fun-diving`, `group-diving`, `island-hopping`, `contact`, `booking-policy`, `privacy` | Placeholder pages |
+| `/pirate-divers` | Hero, services, tagline, why us, stats, boats, gallery, FAQ, booking CTA |
+| `/pirate-divers/diving`, `training`, `first-aid`, `island-trips`, `boats`, `charters`, `about`, `contact`, `privacy` | Placeholder pages |
 
 ## Project structure
 
@@ -109,6 +112,7 @@ The routes, sub pages, icons and Open Graph image follow from the config.
 
 - [`DESIGN.md`](DESIGN.md) is Talim Point's visual spec; [`docs/design/mockup-home.png`](docs/design/mockup-home.png) is its source mockup. When they disagree, `DESIGN.md` wins.
 - [`docs/clients/passion-dive/DESIGN.md`](docs/clients/passion-dive/DESIGN.md) is Passion Dive's visual spec.
+- [`docs/clients/pirate-divers/DESIGN.md`](docs/clients/pirate-divers/DESIGN.md) is Pirate Divers' visual spec.
 - Components use semantic color tokens (`page`, `ink`, `accent`, `action`, …). Each DESIGN.md maps its palette to them; the values live in `app/globals.css` (defaults, Talim Point) and `app/themes/`.
 
 ## Contributing

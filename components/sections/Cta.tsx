@@ -1,5 +1,6 @@
 import {
   ChatCircleIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/ssr";
@@ -19,6 +20,7 @@ type CtaProps = {
 const secondaryIcons: Record<CtaSection["secondary"]["icon"], Icon> = {
   chat: ChatCircleIcon,
   whatsapp: WhatsappLogoIcon,
+  phone: PhoneIcon,
 };
 
 export function Cta({ content, clientSlug }: CtaProps) {

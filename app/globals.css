@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./themes/passion-dive.css";
+@import "./themes/pirate-divers.css";
 
 /*
  * Semantic color tokens. Components use these names only; each client theme maps them to its palette.
@@ -67,6 +68,8 @@
 
   /* Type (font variable set by next/font in layout.tsx) */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Display styles (heading-1, heading-2, heading-4, stat). Same as the body face unless a theme sets one. */
+  --font-display: var(--font-sans);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -87,20 +90,23 @@
 }
 
 @utility heading-1 {
+  font-family: var(--font-display);
   font-size: 3.75rem;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--display-tracking, -0.02em);
   text-wrap: balance;
 }
 @utility heading-2 {
+  font-family: var(--font-display);
   font-size: 3rem;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--display-tracking, -0.02em);
   text-wrap: balance;
 }
 @utility heading-4 {
+  font-family: var(--font-display);
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 600;
@@ -111,6 +117,7 @@
   font-weight: 600;
 }
 @utility stat {
+  font-family: var(--font-display);
   font-size: 3.75rem;
   line-height: 1;
   font-weight: 600;

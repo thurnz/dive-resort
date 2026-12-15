@@ -75,7 +75,16 @@ export type ServicesSection = {
 
 /** Phosphor icons available to feature items. Add a name here and in components/sections/Features.tsx together. */
 export type FeatureIcon =
-  "shield-check" | "waves" | "translate" | "receipt" | "boat" | "certificate";
+  | "shield-check"
+  | "waves"
+  | "translate"
+  | "receipt"
+  | "boat"
+  | "certificate"
+  | "users-three"
+  | "compass"
+  | "drop"
+  | "van";
 
 export type Feature = {
   icon: FeatureIcon;
@@ -151,8 +160,8 @@ export type GallerySection = {
   eyebrow: string;
   heading: string;
   intro: string;
-  /** Five photos fill the mosaic: the first is the large one. */
-  images: PhotoImage[];
+  /** Five images fill the mosaic: the first is the large one. Placeholders stand in until a photo is large enough. */
+  images: ImageSlot[];
 };
 
 export type FaqItem = {
@@ -244,7 +253,7 @@ export type CtaSection = {
   heading: string[];
   subline: string;
   guarantee: string;
-  secondary: Action & { icon: "chat" | "whatsapp" };
+  secondary: Action & { icon: "chat" | "whatsapp" | "phone" };
   image: ImageSlot;
   form: CtaFormContent;
 };

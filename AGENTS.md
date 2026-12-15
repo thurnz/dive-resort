@@ -30,9 +30,17 @@ clients:
     primary_action: Plan your dive
     content_status: client supplied            # from their public site, 2026-12-15
     pages: [about, services-pricing, fun-diving, group-diving, island-hopping, contact, booking-policy, privacy]  # placeholders
+  - slug: pirate-divers                        # /pirate-divers
+    status: mockup to code
+    design_spec: ./docs/clients/pirate-divers/DESIGN.md
+    design_source: http://www.piratediversgrandcayman.com/   # redesign of their live site (last updated 2014)
+    primary_action: Book your dive
+    content_status: client supplied            # from their public site, 2026-12-15
+    pages: [diving, training, first-aid, island-trips, boats, charters, about, contact, privacy]  # placeholders
 notes: >
   Talim Point prices, stats, names and reviews are sample content. Passion Dive
-  facts come from the client's public site; have them confirm before go live.
+  and Pirate Divers facts come from the clients' public sites; have them confirm
+  before go live. Pirate Divers' photos are 440px wide, so large slots are placeholders.
   Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```
 

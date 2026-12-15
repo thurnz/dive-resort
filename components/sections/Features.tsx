@@ -1,9 +1,13 @@
 import {
   BoatIcon,
   CertificateIcon,
+  CompassIcon,
+  DropIcon,
   ReceiptIcon,
   ShieldCheckIcon,
   TranslateIcon,
+  UsersThreeIcon,
+  VanIcon,
   WavesIcon,
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
@@ -22,6 +26,10 @@ const icons: Record<FeatureIcon, Icon> = {
   receipt: ReceiptIcon,
   boat: BoatIcon,
   certificate: CertificateIcon,
+  "users-three": UsersThreeIcon,
+  compass: CompassIcon,
+  drop: DropIcon,
+  van: VanIcon,
 };
 
 /** Reasons to choose the client: icon, title and a short proof line each. */
