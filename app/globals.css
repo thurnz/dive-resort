@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md §13. Edit DESIGN.md first, then mirror the change here. */
+@theme {
+  /* Color */
+  --color-abyss: #04121a;
+  --color-trench: #071e2a;
+  --color-surface: #0a1f2b;
+  --color-reef: #0a2a3a;
+  --color-seabed: #020b10;
+  --color-foam: #f2f7f8;
+  --color-foam-dim: rgb(242 247 248 / 0.3);
+  --color-mist: #c9dce2;
+  --color-tide: #9db4bd;
+  --color-lagoon: #5ee6e0;
+  --color-coral: #ff8a50;
+  --color-on-coral: #04121a;
+  --color-sun: #ffc46b;
+  --color-placeholder-1: #0f3446;
+  --color-placeholder-2: #12384a;
+  --color-placeholder-3: #163c4c;
+  --color-placeholder-label: #6f9aa8;
+
+  --color-scrim-hero: rgb(4 18 26 / 0.55);
+  --color-scrim-cta: rgb(4 18 26 / 0.6);
+  --color-glass-nav: rgb(4 18 26 / 0.45);
+  --color-glass-card: rgb(4 18 26 / 0.7);
+  --color-glass-form: rgb(4 18 26 / 0.75);
+
+  --color-line-subtle: rgb(255 255 255 / 0.08);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-glass: rgb(255 255 255 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-line-button: rgb(255 255 255 / 0.3);
+
+  /* Hero headline text gradient (DESIGN.md §3, "Hero headline treatment") */
+  --color-heading-from: #ffffff;
+  --color-heading-to: #9b9b9b;
+
+  /* Type (font variable set by next/font in layout.tsx) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-site: 1280px;
+  --container-hero: 680px; /* DESIGN.md §3: hero headline and subline */
+  --container-tagline: 960px; /* DESIGN.md §8: tagline statement */
+}
+
+@utility heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+}
+@utility heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility stat {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+}
+@utility title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility quote {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+@utility body-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility body {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility body-strong {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility body-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility label-strong {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@utility caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .heading-1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  .heading-2 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  .stat {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Keep anchor targets clear of the floating nav. */
+    scroll-padding-top: --spacing(24);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-abyss font-sans text-foam antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-lagoon;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Section reveal (DESIGN.md §11): rise 32px and fade in once.
+ * Set by components/ui/Reveal.tsx. Reduced motion: fade only.
+ */
+@utility reveal {
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: var(--ease-out-expo);
+
+  &[data-revealed="false"] {
+    opacity: 0;
+    transform: translateY(--spacing(8));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: opacity;
+    &[data-revealed="false"] {
+      transform: none;
+    }
+  }
+}
