@@ -1,0 +1,63 @@
+/*
+ * Passion Dive theme: bright tropical. Values from docs/clients/passion-dive/DESIGN.md §2.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="passion-dive"]) {
+  color-scheme: light;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #ffffff; /* shell */
+  --color-band: #f5efe3; /* sand */
+  --color-card: #ffffff; /* shell */
+  --color-media-fallback: #0e6f7d; /* lagoon deep */
+  --color-footer: #0b2545; /* trident */
+
+  --color-ink: #0b2545; /* trident */
+  --color-ink-muted: #4a5a70; /* slate */
+  --color-accent: #08788a; /* lagoon */
+
+  --color-media-ink: #ffffff;
+  --color-media-muted: #e6f4f7; /* spray */
+  --color-media-accent: #b5f1f6; /* shallows */
+
+  --color-glass-ink: #0b2545; /* trident */
+  --color-glass-muted: #3d4e64; /* slate deep */
+
+  --color-control: #ffffff;
+  --color-control-ink: #0b2545;
+  --color-control-placeholder: #5f6e82;
+
+  --color-action: #ffb020; /* mango */
+  --color-on-action: #0b2545; /* trident */
+  --color-highlight: #ffd166; /* sunlight */
+
+  --color-footer-ink: #ffffff;
+  --color-footer-muted: #b8c7da;
+  --color-footer-accent: #b5f1f6; /* shallows */
+  --color-footer-line: rgb(255 255 255 / 0.12);
+
+  --color-placeholder-1: #d6ecef;
+  --color-placeholder-2: #cde6ea;
+  --color-placeholder-3: #c3dfe4;
+  --color-placeholder-label: #2f5f68;
+
+  --color-scrim-hero: rgb(11 37 69 / 0.6);
+  --color-scrim-cta: rgb(11 37 69 / 0.65);
+  --color-glass-nav: rgb(255 255 255 / 0.85);
+  --color-glass-card: rgb(255 255 255 / 0.92);
+  --color-glass-form: rgb(255 255 255 / 0.97);
+
+  --color-line-subtle: rgb(11 37 69 / 0.08);
+  --color-line: rgb(11 37 69 / 0.12);
+  --color-line-glass: rgb(11 37 69 / 0.1);
+  --color-line-strong: rgb(11 37 69 / 0.22);
+  --color-line-button: rgb(255 255 255 / 0.6);
+
+  --color-heading-from: #ffffff;
+  --color-heading-to: #c4ecf2; /* shallows, lighter */
+
+  --elevation-card:
+    0 1px 2px rgb(11 37 69 / 0.06), 0 12px 32px rgb(11 37 69 / 0.08);
+}

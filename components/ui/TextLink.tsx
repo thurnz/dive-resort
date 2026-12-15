@@ -19,7 +19,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1 text-foam transition-colors duration-300 ease-out-expo hover:text-lagoon",
+        "inline-flex min-h-11 items-center gap-1 text-ink transition-colors duration-300 ease-out-expo hover:text-accent",
         size === "body" ? "body-strong" : "label-strong",
         className,
       )}

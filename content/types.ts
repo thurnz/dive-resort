@@ -1,6 +1,6 @@
-import type { Certification, DiverCount } from "@/lib/schemas";
+import type { Certification, DiverCount, InquiryInterest } from "@/lib/schemas";
 
-/** `sample` means every fact below is a placeholder until the client supplies it. */
+/** `sample` means facts are placeholders until the client supplies them. `client supplied` means they came from the client or their public site. */
 export type ContentStatus = "sample" | "client supplied";
 
 export type Action = {
@@ -8,26 +8,48 @@ export type Action = {
   href: string;
 };
 
+/* ------------------------------------------------------------------ Images */
+
 /** Tint for a neutral image placeholder (DESIGN.md §2, "Image placeholders"). */
 export type PlaceholderTone = "reef" | "1" | "2" | "3";
 
-export type ImageSlot = {
+export type PlaceholderImage = {
+  kind: "placeholder";
   /** Describes the photo that belongs here. Shown on the placeholder until a real asset arrives. */
   description: string;
   tone: PlaceholderTone;
 };
+
+/** Which part of the photo stays in frame when it is cropped. */
+export type ImageFocus = "center" | "top" | "bottom" | "left" | "right";
+
+export type PhotoImage = {
+  kind: "photo";
+  /** Path under /public, for example /clients/passion-dive/hero.webp */
+  src: string;
+  /** Empty string for decorative images. */
+  alt: string;
+  width: number;
+  height: number;
+  focus?: ImageFocus;
+};
+
+export type ImageSlot = PlaceholderImage | PhotoImage;
+
+/* ---------------------------------------------------------------- Sections */
 
 export type Hero = {
   eyebrow: string;
   /** One entry per line; break where the thought breaks. */
   headline: string[];
   subline: string;
-  rating: string;
+  /** Short proof line next to the primary action. Stars only when there is a real rating behind it. */
+  proof?: { text: string; stars: boolean };
   image: ImageSlot;
 };
 
 export type Tagline = {
-  /** Always shown in full foam. */
+  /** Always shown in full ink. */
   lead: string;
   /** Revealed word by word on scroll. */
   rest: string;
@@ -39,7 +61,7 @@ export type Service = {
   price: string;
   description: string;
   linkLabel: string;
-  /** Featured card shows the price line in `sun` with this tag in front of it. */
+  /** Featured card shows the price line in `highlight` with this tag in front of it. */
   featuredTag?: string;
   image: ImageSlot;
 };
@@ -51,6 +73,51 @@ export type ServicesSection = {
   items: Service[];
 };
 
+/** Phosphor icons available to feature items. Add a name here and in components/sections/Features.tsx together. */
+export type FeatureIcon =
+  "shield-check" | "waves" | "translate" | "receipt" | "boat" | "certificate";
+
+export type Feature = {
+  icon: FeatureIcon;
+  title: string;
+  body: string;
+};
+
+export type FeaturesSection = {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  items: Feature[];
+};
+
+export type PriceRow = {
+  label: string;
+  /** Second line under the label, for group size breaks or what changes the price. */
+  detail?: string;
+  price: string;
+  /** Small tag after the price, such as "Promo" or "per person". */
+  note?: string;
+};
+
+export type PriceGroup = {
+  title: string;
+  /** Who it is for, shown under the title. */
+  audience: string;
+  rows: PriceRow[];
+  /** What every price in the group includes. */
+  includes: string[];
+};
+
+export type PricingSection = {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  groups: PriceGroup[];
+  includesLabel: string;
+  footnotes: string[];
+  link: Action;
+};
+
 export type Stat = {
   value: string;
   label: string;
@@ -59,13 +126,15 @@ export type Stat = {
 export type Testimonial = {
   quote: string;
   name: string;
-  role: string;
-  city: string;
+  /** Joined with " · " under the name, for example role and city, or review source. */
+  details: string[];
 };
 
 export type SocialProofSection = {
-  /** Visually hidden heading so the section has an accessible name. */
+  eyebrow?: string;
   heading: string;
+  /** Hidden headings still give the section an accessible name. */
+  headingVisible: boolean;
   stats: Stat[];
   testimonials: Testimonial[];
 };
@@ -78,6 +147,14 @@ export type AboutSection = {
   image: ImageSlot;
 };
 
+export type GallerySection = {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  /** Five photos fill the mosaic: the first is the large one. */
+  images: PhotoImage[];
+};
+
 export type FaqItem = {
   question: string;
   answer: string;
@@ -88,12 +165,15 @@ export type FaqSection = {
   items: FaqItem[];
 };
 
+/* ------------------------------------------------------------------- Forms */
+
 export type Option<T extends string> = {
   value: T;
   label: string;
 };
 
 export type BookingFormContent = {
+  kind: "booking";
   title: string;
   labels: {
     arrival: string;
@@ -121,14 +201,68 @@ export type BookingFormContent = {
   successMessage: string;
 };
 
+export type InquiryFormContent = {
+  kind: "inquiry";
+  title: string;
+  labels: {
+    name: string;
+    email: string;
+    interest: string;
+    date: string;
+    party: string;
+    message: string;
+  };
+  /** Appended to the label of optional fields. */
+  optionalLabel: string;
+  placeholders: {
+    name: string;
+    email: string;
+    message: string;
+  };
+  interestPrompt: string;
+  interestOptions: Option<InquiryInterest>[];
+  partyOptions: Option<DiverCount>[];
+  submitLabel: string;
+  submittingLabel: string;
+  errors: {
+    name: string;
+    email: string;
+    interest: string;
+    date: string;
+    party: string;
+    message: string;
+    server: string;
+  };
+  successTitle: string;
+  /** `{name}` and `{email}` are replaced with what the guest entered. */
+  successMessage: string;
+};
+
+export type CtaFormContent = BookingFormContent | InquiryFormContent;
+
 export type CtaSection = {
   heading: string[];
   subline: string;
   guarantee: string;
-  secondary: Action;
+  secondary: Action & { icon: "chat" | "whatsapp" };
   image: ImageSlot;
-  form: BookingFormContent;
+  form: CtaFormContent;
 };
+
+/* ----------------------------------------------------------- Page assembly */
+
+/** Home page sections, rendered in the order the client config lists them. */
+export type HomeSection =
+  | { type: "hero"; content: Hero }
+  | { type: "tagline"; content: Tagline }
+  | { type: "services"; content: ServicesSection }
+  | { type: "features"; content: FeaturesSection }
+  | { type: "pricing"; content: PricingSection }
+  | { type: "socialProof"; content: SocialProofSection }
+  | { type: "about"; content: AboutSection }
+  | { type: "gallery"; content: GallerySection }
+  | { type: "faq"; content: FaqSection }
+  | { type: "cta"; content: CtaSection };
 
 export type FooterColumn = {
   heading: string;
@@ -142,8 +276,8 @@ export type FooterContent = {
   visit: {
     heading: string;
     address: string[];
-    phone: string;
-    email: string;
+    /** Phone, email and opening hours, one per line. */
+    contact: string[];
   };
   copyright: string;
   legal: Action[];
@@ -152,7 +286,6 @@ export type FooterContent = {
 };
 
 export type PlaceholderPageContent = {
-  path: string;
   title: string;
   description: string;
   eyebrow: string;
@@ -169,32 +302,37 @@ export type UiStrings = {
   notFound: PlaceholderPageContent;
 };
 
+/**
+ * Values for generated images (favicon, apple icon, Open Graph). ImageResponse can't read
+ * Tailwind classes, so the client's DESIGN.md colors are repeated here.
+ */
+export type BrandAssets = {
+  background: string;
+  foreground: string;
+  muted: string;
+  accent: string;
+  /** `waves` draws the Phosphor mark; `logo` embeds a file from /public. */
+  mark: { kind: "waves" } | { kind: "logo"; file: string };
+};
+
 export type SiteContent = {
+  /** URL segment and theme name: /<slug>, data-theme="<slug>". */
+  slug: string;
   status: ContentStatus;
   name: string;
   shortName: string;
   title: string;
   description: string;
+  /** Open Graph locale, for example en_PH. */
+  locale: string;
+  /** Nav logo image. Without one the nav shows the waves mark. */
+  logo?: { src: string; alt: string };
+  brand: BrandAssets;
   primaryAction: Action;
   nav: Action[];
   ui: UiStrings;
-  hero: Hero;
-  tagline: Tagline;
-  services: ServicesSection;
-  socialProof: SocialProofSection;
-  about: AboutSection;
-  faq: FaqSection;
-  cta: CtaSection;
+  home: HomeSection[];
   footer: FooterContent;
-  pages: Record<
-    | "diving"
-    | "courses"
-    | "stay"
-    | "gallery"
-    | "about"
-    | "contact"
-    | "privacy"
-    | "terms",
-    PlaceholderPageContent
-  >;
+  /** Placeholder sub pages, served at /<slug>/<key>. */
+  pages: Record<string, PlaceholderPageContent>;
 };

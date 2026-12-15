@@ -8,7 +8,7 @@ type FooterProps = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-tide transition-colors duration-300 ease-out-expo hover:text-lagoon";
+  "inline-flex min-h-11 items-center text-footer-muted transition-colors duration-300 ease-out-expo hover:text-footer-accent";
 
 type FooterLinksProps = {
   links: Action[];
@@ -27,17 +27,19 @@ function FooterLinks({ links, className }: FooterLinksProps) {
 
 export function Footer({ content }: FooterProps) {
   return (
-    <footer className="bg-seabed pt-16 pb-8">
+    <footer className="bg-footer pt-16 pb-8">
       <Container>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-2">
-            <p className="heading-6 text-foam">{content.brand}</p>
-            <p className="max-w-xs body-sm text-tide">{content.description}</p>
+            <p className="heading-6 text-footer-ink">{content.brand}</p>
+            <p className="max-w-xs body-sm text-footer-muted">
+              {content.description}
+            </p>
           </div>
 
           {content.columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h2 className="label-strong text-foam">{column.heading}</h2>
+              <h2 className="label-strong text-footer-ink">{column.heading}</h2>
               <ul className="mt-2">
                 <FooterLinks links={column.links} className="body-sm" />
               </ul>
@@ -45,8 +47,10 @@ export function Footer({ content }: FooterProps) {
           ))}
 
           <div>
-            <h2 className="label-strong text-foam">{content.visit.heading}</h2>
-            <address className="mt-3 flex flex-col gap-2 body-sm text-tide not-italic">
+            <h2 className="label-strong text-footer-ink">
+              {content.visit.heading}
+            </h2>
+            <address className="mt-3 flex flex-col gap-2 body-sm text-footer-muted not-italic">
               <span>
                 {content.visit.address.map((line) => (
                   <span key={line} className="block">
@@ -54,14 +58,15 @@ export function Footer({ content }: FooterProps) {
                   </span>
                 ))}
               </span>
-              <span>{content.visit.phone}</span>
-              <span>{content.visit.email}</span>
+              {content.visit.contact.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </address>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="caption text-tide">{content.copyright}</p>
+        <div className="mt-12 flex flex-col gap-4 border-t border-footer-line pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="caption text-footer-muted">{content.copyright}</p>
           <nav aria-label={content.legalLabel}>
             <ul className="flex flex-wrap gap-x-6">
               <FooterLinks

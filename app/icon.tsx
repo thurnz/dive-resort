@@ -1,24 +1,10 @@
-import { ImageResponse } from "next/og";
-import { brandColors, WavesMark } from "@/lib/brand";
+import { indexBrand } from "@/lib/brand";
+import { brandIcon } from "@/lib/brand-images";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+/** Favicon for the demo index. Client routes use app/[client]/icon.tsx. */
 export default function Icon() {
-  return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: brandColors.abyss,
-        borderRadius: 8,
-      }}
-    >
-      <WavesMark size={26} />
-    </div>,
-    size,
-  );
+  return brandIcon(indexBrand, 32, { radius: 8 });
 }

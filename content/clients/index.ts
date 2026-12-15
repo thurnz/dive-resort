@@ -1,0 +1,32 @@
+import type { SiteContent } from "@/content/types";
+import { passionDive } from "./passion-dive";
+import { talimPoint } from "./talim-point";
+
+/** Every client demo, keyed by URL slug. Add a client here and it gets /<slug> and its sub pages. */
+export const clients = {
+  "talim-point": talimPoint,
+  "passion-dive": passionDive,
+} satisfies Record<string, SiteContent>;
+
+export type ClientSlug = keyof typeof clients;
+
+export const clientSlugs = Object.keys(clients) as ClientSlug[];
+
+function isClientSlug(slug: string): slug is ClientSlug {
+  return slug in clients;
+}
+
+export function getClient(slug: string): SiteContent | undefined {
+  return isClientSlug(slug) ? clients[slug] : undefined;
+}
+
+/** First section of a given type on the client's home page. */
+export function findHomeSection<T extends SiteContent["home"][number]["type"]>(
+  site: SiteContent,
+  type: T,
+) {
+  return site.home.find(
+    (section): section is Extract<SiteContent["home"][number], { type: T }> =>
+      section.type === type,
+  );
+}

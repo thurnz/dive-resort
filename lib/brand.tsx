@@ -1,31 +1,55 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { BrandAssets } from "@/content/types";
+
 /**
- * Shared pieces for generated images (favicon, apple icon, Open Graph).
- * ImageResponse can't read Tailwind classes, so token values are mirrored here from DESIGN.md §2.
+ * Shared pieces for generated images (favicons, apple icons, Open Graph).
+ * ImageResponse can't read Tailwind classes, so each client's colors live in its
+ * config (`brand`). The demo index uses these neutral defaults.
  */
-export const brandColors = {
-  abyss: "#04121A",
-  foam: "#F2F7F8",
-  mist: "#C9DCE2",
-  lagoon: "#5EE6E0",
-} as const;
+export const indexBrand: BrandAssets = {
+  background: "#04121A",
+  foreground: "#F2F7F8",
+  muted: "#C9DCE2",
+  accent: "#5EE6E0",
+  mark: { kind: "waves" },
+};
 
 /** Phosphor "Waves", Regular weight. */
 const WAVES_PATH =
   "M222.16,177.25a8,8,0,0,1-1,11.25c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.64-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.28,70.32-16.92,96.93-2.48,25.35,13.75,47.24,25.63,79.07-.74A8,8,0,0,1,222.16,177.25Zm-11.27-57c-31.83,26.38-53.72,14.5-79.07.74-26.61-14.43-56.76-30.79-96.93,2.49a8,8,0,0,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.19,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31ZM45.11,79.8c31.83-26.37,53.72-14.49,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.12,47-19.5a8,8,0,1,0-10.22-12.31c-31.83,26.38-53.72,14.5-79.07.74C105.21,50.58,75.06,34.22,34.89,67.5A8,8,0,1,0,45.11,79.8Z";
 
-type WavesMarkProps = {
+type BrandMarkProps = {
+  brand: BrandAssets;
   size: number;
+  /** Data URI of the logo file, from loadLogo(). Required when the mark is a logo. */
+  logoSrc?: string;
 };
 
-export function WavesMark({ size }: WavesMarkProps) {
+export function BrandMark({ brand, size, logoSrc }: BrandMarkProps) {
+  if (brand.mark.kind === "logo" && logoSrc) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> only.
+      <img
+        src={logoSrc}
+        width={size}
+        height={size}
+        alt=""
+        style={{ borderRadius: size / 2 }}
+      />
+    );
+  }
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 256 256"
-      fill={brandColors.lagoon}
-    >
+    <svg width={size} height={size} viewBox="0 0 256 256" fill={brand.accent}>
       <path d={WAVES_PATH} />
     </svg>
   );
+}
+
+/** Reads a logo from /public as a data URI for ImageResponse. */
+export async function loadLogo(brand: BrandAssets) {
+  if (brand.mark.kind !== "logo") return undefined;
+  const file = await readFile(join(process.cwd(), "public", brand.mark.file));
+  const type = brand.mark.file.endsWith(".png") ? "image/png" : "image/jpeg";
+  return `data:${type};base64,${file.toString("base64")}`;
 }

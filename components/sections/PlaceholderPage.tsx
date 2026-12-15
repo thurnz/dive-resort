@@ -7,6 +7,7 @@ import { TextLink } from "@/components/ui/TextLink";
 type PlaceholderPageProps = {
   content: PlaceholderPageContent;
   primaryAction: Action;
+  homeHref: string;
   homeLabel: string;
 };
 
@@ -14,6 +15,7 @@ type PlaceholderPageProps = {
 export function PlaceholderPage({
   content,
   primaryAction,
+  homeHref,
   homeLabel,
 }: PlaceholderPageProps) {
   return (
@@ -22,13 +24,13 @@ export function PlaceholderPage({
       labelledBy="page-heading"
     >
       <Eyebrow text={content.eyebrow} />
-      <h1 id="page-heading" className="max-w-tagline heading-1 text-foam">
+      <h1 id="page-heading" className="max-w-tagline heading-1 text-ink">
         {content.heading}
       </h1>
-      <p className="mt-6 max-w-hero body-lg text-tide">{content.body}</p>
+      <p className="mt-6 max-w-hero body-lg text-ink-muted">{content.body}</p>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         <ButtonLink href={primaryAction.href}>{primaryAction.label}</ButtonLink>
-        <TextLink href="/" label={homeLabel} />
+        <TextLink href={homeHref} label={homeLabel} />
       </div>
     </Section>
   );

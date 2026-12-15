@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { PlaceholderPage } from "@/components/sections/PlaceholderPage";
-import { site } from "@/content/site";
+import { demoIndex } from "@/content/demos";
 
 export const metadata: Metadata = {
-  title: site.ui.notFound.title,
-  description: site.ui.notFound.description,
+  title: demoIndex.notFound.title,
+  description: demoIndex.notFound.description,
 };
 
+/** 404 for URLs outside any client, such as /unknown-client. Client 404s: app/[client]/not-found.tsx. */
 export default function NotFound() {
   return (
-    <PlaceholderPage
-      content={site.ui.notFound}
-      primaryAction={site.primaryAction}
-      homeLabel={site.ui.homeLink}
-    />
+    <>
+      <SkipLink label={demoIndex.skipLink} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <PlaceholderPage
+          content={demoIndex.notFound}
+          primaryAction={{ label: demoIndex.homeLabel, href: "/" }}
+          homeHref="/"
+          homeLabel={demoIndex.homeLabel}
+        />
+      </main>
+    </>
   );
 }

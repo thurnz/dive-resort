@@ -47,7 +47,7 @@ export function MobileMenu({
         aria-controls={PANEL_ID}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
-        className="relative inline-flex size-11 items-center justify-center rounded-full text-foam transition-colors duration-300 ease-out-expo hover:text-lagoon"
+        className="relative inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-300 ease-out-expo hover:text-accent"
       >
         <span
           aria-hidden="true"
@@ -69,7 +69,7 @@ export function MobileMenu({
         id={PANEL_ID}
         inert={!open}
         className={cn(
-          "fixed inset-0 -z-20 flex h-dvh flex-col justify-center bg-abyss/95 px-6 backdrop-blur-xl transition-opacity duration-300 ease-out-expo",
+          "fixed inset-0 -z-20 flex h-dvh flex-col justify-center bg-page/95 px-6 backdrop-blur-xl transition-opacity duration-300 ease-out-expo",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -94,8 +94,8 @@ export function MobileMenu({
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "inline-flex min-h-11 items-center heading-4 text-foam transition-colors duration-300 ease-out-expo",
-                    !current && "hover:text-lagoon",
+                    "inline-flex min-h-11 items-center heading-4 text-ink transition-colors duration-300 ease-out-expo",
+                    !current && "hover:text-accent",
                   )}
                 >
                   {link.label}

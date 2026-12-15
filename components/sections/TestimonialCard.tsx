@@ -6,8 +6,8 @@ type TestimonialCardProps = {
 
 export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   return (
-    <figure className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-line-subtle bg-surface p-8">
-      <blockquote className="quote text-foam">
+    <figure className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-line-subtle bg-card p-8 elevation-card">
+      <blockquote className="quote text-ink">
         <p>&quot;{testimonial.quote}&quot;</p>
       </blockquote>
       <figcaption className="flex items-center gap-3">
@@ -17,9 +17,9 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
           className="size-10 shrink-0 rounded-full bg-placeholder-2"
         />
         <span className="flex flex-col">
-          <span className="label-strong text-foam">{testimonial.name}</span>
-          <span className="caption text-tide">
-            {testimonial.role} · {testimonial.city}
+          <span className="label-strong text-ink">{testimonial.name}</span>
+          <span className="caption text-ink-muted">
+            {testimonial.details.join(" · ")}
           </span>
         </span>
       </figcaption>

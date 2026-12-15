@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 
-type SectionTone = "abyss" | "trench";
+type SectionTone = "page" | "band";
 
 type SectionProps = {
   id?: string;
@@ -14,15 +14,15 @@ type SectionProps = {
 };
 
 const tones: Record<SectionTone, string> = {
-  abyss: "bg-abyss",
-  trench: "bg-trench",
+  page: "bg-page",
+  band: "bg-band",
 };
 
 /** Vertical rhythm (96px desktop, 64px phone), container and the one time reveal on scroll. */
 export function Section({
   id,
   labelledBy,
-  tone = "abyss",
+  tone = "page",
   className,
   children,
 }: SectionProps) {

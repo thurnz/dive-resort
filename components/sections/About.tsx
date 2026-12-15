@@ -1,6 +1,6 @@
 import type { AboutSection } from "@/content/types";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { Media } from "@/components/ui/Media";
 import { Section } from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 
@@ -10,20 +10,21 @@ type AboutProps = {
 
 export function About({ content }: AboutProps) {
   return (
-    <Section id="about" labelledBy="about-heading" tone="trench">
+    <Section id="about" labelledBy="about-heading" tone="band">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-        <ImagePlaceholder
+        <Media
           image={content.image}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           className="aspect-5/4 rounded-3xl"
         />
         <div>
           <Eyebrow text={content.eyebrow} />
-          <h2 id="about-heading" className="heading-2 text-foam">
+          <h2 id="about-heading" className="heading-2 text-ink">
             {content.heading}
           </h2>
           <div className="mt-6 flex flex-col gap-4">
             {content.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="body text-tide">
+              <p key={paragraph} className="body text-ink-muted">
                 {paragraph}
               </p>
             ))}

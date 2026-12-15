@@ -1,13 +1,13 @@
-import type { ImageSlot, PlaceholderTone } from "@/content/types";
+import type { PlaceholderImage, PlaceholderTone } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 type ImagePlaceholderProps = {
-  image: ImageSlot;
+  image: PlaceholderImage;
   className?: string;
 };
 
 const tones: Record<PlaceholderTone, string> = {
-  reef: "bg-reef",
+  reef: "bg-media-fallback",
   "1": "bg-placeholder-1",
   "2": "bg-placeholder-2",
   "3": "bg-placeholder-3",
@@ -15,7 +15,7 @@ const tones: Record<PlaceholderTone, string> = {
 
 /**
  * Neutral block standing in for a photo (DESIGN.md §2, "Image placeholders").
- * TODO(asset): replace each placeholder with a client photo via next/image (alt, sizes, fill).
+ * TODO(asset): give the image slot a client photo (kind: "photo") and Media renders it instead.
  */
 export function ImagePlaceholder({ image, className }: ImagePlaceholderProps) {
   return (

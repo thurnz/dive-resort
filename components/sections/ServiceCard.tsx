@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Service } from "@/content/types";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { Media } from "@/components/ui/Media";
 import { cn } from "@/lib/utils";
 
 type ServiceCardProps = {
@@ -14,21 +14,24 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <Link
       href={service.href}
-      className="group relative isolate flex min-h-130 flex-col justify-end overflow-hidden rounded-3xl"
+      className="group relative isolate flex min-h-130 flex-col justify-end overflow-hidden rounded-3xl elevation-card"
     >
-      <ImagePlaceholder
+      <Media
         image={service.image}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
         className="absolute inset-0 -z-10 pb-56 transition-transform duration-500 ease-out-expo group-hover:scale-104 motion-reduce:group-hover:scale-100"
       />
       <div className="m-2 flex flex-col gap-2 rounded-2xl border border-line-glass bg-glass-card p-6 backdrop-blur-md">
-        <p className={cn("caption", featured ? "text-sun" : "text-lagoon")}>
+        <p
+          className={cn("caption", featured ? "text-highlight" : "text-accent")}
+        >
           {service.featuredTag
             ? `${service.featuredTag} · ${service.price}`
             : service.price}
         </p>
-        <h3 className="heading-4 text-foam">{service.title}</h3>
-        <p className="body-sm text-mist">{service.description}</p>
-        <p className="mt-1 label-strong text-foam transition-colors duration-300 ease-out-expo group-hover:text-lagoon">
+        <h3 className="heading-4 text-glass-ink">{service.title}</h3>
+        <p className="body-sm text-glass-muted">{service.description}</p>
+        <p className="mt-1 label-strong text-glass-ink transition-colors duration-300 ease-out-expo group-hover:text-accent">
           {service.linkLabel} <span aria-hidden="true">→</span>
         </p>
       </div>

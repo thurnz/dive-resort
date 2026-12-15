@@ -1,4 +1,4 @@
-import type { Action } from "@/content/types";
+import type { Action, SiteContent } from "@/content/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -6,6 +6,8 @@ import { NavLinks } from "./NavLinks";
 
 type NavProps = {
   name: string;
+  homeHref: string;
+  logo?: SiteContent["logo"];
   label: string;
   links: Action[];
   primaryAction: Action;
@@ -20,6 +22,8 @@ type NavProps = {
  */
 export function Nav({
   name,
+  homeHref,
+  logo,
   label,
   links,
   primaryAction,
@@ -37,7 +41,7 @@ export function Nav({
           className="absolute inset-0 -z-10 rounded-full border border-line-glass bg-glass-nav backdrop-blur-lg"
         />
         <div className="mr-2 lg:mr-0">
-          <Logo name={name} />
+          <Logo name={name} href={homeHref} image={logo} />
         </div>
         <NavLinks links={links} className="hidden lg:flex" />
         <ButtonLink href={primaryAction.href} variant="nav">

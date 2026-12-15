@@ -10,25 +10,30 @@ This file covers **how to build**. Visual decisions (colors, typography, spacing
 ## 0. Project context (edit per project)
 
 ```yaml
-project_name: Talim Point Dive Resort (demo)
-project_type: marketing site / prospect demo   # marketing site | prospect demo | web app
-status: mockup to code                         # mockup to code | active | maintenance
-design_spec: ./DESIGN.md
-design_source: ./docs/design/                  # mockup files (exported from the Claude design canvas)
-primary_action: Check availability             # the one action every page drives toward
+project_name: Dive center demos
+project_type: prospect demo                    # marketing site | prospect demo | web app
+mode: multi-site                               # see §4 "Multi-site mode"
 indexing: noindex                              # noindex for demos, index for live sites
-pages:
-  - /            # Home: hero, tagline, services, social proof, about, FAQ, CTA, footer
-  - /diving      # placeholder
-  - /courses     # placeholder
-  - /stay        # placeholder
-  - /gallery     # placeholder
-  - /about       # placeholder
-  - /contact     # placeholder
-content_status: sample                         # sample | client supplied
+index_page: /                                  # internal list of client demos
+clients:
+  - slug: talim-point                          # /talim-point
+    status: mockup to code                     # mockup to code | active | maintenance
+    design_spec: ./DESIGN.md
+    design_source: ./docs/design/              # mockup exported from the Claude design canvas
+    primary_action: Check availability         # the one action every page drives toward
+    content_status: sample                     # sample | client supplied
+    pages: [diving, courses, stay, gallery, about, contact, privacy, terms]  # placeholders
+  - slug: passion-dive                         # /passion-dive
+    status: mockup to code
+    design_spec: ./docs/clients/passion-dive/DESIGN.md
+    design_source: https://www.passiondivecenter.com/   # redesign of their live site
+    primary_action: Plan your dive
+    content_status: client supplied            # from their public site, 2026-12-15
+    pages: [about, services-pricing, fun-diving, group-diving, island-hopping, contact, booking-policy, privacy]  # placeholders
 notes: >
-  All prices, stats, names and reviews are sample content. Replace them with
-  client supplied facts before anything goes live.
+  Talim Point prices, stats, names and reviews are sample content. Passion Dive
+  facts come from the client's public site; have them confirm before go live.
+  Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```
 
 ---

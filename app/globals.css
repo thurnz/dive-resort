@@ -1,21 +1,49 @@
 @import "tailwindcss";
+@import "./themes/passion-dive.css";
 
-/* Tokens from DESIGN.md §13. Edit DESIGN.md first, then mirror the change here. */
+/*
+ * Semantic color tokens. Components use these names only; each client theme maps them to its palette.
+ * Defaults below are the Talim Point theme: values from DESIGN.md §13, palette names in the comments.
+ * Other themes override the same variables in app/themes/<client>.css. Edit the client's DESIGN.md first.
+ */
 @theme {
-  /* Color */
-  --color-abyss: #04121a;
-  --color-trench: #071e2a;
-  --color-surface: #0a1f2b;
-  --color-reef: #0a2a3a;
-  --color-seabed: #020b10;
-  --color-foam: #f2f7f8;
-  --color-foam-dim: rgb(242 247 248 / 0.3);
-  --color-mist: #c9dce2;
-  --color-tide: #9db4bd;
-  --color-lagoon: #5ee6e0;
-  --color-coral: #ff8a50;
-  --color-on-coral: #04121a;
-  --color-sun: #ffc46b;
+  /* Solid surfaces */
+  --color-page: #04121a; /* abyss */
+  --color-band: #071e2a; /* trench */
+  --color-card: #0a1f2b; /* surface */
+  --color-media-fallback: #0a2a3a; /* reef: behind hero and CTA photos */
+  --color-footer: #020b10; /* seabed */
+
+  /* Text on solid surfaces */
+  --color-ink: #f2f7f8; /* foam */
+  --color-ink-muted: #9db4bd; /* tide */
+  --color-accent: #5ee6e0; /* lagoon: eyebrows, links, focus ring, prices */
+
+  /* Text on photos (behind a scrim) */
+  --color-media-ink: #f2f7f8; /* foam */
+  --color-media-muted: #c9dce2; /* mist */
+  --color-media-accent: #5ee6e0; /* lagoon */
+
+  /* Text on glass panels (service card caption, booking form) */
+  --color-glass-ink: #f2f7f8; /* foam */
+  --color-glass-muted: #c9dce2; /* mist */
+
+  /* Form controls */
+  --color-control: #0a1f2b; /* surface */
+  --color-control-ink: #f2f7f8; /* foam */
+  --color-control-placeholder: #9db4bd; /* tide */
+
+  /* Primary action */
+  --color-action: #ff8a50; /* coral */
+  --color-on-action: #04121a; /* abyss */
+  --color-highlight: #ffc46b; /* sun */
+
+  /* Footer */
+  --color-footer-ink: #f2f7f8; /* foam */
+  --color-footer-muted: #9db4bd; /* tide */
+  --color-footer-accent: #5ee6e0; /* lagoon */
+  --color-footer-line: rgb(255 255 255 / 0.1);
+
   --color-placeholder-1: #0f3446;
   --color-placeholder-2: #12384a;
   --color-placeholder-3: #163c4c;
@@ -47,6 +75,15 @@
   --container-site: 1280px;
   --container-hero: 680px; /* DESIGN.md §3: hero headline and subline */
   --container-tagline: 960px; /* DESIGN.md §8: tagline statement */
+}
+
+/*
+ * Card elevation. A plain variable rather than a --shadow-* theme token, because Tailwind
+ * inlines shadow theme values at build time and a theme could not override them.
+ * Talim is flat (none); light themes set --elevation-card.
+ */
+@utility elevation-card {
+  box-shadow: var(--elevation-card, none);
 }
 
 @utility heading-1 {
@@ -174,11 +211,11 @@
   }
 
   body {
-    @apply bg-abyss font-sans text-foam antialiased;
+    @apply bg-page font-sans text-ink antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-lagoon;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 
   summary::-webkit-details-marker {

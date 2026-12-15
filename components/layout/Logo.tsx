@@ -1,17 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 import { WavesIcon } from "@phosphor-icons/react/ssr";
+import type { SiteContent } from "@/content/types";
 
 type LogoProps = {
   name: string;
+  href: string;
+  /** Client logo file; without one the waves mark is shown. */
+  image?: SiteContent["logo"];
 };
 
-export function Logo({ name }: LogoProps) {
+export function Logo({ name, href, image }: LogoProps) {
   return (
     <Link
-      href="/"
-      className="inline-flex min-h-11 items-center gap-2 body-strong whitespace-nowrap text-foam"
+      href={href}
+      className="inline-flex min-h-11 items-center gap-2 body-strong whitespace-nowrap text-ink"
     >
-      <WavesIcon size={20} className="text-lagoon" aria-hidden="true" />
+      {image ? (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={32}
+          height={32}
+          className="size-8 rounded-full"
+        />
+      ) : (
+        <WavesIcon size={20} className="text-accent" aria-hidden="true" />
+      )}
       {name}
     </Link>
   );

@@ -1,35 +1,44 @@
 "use client";
 
 import { useActionState } from "react";
-import { requestAvailability } from "@/app/actions";
 import type { BookingFormContent } from "@/content/types";
-import { Button } from "@/components/ui/Button";
-import type { BookingState } from "@/lib/schemas";
+import {
+  bookingFields,
+  parseBooking,
+  type BookingField,
+  type FormState,
+} from "@/lib/schemas";
 import { FormField } from "./FormField";
-import { useBookingValidation } from "./useBookingValidation";
+import { FormSubmit } from "./FormSubmit";
+import { FormSuccess } from "./FormSuccess";
+import { useFormValidation } from "./useFormValidation";
+
+type BookingState = FormState<BookingField>;
 
 type BookingFormProps = {
   content: BookingFormContent;
+  /** Server action bound to the client slug (see Cta.tsx). */
+  action: (state: BookingState, formData: FormData) => Promise<BookingState>;
 };
 
 const initialState: BookingState = { status: "idle" };
 
-export function BookingForm({ content }: BookingFormProps) {
-  const [state, formAction, pending] = useActionState(
-    requestAvailability,
-    initialState,
-  );
-  const { errors, handleSubmit, handleChange, fieldProps } =
-    useBookingValidation(state.status === "error" ? state.fieldErrors : {});
+/** Talim Point: dates, divers, certification and email. */
+export function BookingForm({ content, action }: BookingFormProps) {
+  const [state, formAction, pending] = useActionState(action, initialState);
+  const { errors, handleSubmit, handleChange, fieldProps } = useFormValidation({
+    fields: bookingFields,
+    parse: (formData) => parseBooking(formData, content.errors),
+    idPrefix: "booking",
+    serverErrors: state.status === "error" ? state.fieldErrors : {},
+  });
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex flex-col gap-2">
-        <h3 className="heading-6 text-foam">{content.successTitle}</h3>
-        <p className="body text-mist">
-          {content.successMessage.replace("{email}", state.email)}
-        </p>
-      </div>
+      <FormSuccess
+        title={content.successTitle}
+        message={content.successMessage.replace("{email}", state.email)}
+      />
     );
   }
 
@@ -44,7 +53,7 @@ export function BookingForm({ content }: BookingFormProps) {
       aria-labelledby="booking-title"
       className="flex flex-col gap-4"
     >
-      <h3 id="booking-title" className="heading-6 text-foam">
+      <h3 id="booking-title" className="heading-6 text-glass-ink">
         {content.title}
       </h3>
 
@@ -129,20 +138,12 @@ export function BookingForm({ content }: BookingFormProps) {
         />
       </FormField>
 
-      {formError ? (
-        <p role="alert" className="body-sm text-foam">
-          {formError}
-        </p>
-      ) : null}
-
-      <Button
-        type="submit"
-        disabled={pending}
-        aria-busy={pending}
-        className="w-full"
-      >
-        {pending ? content.submittingLabel : content.submitLabel}
-      </Button>
+      <FormSubmit
+        pending={pending}
+        label={content.submitLabel}
+        pendingLabel={content.submittingLabel}
+        formError={formError}
+      />
     </form>
   );
 }

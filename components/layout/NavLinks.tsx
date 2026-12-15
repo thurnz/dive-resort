@@ -23,8 +23,8 @@ export function NavLinks({ links, className }: NavLinksProps) {
               href={link.href}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 items-center label text-foam transition-colors duration-300 ease-out-expo",
-                !current && "hover:text-lagoon",
+                "inline-flex min-h-11 items-center label text-ink transition-colors duration-300 ease-out-expo",
+                !current && "hover:text-accent",
               )}
             >
               {link.label}

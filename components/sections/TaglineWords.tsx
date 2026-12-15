@@ -7,9 +7,9 @@ type TaglineWordsProps = {
 };
 
 /**
- * Each word goes from foam-dim to foam as it crosses a line 60% down the viewport.
- * foam-dim is foam at 30% opacity, so the change is animated as opacity only.
- * Reduced motion: every word shows in full foam.
+ * Each word goes from 30% to full ink as it crosses a line 60% down the viewport.
+ * The change is animated as opacity only.
+ * Reduced motion: every word shows in full ink.
  */
 export function TaglineWords({ text }: TaglineWordsProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -41,7 +41,7 @@ export function TaglineWords({ text }: TaglineWordsProps) {
         <span key={index}>
           <span
             data-word=""
-            className="text-foam opacity-30 transition-opacity duration-300 ease-out-expo data-on:opacity-100 motion-reduce:opacity-100"
+            className="text-ink opacity-30 transition-opacity duration-300 ease-out-expo data-on:opacity-100 motion-reduce:opacity-100"
           >
             {word}
           </span>

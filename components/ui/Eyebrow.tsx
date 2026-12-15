@@ -6,5 +6,5 @@ type EyebrowProps = {
 };
 
 export function Eyebrow({ text, className }: EyebrowProps) {
-  return <p className={cn("mb-3 eyebrow text-lagoon", className)}>{text}</p>;
+  return <p className={cn("mb-3 eyebrow text-accent", className)}>{text}</p>;
 }

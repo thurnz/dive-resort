@@ -1,17 +1,22 @@
-# Talim Point Dive Resort (demo)
+# Dive center demos
 
-A marketing site demo for a dive resort in Anilao, Batangas. It is built from a design mockup to show a prospect what their site could look like.
+Website demos for dive centers and resorts. Every client runs on the same components with its own content and theme, at its own path:
 
-> **Sample content.** Every price, stat, name, review, address and contact detail is a placeholder. Replace them with facts from the client before anything goes live. Values that must never ship as they are look like `{{placeholder}}`.
+| Client | Path | Content | Primary action |
+|---|---|---|---|
+| Talim Point Dive Resort, Anilao | `/talim-point` | Sample, from a design mockup | Check availability |
+| Passion Dive, Mactan, Cebu | `/passion-dive` | From the client's public site | Plan your dive |
 
-The primary action on every page is **Check availability**, which scrolls to the booking form on Home (`/#book`).
+`/` lists the demos. Everything is `noindex`.
+
+> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation.
 
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, React Server Components) with React 19
 - TypeScript in strict mode
 - Tailwind CSS v4, configured in `app/globals.css` with `@theme`
-- Zod for validating the booking form on the client and the server
+- Zod for validating the forms on the client and the server
 - Phosphor icons
 - ESLint and Prettier (with `prettier-plugin-tailwindcss`)
 
@@ -50,40 +55,61 @@ See `.env.example`.
 
 ## Pages
 
-| Route | Status |
+Each client gets a home page at `/<slug>` and placeholder sub pages at `/<slug>/<page>`. The sub pages are listed in the client's config.
+
+| Route | What it is |
 |---|---|
-| `/` | Home: hero, tagline, services, social proof, about, FAQ, booking CTA, footer |
-| `/diving`, `/courses`, `/stay`, `/gallery`, `/about`, `/contact` | Placeholder pages |
-| `/privacy`, `/terms` | Placeholder pages |
+| `/` | Internal list of demos |
+| `/talim-point` | Hero, tagline, services, social proof, about, FAQ, booking CTA |
+| `/talim-point/diving`, `courses`, `stay`, `gallery`, `about`, `contact`, `privacy`, `terms` | Placeholder pages |
+| `/passion-dive` | Hero, services, tagline, why us, pricing, reviews, story, gallery, FAQ, inquiry CTA |
+| `/passion-dive/about`, `services-pricing`, `fun-diving`, `group-diving`, `island-hopping`, `contact`, `booking-policy`, `privacy` | Placeholder pages |
 
 ## Project structure
 
 ```
-app/                  routes, root layout, globals.css (theme tokens), icons, OG image
-  (site)/<route>/     sub pages
-  actions.ts          booking form Server Action (demo mode, sends nothing)
+app/
+  layout.tsx              document shell, fonts, noindex
+  page.tsx                demo index
+  not-found.tsx           404 for URLs outside any client
+  [client]/               one client: layout (nav, footer, theme), home, sub pages, branded 404, icons, OG image
+  themes/<slug>.css       theme overrides for a client (Talim Point uses the defaults)
+  globals.css             Tailwind import, semantic color tokens, text styles
+  actions.ts              form Server Actions (demo mode, send nothing)
 components/
-  ui/                 primitives: Button, Container, Section, Reveal, ...
-  sections/           page sections: Hero, Services, SocialProof, Faq, Cta, Footer, ...
-  layout/             Nav, MobileMenu, SkipLink, Logo
-  booking/            booking form and its validation
+  ui/                     primitives: Button, Container, Section, Media, Reveal, ...
+  sections/               page sections: Hero, Services, Features, Pricing, Gallery, Faq, Cta, Footer, ...
+  layout/                 Nav, MobileMenu, SkipLink, Logo
+  booking/                booking and inquiry forms, shared validation hook
 content/
-  site.ts             all copy, links, prices and FAQs
-  types.ts            types for the content
-lib/                  helpers, Zod schemas, metadata builder
-docs/design/          the source mockup
+  clients/<slug>.ts       one typed config per client: copy, links, prices, home section order
+  clients/index.ts        client registry
+  types.ts                SiteContent and the section types
+lib/                      helpers, Zod schemas, fonts, metadata builder
+public/clients/<slug>/    that client's photos and logo
+docs/clients/<slug>/      that client's DESIGN.md (Talim Point's is DESIGN.md at the root)
 ```
 
 ## Editing content
 
-All copy lives in [`content/site.ts`](content/site.ts) and is typed against [`content/types.ts`](content/types.ts). Components only handle layout, so you can change text, prices, links and FAQs in that one file without touching a component.
+Each client's copy lives in its config, for example [`content/clients/passion-dive.ts`](content/clients/passion-dive.ts), typed against [`content/types.ts`](content/types.ts). Components only handle layout, so you can change text, prices, links, FAQs and the order of the home page sections in that one file.
 
-Photos are not in the repo yet. Each image slot renders a tinted placeholder that describes the photo it needs (marked `TODO(asset)` in the code). Add real images to `public/images/` and render them with `next/image`.
+An image slot is either a client photo (`kind: "photo"`, served from `public/clients/<slug>/`) or a tinted placeholder that describes the photo it needs (`kind: "placeholder"`, marked `TODO(asset)`).
+
+## Adding a client
+
+1. Write `docs/clients/<slug>/DESIGN.md`.
+2. Add `app/themes/<slug>.css` that overrides the semantic tokens under `:root:has([data-theme="<slug>"])`, and import it in `app/globals.css`. Add the font to `lib/fonts.ts` if it needs a new one.
+3. Add `content/clients/<slug>.ts` (a `SiteContent`) and register it in `content/clients/index.ts`.
+4. Put the photos and logo in `public/clients/<slug>/`.
+
+The routes, sub pages, icons and Open Graph image follow from the config.
 
 ## Design
 
-- [`DESIGN.md`](DESIGN.md) is the visual spec: colors, type, spacing, radius, motion and copy rules. Every value used in the code comes from it as a theme token.
-- [`docs/design/mockup-home.png`](docs/design/mockup-home.png) is the source mockup. When it and `DESIGN.md` disagree, `DESIGN.md` wins.
+- [`DESIGN.md`](DESIGN.md) is Talim Point's visual spec; [`docs/design/mockup-home.png`](docs/design/mockup-home.png) is its source mockup. When they disagree, `DESIGN.md` wins.
+- [`docs/clients/passion-dive/DESIGN.md`](docs/clients/passion-dive/DESIGN.md) is Passion Dive's visual spec.
+- Components use semantic color tokens (`page`, `ink`, `accent`, `action`, …). Each DESIGN.md maps its palette to them; the values live in `app/globals.css` (defaults, Talim Point) and `app/themes/`.
 
 ## Contributing
 
@@ -92,13 +118,16 @@ Read [`AGENTS.md`](AGENTS.md) before you change anything. It covers the architec
 ## Demo mode
 
 - **Not indexed.** Every page sets `robots: noindex, nofollow`, and there is no sitemap.
-- **The booking form sends nothing.** It validates and shows its states, but the Server Action in `app/actions.ts` only reports success. Look for `TODO(integration)` to connect it to a real inbox or booking system.
+- **The forms send nothing.** They validate and show their states, but the Server Actions in `app/actions.ts` only report success. Look for `TODO(integration)` to connect them to a real inbox or booking system.
+- **First request for an unknown URL returns 200.** It shows the right 404 page with `noindex`; repeat requests return 404. This is how Next.js streams with Cache Components on.
 
 ## Before going live
 
-- [ ] Replace all sample content and `{{placeholders}}` in `content/site.ts` with facts from the client
+For each client:
+
+- [ ] Replace sample content and `{{placeholders}}` (Talim Point), or have the client confirm every fact (Passion Dive)
 - [ ] Add real photos for every `TODO(asset)` placeholder
-- [ ] Connect the booking form (`TODO(integration)`)
+- [ ] Connect the form (`TODO(integration)`)
 - [ ] Set `SITE_URL` to the production domain
 - [ ] Switch indexing on: remove `noindex` and add `sitemap.ts` and `robots.ts`
-- [ ] Replace the placeholder Privacy and Terms pages
+- [ ] Replace the placeholder pages, including privacy, terms and the booking policy

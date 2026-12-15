@@ -1,33 +1,40 @@
-import type { Metadata } from "next";
-import { About } from "@/components/sections/About";
-import { Cta } from "@/components/sections/Cta";
-import { Faq } from "@/components/sections/Faq";
-import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { SocialProof } from "@/components/sections/SocialProof";
-import { Tagline } from "@/components/sections/Tagline";
-import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/metadata";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { Section } from "@/components/ui/Section";
+import { TextLink } from "@/components/ui/TextLink";
+import { clients } from "@/content/clients";
+import { demoIndex } from "@/content/demos";
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: site.title,
-    description: site.description,
-    path: "/",
-  }),
-  title: { absolute: site.title },
-};
-
-export default function HomePage() {
+/** Internal index of client demos (noindex, like everything here). */
+export default function DemoIndexPage() {
   return (
     <>
-      <Hero content={site.hero} primaryAction={site.primaryAction} />
-      <Tagline content={site.tagline} />
-      <Services content={site.services} />
-      <SocialProof content={site.socialProof} />
-      <About content={site.about} />
-      <Faq content={site.faq} />
-      <Cta content={site.cta} />
+      <SkipLink label={demoIndex.skipLink} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Section
+          className="flex min-h-svh items-center"
+          labelledBy="index-heading"
+        >
+          <p className="mb-3 eyebrow text-accent">{demoIndex.eyebrow}</p>
+          <h1 id="index-heading" className="heading-1 text-ink">
+            {demoIndex.heading}
+          </h1>
+          <p className="mt-6 max-w-hero body-lg text-ink-muted">
+            {demoIndex.intro}
+          </p>
+          <ul className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
+            {Object.values(clients).map((site) => (
+              <li
+                key={site.slug}
+                className="flex flex-col gap-2 rounded-3xl border border-line-subtle bg-card p-8"
+              >
+                <h2 className="heading-6 text-ink">{site.name}</h2>
+                <p className="body text-ink-muted">{site.description}</p>
+                <TextLink href={`/${site.slug}`} label={demoIndex.openLabel} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
     </>
   );
 }
