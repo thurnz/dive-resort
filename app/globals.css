@@ -3,6 +3,7 @@
 @import "./themes/pirate-divers.css";
 @import "./themes/coco-view.css";
 @import "./themes/tropical-divers.css";
+@import "./themes/wall-to-wall.css";
 
 /*
  * Semantic color tokens. Components use these names only; each client theme maps them to its palette.

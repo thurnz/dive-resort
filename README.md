@@ -9,10 +9,11 @@ Website demos for dive centers and resorts. Every client runs on the same compon
 | Pirate Divers, Grand Cayman | `/pirate-divers` | From the client's public site | Book your dive |
 | CoCo View Resort, Roatan, Honduras | `/coco-view` | From the client's public site | Check availability |
 | Tropical Divers Resort, Bonaire | `/tropical-divers` | From the client's public site | Request a quote |
+| Wall to Wall Diving, Grand Cayman | `/wall-to-wall` | From the client's public site | Reserve your dive |
 
 `/` lists the demos. Everything is `noindex`.
 
-> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file. Tropical Divers' facts come from tropicaldiversbonaire.com (read 2026-12-15); its two seasonal offers can only be booked until 2026-12-31, and the facts that disagree across their pages are listed at the top of its content file.
+> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file. Tropical Divers' facts come from tropicaldiversbonaire.com (read 2026-12-15); its two seasonal offers can only be booked until 2026-12-31, and the facts that disagree across their pages are listed at the top of its content file. Wall to Wall's facts come from walltowalldiving.com (read 2026-12-15); its Rates page and Reservation form disagree on prices (listed at the top of its content file), and it has no reviews until the client supplies current ones.
 
 ## Stack
 
@@ -73,6 +74,8 @@ Each client gets a home page at `/<slug>` and placeholder sub pages at `/<slug>/
 | `/coco-view/diving`, `front-yard`, `rooms`, `rates`, `explore`, `getting-here`, `faq`, `about`, `contact`, `terms`, `privacy` | Placeholder pages |
 | `/tropical-divers` | Hero, services, tagline, book direct, packages and offers, reviews, team, gallery, FAQ, quote CTA |
 | `/tropical-divers/diving`, `stay`, `offers`, `rates`, `activities`, `faq`, `about`, `contact`, `terms`, `privacy` | Placeholder pages |
+| `/wall-to-wall` | Hero, services, tagline, why us, rates, stats, story, gallery, FAQ, booking CTA |
+| `/wall-to-wall/diving`, `courses`, `charters`, `rental`, `boats`, `rates`, `dive-sites`, `crew`, `contact`, `terms`, `privacy` | Placeholder pages |
 
 ## Project structure
 
@@ -121,6 +124,7 @@ The routes, sub pages, icons and Open Graph image follow from the config.
 - [`docs/clients/pirate-divers/DESIGN.md`](docs/clients/pirate-divers/DESIGN.md) is Pirate Divers' visual spec.
 - [`docs/clients/coco-view/DESIGN.md`](docs/clients/coco-view/DESIGN.md) is CoCo View's visual spec.
 - [`docs/clients/tropical-divers/DESIGN.md`](docs/clients/tropical-divers/DESIGN.md) is Tropical Divers' visual spec.
+- [`docs/clients/wall-to-wall/DESIGN.md`](docs/clients/wall-to-wall/DESIGN.md) is Wall to Wall's visual spec.
 - Components use semantic color tokens (`page`, `ink`, `accent`, `action`, …). Each DESIGN.md maps its palette to them; the values live in `app/globals.css` (defaults, Talim Point) and `app/themes/`.
 
 ## Contributing

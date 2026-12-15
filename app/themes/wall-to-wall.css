@@ -1,0 +1,65 @@
+/*
+ * Wall to Wall Diving theme: blue wall, dark. Values from docs/clients/wall-to-wall/DESIGN.md §2, §3 and §6.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="wall-to-wall"]) {
+  color-scheme: dark;
+
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-display);
+  --display-tracking: -0.025em;
+
+  --color-page: #07172d; /* blue wall */
+  --color-band: #0c2140; /* drop off */
+  --color-card: #112a4c; /* mid water */
+  --color-media-fallback: #0a2a52; /* open blue */
+  --color-footer: #04101f; /* night dive */
+
+  --color-ink: #f2f6fb; /* surface light */
+  --color-ink-muted: #a8b8ce; /* haze */
+  --color-accent: #6cc6f2; /* shallow blue */
+
+  --color-media-ink: #ffffff;
+  --color-media-muted: #dde7f3; /* spray */
+  --color-media-accent: #6cc6f2; /* shallow blue */
+
+  --color-glass-ink: #f2f6fb;
+  --color-glass-muted: #c4d1e2;
+
+  --color-control: #112a4c; /* mid water */
+  --color-control-ink: #f2f6fb;
+  --color-control-placeholder: #8798b0;
+
+  --color-action: #f08a3c; /* wall to wall orange */
+  --color-on-action: #07172d; /* blue wall */
+  --color-highlight: #ffc27a; /* sunset */
+
+  --color-footer-ink: #f2f6fb;
+  --color-footer-muted: #9daec6;
+  --color-footer-accent: #6cc6f2; /* shallow blue */
+  --color-footer-line: rgb(242 246 251 / 0.1);
+
+  --color-placeholder-1: #13304f;
+  --color-placeholder-2: #15304f;
+  --color-placeholder-3: #193758;
+  --color-placeholder-label: #93a9c4;
+
+  --color-scrim-hero: rgb(4 16 31 / 0.5);
+  --color-scrim-cta: rgb(4 16 31 / 0.7);
+  --color-glass-nav: rgb(7 23 45 / 0.7);
+  --color-glass-card: rgb(7 23 45 / 0.8);
+  --color-glass-form: rgb(7 23 45 / 0.88);
+
+  --color-line-subtle: rgb(242 246 251 / 0.08);
+  --color-line: rgb(242 246 251 / 0.1);
+  --color-line-glass: rgb(242 246 251 / 0.14);
+  --color-line-strong: rgb(242 246 251 / 0.22);
+  --color-line-button: rgb(242 246 251 / 0.4);
+
+  --color-heading-from: #ffffff;
+  --color-heading-to: #a9dcf6;
+
+  /* Flat: no card shadow on the dark theme (DESIGN.md §6). */
+}

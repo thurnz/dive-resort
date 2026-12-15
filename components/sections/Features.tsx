@@ -10,6 +10,7 @@ import {
   LockersIcon,
   ReceiptIcon,
   ShieldCheckIcon,
+  TimerIcon,
   TranslateIcon,
   UsersThreeIcon,
   VanIcon,
@@ -40,6 +41,7 @@ const icons: Record<FeatureIcon, Icon> = {
   "airplane-landing": AirplaneLandingIcon,
   basket: BasketIcon,
   "calendar-check": CalendarCheckIcon,
+  timer: TimerIcon,
 };
 
 /** Reasons to choose the client: icon, title and a short proof line each. */

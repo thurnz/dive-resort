@@ -10,6 +10,8 @@ import {
   fraunces,
   manrope,
   poppins,
+  sora,
+  sourceSans,
 } from "@/lib/fonts";
 import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable} ${figtree.variable} ${bricolage.variable}`}
+      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable} ${figtree.variable} ${bricolage.variable} ${sourceSans.variable} ${sora.variable}`}
       // globals.css smooth scrolls anchor links; this lets Next.js skip it on route changes.
       data-scroll-behavior="smooth"
     >

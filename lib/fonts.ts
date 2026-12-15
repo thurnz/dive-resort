@@ -7,6 +7,8 @@ import {
   Fraunces,
   Manrope,
   Poppins,
+  Sora,
+  Source_Sans_3,
 } from "next/font/google";
 
 /*
@@ -70,4 +72,19 @@ export const bricolage = Bricolage_Grotesque({
   weight: ["600"],
   display: "swap",
   variable: "--font-bricolage",
+});
+
+export const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-source-sans",
+});
+
+/** Wall to Wall display face (headings, stats and the nav wordmark). */
+export const sora = Sora({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-sora",
 });

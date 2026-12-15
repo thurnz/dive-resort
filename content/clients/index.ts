@@ -4,6 +4,7 @@ import { passionDive } from "./passion-dive";
 import { pirateDivers } from "./pirate-divers";
 import { talimPoint } from "./talim-point";
 import { tropicalDivers } from "./tropical-divers";
+import { wallToWall } from "./wall-to-wall";
 
 /** Every client demo, keyed by URL slug. Add a client here and it gets /<slug> and its sub pages. */
 export const clients = {
@@ -12,6 +13,7 @@ export const clients = {
   "pirate-divers": pirateDivers,
   "coco-view": cocoView,
   "tropical-divers": tropicalDivers,
+  "wall-to-wall": wallToWall,
 } satisfies Record<string, SiteContent>;
 
 export type ClientSlug = keyof typeof clients;

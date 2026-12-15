@@ -89,7 +89,8 @@ export type FeatureIcon =
   | "lockers"
   | "airplane-landing"
   | "basket"
-  | "calendar-check";
+  | "calendar-check"
+  | "timer";
 
 export type Feature = {
   icon: FeatureIcon;
