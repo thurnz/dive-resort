@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./themes/passion-dive.css";
 @import "./themes/pirate-divers.css";
+@import "./themes/coco-view.css";
 
 /*
  * Semantic color tokens. Components use these names only; each client theme maps them to its palette.
@@ -70,6 +71,8 @@
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   /* Display styles (heading-1, heading-2, heading-4, stat). Same as the body face unless a theme sets one. */
   --font-display: var(--font-sans);
+  /* Nav wordmark. Same as the body face unless a theme sets one. */
+  --font-logo: var(--font-sans);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);

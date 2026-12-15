@@ -1,4 +1,11 @@
-import { Barlow, Barlow_Condensed, Manrope, Poppins } from "next/font/google";
+import {
+  Barlow,
+  Barlow_Condensed,
+  DM_Sans,
+  Fraunces,
+  Manrope,
+  Poppins,
+} from "next/font/google";
 
 /*
  * One body typeface per client theme, plus an optional display face. Each defines a CSS variable on <html>; the active theme's
@@ -31,4 +38,19 @@ export const barlowCondensed = Barlow_Condensed({
   weight: ["600"],
   display: "swap",
   variable: "--font-barlow-condensed",
+});
+
+export const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+/** CoCo View display face (headings, stats and the nav wordmark). */
+export const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-fraunces",
 });

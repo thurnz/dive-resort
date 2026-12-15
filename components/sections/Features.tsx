@@ -1,8 +1,10 @@
 import {
   BoatIcon,
+  CameraIcon,
   CertificateIcon,
   CompassIcon,
   DropIcon,
+  LockersIcon,
   ReceiptIcon,
   ShieldCheckIcon,
   TranslateIcon,
@@ -30,6 +32,8 @@ const icons: Record<FeatureIcon, Icon> = {
   compass: CompassIcon,
   drop: DropIcon,
   van: VanIcon,
+  camera: CameraIcon,
+  lockers: LockersIcon,
 };
 
 /** Reasons to choose the client: icon, title and a short proof line each. */

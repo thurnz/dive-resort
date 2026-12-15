@@ -84,7 +84,9 @@ export type FeatureIcon =
   | "users-three"
   | "compass"
   | "drop"
-  | "van";
+  | "van"
+  | "camera"
+  | "lockers";
 
 export type Feature = {
   icon: FeatureIcon;

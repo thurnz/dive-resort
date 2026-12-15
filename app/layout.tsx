@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { demoIndex } from "@/content/demos";
-import { barlow, barlowCondensed, manrope, poppins } from "@/lib/fonts";
+import {
+  barlow,
+  barlowCondensed,
+  dmSans,
+  fraunces,
+  manrope,
+  poppins,
+} from "@/lib/fonts";
 import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
@@ -22,7 +29,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable}`}
+      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable}`}
       // globals.css smooth scrolls anchor links; this lets Next.js skip it on route changes.
       data-scroll-behavior="smooth"
     >

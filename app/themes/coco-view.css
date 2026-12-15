@@ -1,0 +1,66 @@
+/*
+ * CoCo View theme: island editorial, light. Values from docs/clients/coco-view/DESIGN.md §2, §3 and §6.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="coco-view"]) {
+  color-scheme: light;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-logo: var(--font-display);
+  --display-tracking: -0.01em;
+
+  --color-page: #fbf8f2; /* paper */
+  --color-band: #f3ecdf; /* sand */
+  --color-card: #ffffff; /* shell */
+  --color-media-fallback: #0f4c5c; /* deep reef */
+  --color-footer: #0b3a45; /* reef night */
+
+  --color-ink: #0e3b45; /* reef teal */
+  --color-ink-muted: #4e6166; /* coral stone */
+  --color-accent: #0a7470; /* lagoon */
+
+  --color-media-ink: #ffffff;
+  --color-media-muted: #e8f1f2; /* spray */
+  --color-media-accent: #9fe3dd; /* shallows */
+
+  --color-glass-ink: #0e3b45;
+  --color-glass-muted: #3e5157;
+
+  --color-control: #ffffff;
+  --color-control-ink: #0e3b45;
+  --color-control-placeholder: #66777c;
+
+  --color-action: #c2412d; /* hibiscus */
+  --color-on-action: #ffffff;
+  --color-highlight: #f5c65b; /* gold */
+
+  --color-footer-ink: #fbf8f2;
+  --color-footer-muted: #b9cccf;
+  --color-footer-accent: #9fe3dd; /* shallows */
+  --color-footer-line: rgb(255 255 255 / 0.12);
+
+  --color-placeholder-1: #dde9e6;
+  --color-placeholder-2: #d3e3e0;
+  --color-placeholder-3: #c8dcd8;
+  --color-placeholder-label: #3f6a6c;
+
+  --color-scrim-hero: rgb(8 40 48 / 0.6);
+  --color-scrim-cta: rgb(8 40 48 / 0.62);
+  --color-glass-nav: rgb(251 248 242 / 0.85);
+  --color-glass-card: rgb(251 248 242 / 0.92);
+  --color-glass-form: rgb(251 248 242 / 0.97);
+
+  --color-line-subtle: rgb(14 59 69 / 0.08);
+  --color-line: rgb(14 59 69 / 0.12);
+  --color-line-glass: rgb(14 59 69 / 0.1);
+  --color-line-strong: rgb(14 59 69 / 0.22);
+  --color-line-button: rgb(255 255 255 / 0.6);
+
+  --color-heading-from: #ffffff;
+  --color-heading-to: #cdedea;
+
+  --elevation-card:
+    0 1px 2px rgb(14 59 69 / 0.05), 0 12px 32px rgb(14 59 69 / 0.07);
+}

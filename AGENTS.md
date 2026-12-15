@@ -37,10 +37,17 @@ clients:
     primary_action: Book your dive
     content_status: client supplied            # from their public site, 2026-12-15
     pages: [diving, training, first-aid, island-trips, boats, charters, about, contact, privacy]  # placeholders
+  - slug: coco-view                            # /coco-view
+    status: mockup to code
+    design_spec: ./docs/clients/coco-view/DESIGN.md
+    design_source: https://www.cocoviewresort.com/   # redesign of their live site
+    primary_action: Check availability
+    content_status: client supplied            # from their public site, 2026-12-15
+    pages: [diving, front-yard, rooms, rates, explore, getting-here, faq, about, contact, terms, privacy]  # placeholders
 notes: >
-  Talim Point prices, stats, names and reviews are sample content. Passion Dive
-  and Pirate Divers facts come from the clients' public sites; have them confirm
-  before go live. Pirate Divers' photos are 440px wide, so large slots are placeholders.
+  Talim Point prices, stats, names and reviews are sample content. Passion Dive,
+  Pirate Divers and CoCo View facts come from the clients' public sites; have them
+  confirm before go live. Pirate Divers' photos are 440px wide, so large slots are placeholders.
   Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```
 

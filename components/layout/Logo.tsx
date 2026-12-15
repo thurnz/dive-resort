@@ -14,7 +14,7 @@ export function Logo({ name, href, image }: LogoProps) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center gap-2 body-strong whitespace-nowrap text-ink"
+      className="inline-flex min-h-11 items-center gap-2 font-logo body-strong whitespace-nowrap text-ink"
     >
       {image ? (
         <Image
