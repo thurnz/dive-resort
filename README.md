@@ -8,10 +8,11 @@ Website demos for dive centers and resorts. Every client runs on the same compon
 | Passion Dive, Mactan, Cebu | `/passion-dive` | From the client's public site | Plan your dive |
 | Pirate Divers, Grand Cayman | `/pirate-divers` | From the client's public site | Book your dive |
 | CoCo View Resort, Roatan, Honduras | `/coco-view` | From the client's public site | Check availability |
+| Tropical Divers Resort, Bonaire | `/tropical-divers` | From the client's public site | Request a quote |
 
 `/` lists the demos. Everything is `noindex`.
 
-> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file.
+> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file. Tropical Divers' facts come from tropicaldiversbonaire.com (read 2026-12-15); its two seasonal offers can only be booked until 2026-12-31, and the facts that disagree across their pages are listed at the top of its content file.
 
 ## Stack
 
@@ -70,6 +71,8 @@ Each client gets a home page at `/<slug>` and placeholder sub pages at `/<slug>/
 | `/pirate-divers/diving`, `training`, `first-aid`, `island-trips`, `boats`, `charters`, `about`, `contact`, `privacy` | Placeholder pages |
 | `/coco-view` | Hero, services, tagline, why us, pricing, reviews, story, gallery, FAQ, booking CTA |
 | `/coco-view/diving`, `front-yard`, `rooms`, `rates`, `explore`, `getting-here`, `faq`, `about`, `contact`, `terms`, `privacy` | Placeholder pages |
+| `/tropical-divers` | Hero, services, tagline, book direct, packages and offers, reviews, team, gallery, FAQ, quote CTA |
+| `/tropical-divers/diving`, `stay`, `offers`, `rates`, `activities`, `faq`, `about`, `contact`, `terms`, `privacy` | Placeholder pages |
 
 ## Project structure
 
@@ -117,6 +120,7 @@ The routes, sub pages, icons and Open Graph image follow from the config.
 - [`docs/clients/passion-dive/DESIGN.md`](docs/clients/passion-dive/DESIGN.md) is Passion Dive's visual spec.
 - [`docs/clients/pirate-divers/DESIGN.md`](docs/clients/pirate-divers/DESIGN.md) is Pirate Divers' visual spec.
 - [`docs/clients/coco-view/DESIGN.md`](docs/clients/coco-view/DESIGN.md) is CoCo View's visual spec.
+- [`docs/clients/tropical-divers/DESIGN.md`](docs/clients/tropical-divers/DESIGN.md) is Tropical Divers' visual spec.
 - Components use semantic color tokens (`page`, `ink`, `accent`, `action`, …). Each DESIGN.md maps its palette to them; the values live in `app/globals.css` (defaults, Talim Point) and `app/themes/`.
 
 ## Contributing

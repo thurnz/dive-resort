@@ -4,7 +4,9 @@ import { demoIndex } from "@/content/demos";
 import {
   barlow,
   barlowCondensed,
+  bricolage,
   dmSans,
+  figtree,
   fraunces,
   manrope,
   poppins,
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable}`}
+      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable} ${figtree.variable} ${bricolage.variable}`}
       // globals.css smooth scrolls anchor links; this lets Next.js skip it on route changes.
       data-scroll-behavior="smooth"
     >

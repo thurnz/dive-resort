@@ -1,5 +1,8 @@
 import {
+  AirplaneLandingIcon,
+  BasketIcon,
   BoatIcon,
+  CalendarCheckIcon,
   CameraIcon,
   CertificateIcon,
   CompassIcon,
@@ -34,6 +37,9 @@ const icons: Record<FeatureIcon, Icon> = {
   van: VanIcon,
   camera: CameraIcon,
   lockers: LockersIcon,
+  "airplane-landing": AirplaneLandingIcon,
+  basket: BasketIcon,
+  "calendar-check": CalendarCheckIcon,
 };
 
 /** Reasons to choose the client: icon, title and a short proof line each. */

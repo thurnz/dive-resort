@@ -1,7 +1,9 @@
 import {
   Barlow,
   Barlow_Condensed,
+  Bricolage_Grotesque,
   DM_Sans,
+  Figtree,
   Fraunces,
   Manrope,
   Poppins,
@@ -53,4 +55,19 @@ export const fraunces = Fraunces({
   weight: ["600"],
   display: "swap",
   variable: "--font-fraunces",
+});
+
+export const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-figtree",
+});
+
+/** Tropical Divers display face (headings and stats). */
+export const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-bricolage",
 });

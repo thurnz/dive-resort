@@ -1,0 +1,65 @@
+/*
+ * Tropical Divers theme: royal blue and sunshine, light. Values from docs/clients/tropical-divers/DESIGN.md §2, §3 and §6.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="tropical-divers"]) {
+  color-scheme: light;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --display-tracking: -0.025em;
+
+  --color-page: #fffdf8; /* coral sand */
+  --color-band: #fff3d1; /* sunshine wash */
+  --color-card: #ffffff; /* white */
+  --color-media-fallback: #16236e; /* deep royal */
+  --color-footer: #0c1450; /* night dive */
+
+  --color-ink: #101a5e; /* royal navy */
+  --color-ink-muted: #4a5478; /* slate */
+  --color-accent: #00708a; /* lagoon */
+
+  --color-media-ink: #ffffff;
+  --color-media-muted: #eef1ff; /* foam */
+  --color-media-accent: #ffd45c; /* sunshine */
+
+  --color-glass-ink: #101a5e;
+  --color-glass-muted: #3e4772;
+
+  --color-control: #ffffff;
+  --color-control-ink: #101a5e;
+  --color-control-placeholder: #687090;
+
+  --color-action: #1f32c4; /* royal blue */
+  --color-on-action: #ffffff;
+  --color-highlight: #ffd45c; /* sunshine */
+
+  --color-footer-ink: #fffdf8;
+  --color-footer-muted: #bcc4ea;
+  --color-footer-accent: #ffd45c; /* sunshine */
+  --color-footer-line: rgb(255 255 255 / 0.12);
+
+  --color-placeholder-1: #e3e8fa;
+  --color-placeholder-2: #d8dff7;
+  --color-placeholder-3: #cdd6f3;
+  --color-placeholder-label: #3b4a8c;
+
+  --color-scrim-hero: rgb(12 20 80 / 0.64);
+  --color-scrim-cta: rgb(12 20 80 / 0.7);
+  --color-glass-nav: rgb(255 253 248 / 0.88);
+  --color-glass-card: rgb(255 253 248 / 0.93);
+  --color-glass-form: rgb(255 253 248 / 0.97);
+
+  --color-line-subtle: rgb(16 26 94 / 0.08);
+  --color-line: rgb(16 26 94 / 0.12);
+  --color-line-glass: rgb(16 26 94 / 0.1);
+  --color-line-strong: rgb(16 26 94 / 0.24);
+  --color-line-button: rgb(255 255 255 / 0.6);
+
+  --color-heading-from: #ffffff;
+  --color-heading-to: #ffe7a3;
+
+  --elevation-card:
+    0 1px 2px rgb(16 26 94 / 0.05), 0 12px 32px rgb(16 26 94 / 0.08);
+}

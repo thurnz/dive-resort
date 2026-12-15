@@ -86,7 +86,10 @@ export type FeatureIcon =
   | "drop"
   | "van"
   | "camera"
-  | "lockers";
+  | "lockers"
+  | "airplane-landing"
+  | "basket"
+  | "calendar-check";
 
 export type Feature = {
   icon: FeatureIcon;
@@ -337,7 +340,15 @@ export type SiteContent = {
   /** Open Graph locale, for example en_PH. */
   locale: string;
   /** Nav logo image. Without one the nav shows the waves mark. */
-  logo?: { src: string; alt: string };
+  logo?: {
+    src: string;
+    alt: string;
+    /**
+     * A wide logo that already spells the name: shown on its own at nav height, with `alt`
+     * as its accessible name. Without it the logo is a 32px round mark next to the name.
+     */
+    wordmark?: { width: number; height: number };
+  };
   brand: BrandAssets;
   primaryAction: Action;
   nav: Action[];

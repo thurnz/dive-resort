@@ -11,6 +11,21 @@ type LogoProps = {
 };
 
 export function Logo({ name, href, image }: LogoProps) {
+  // A wide logo that already spells the name stands alone; its alt text names the link.
+  if (image?.wordmark) {
+    return (
+      <Link href={href} className="inline-flex min-h-11 items-center">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.wordmark.width}
+          height={image.wordmark.height}
+          className="h-11 w-auto"
+        />
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={href}

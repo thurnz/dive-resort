@@ -44,10 +44,17 @@ clients:
     primary_action: Check availability
     content_status: client supplied            # from their public site, 2026-12-15
     pages: [diving, front-yard, rooms, rates, explore, getting-here, faq, about, contact, terms, privacy]  # placeholders
+  - slug: tropical-divers                      # /tropical-divers
+    status: mockup to code
+    design_spec: ./docs/clients/tropical-divers/DESIGN.md
+    design_source: https://www.tropicaldiversbonaire.com/   # redesign of their live site
+    primary_action: Request a quote
+    content_status: client supplied            # from their public site, 2026-12-15
+    pages: [diving, stay, offers, rates, activities, faq, about, contact, terms, privacy]  # placeholders
 notes: >
   Talim Point prices, stats, names and reviews are sample content. Passion Dive,
-  Pirate Divers and CoCo View facts come from the clients' public sites; have them
-  confirm before go live. Pirate Divers' photos are 440px wide, so large slots are placeholders.
+  Pirate Divers, CoCo View and Tropical Divers facts come from the clients' public sites;
+  have them confirm before go live. Tropical Divers' two seasonal offers expire 2026-12-31. Pirate Divers' photos are 440px wide, so large slots are placeholders.
   Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```
 
