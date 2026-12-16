@@ -20,6 +20,17 @@ const textStyles = [
   "caption",
   "button-md",
   "button-sm",
+  "display-xl",
+  "display-1",
+  "display-2",
+  "display-3",
+  "display-4",
+  "wordmark",
+  "title",
+  "link-caps",
+  "overline-label",
+  "field-label",
+  "wordmark-sub",
 ];
 
 const twMerge = extendTailwindMerge({

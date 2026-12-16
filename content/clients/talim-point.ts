@@ -10,6 +10,7 @@ import type { SiteContent } from "@/content/types";
  */
 export const talimPoint: SiteContent = {
   slug: "talim-point",
+  chrome: "editorial",
   status: "sample",
   name: "Talim Point Dive Resort",
   shortName: "Talim Point",
@@ -17,12 +18,13 @@ export const talimPoint: SiteContent = {
   description:
     "Small group boat dives on the walls and macro sites of Anilao, PADI courses for every level, and rooms thirty steps from the dive deck.",
   locale: "en_PH",
-  // Mirrors DESIGN.md §2 (abyss, foam, mist, lagoon) for generated icons and Open Graph images.
+  wordmarkSub: "Dive resort",
+  // Mirrors DESIGN.md §2 (abyss, foam, mist, sand) for generated icons and Open Graph images.
   brand: {
     background: "#04121A",
     foreground: "#F2F7F8",
     muted: "#C9DCE2",
-    accent: "#5EE6E0",
+    accent: "#E6C190",
     mark: { kind: "waves" },
   },
 
@@ -46,7 +48,6 @@ export const talimPoint: SiteContent = {
     notFound: {
       title: "Page not found",
       description: "This page isn't here.",
-      eyebrow: "Error 404",
       heading: "This page drifted off",
       body: "The page you're looking for isn't here. Head back to the home page, or send us your dates and we'll check availability.",
     },
@@ -54,73 +55,70 @@ export const talimPoint: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Anilao, Batangas · Dive resort since 2014",
         headline: ["Leave Manila on Friday.", "Be on the reef wall by noon."],
         subline:
           "Small group boat dives on the walls and macro sites of Anilao, PADI courses for every level, and rooms thirty steps from the dive deck.",
-        proof: { text: "4.9 from 412 diver reviews", stars: true },
+        rating: "4.9 from 412 diver reviews",
         image: {
           kind: "placeholder",
           description:
-            "Hero video or photo: diver over a reef wall, sun rays from above",
+            "Hero photo: lone diver above a reef wall, sun rays from the surface",
           tone: "reef",
         },
       },
     },
     {
-      type: "tagline",
+      type: "editorialTagline",
       content: {
         lead: "Some trips take months to plan.",
         rest: "This one starts with a three hour drive and ends forty meters down a coral wall.",
       },
     },
     {
-      type: "services",
+      type: "editorialServices",
       content: {
-        eyebrow: "Plan your trip",
-        heading: "Choose your way in",
+        heading: "Three ways in",
         intro:
-          "First dive or five hundredth, every trip includes tanks, weights, a licensed guide and boat fees.",
+          "First dive or five hundredth. Every trip includes tanks, weights, a licensed guide and boat fees.",
         items: [
           {
-            title: "Diving",
+            title: "Boat dives, twice a day",
             href: "/talim-point/diving",
             price: "From ₱1,850 per dive",
             description:
-              "Two boat dives a day to over 40 sites, with night dives on request.",
-            linkLabel: "Explore dive sites",
+              "Over forty sites within twenty minutes, from coral walls to black sand macro. Night dives on request.",
+            linkLabel: "Explore",
             image: {
               kind: "placeholder",
-              description: "Diver with turtle",
+              description: "Diver with a turtle on the wall",
               tone: "1",
             },
           },
           {
-            title: "Courses",
+            title: "Learn with three or fewer",
             href: "/talim-point/courses",
             price: "From ₱21,450",
             description:
-              "Open Water to Divemaster, with three students or fewer per instructor.",
-            linkLabel: "See all courses",
+              "PADI Open Water to Divemaster, taught in English or Filipino on a calm house reef.",
+            linkLabel: "Explore",
             image: {
               kind: "placeholder",
-              description: "Instructor with student",
+              description: "Instructor and student, hand signals underwater",
               tone: "2",
             },
           },
           {
-            title: "Stay and dive",
+            title: "Wake up to the water",
             href: "/talim-point/stay",
             price: "From ₱18,900 per diver",
-            featuredTag: "Most booked",
             description:
-              "Three nights, six boat dives, all meals and port transfers.",
-            linkLabel: "View rooms and packages",
+              "Three nights, six boat dives, all meals and port transfers. Our most booked package.",
+            linkLabel: "Explore",
             image: {
               kind: "placeholder",
-              description: "Sea view room at sunset",
+              description: "Sea view room at dusk",
               tone: "3",
             },
           },
@@ -128,23 +126,27 @@ export const talimPoint: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
         heading: "What divers say about Talim Point",
-        headingVisible: false,
+        featured: {
+          quote:
+            "Our guide found four kinds of nudibranch on one rock. The crew had our gear on the boat before we finished breakfast.",
+          name: "Mika Santos",
+          details: ["Advanced diver", "Quezon City"],
+          avatar: {
+            kind: "placeholder",
+            description: "Portrait of Mika Santos",
+            tone: "2",
+          },
+        },
         stats: [
-          { value: "4.9", label: "Average from 412 diver reviews" },
+          { value: "4.9", label: "Average diver rating" },
           { value: "12,380", label: "Dives guided since 2014" },
-          { value: "1:4", label: "Guide to diver ratio, always" },
-          { value: "93%", label: "Of guests come back for another trip" },
+          { value: "1:4", label: "Guide to diver ratio" },
+          { value: "93%", label: "Guests who return" },
         ],
         testimonials: [
-          {
-            quote:
-              "Our guide found four kinds of nudibranch on one rock. The crew had our gear on the boat before we finished breakfast.",
-            name: "Mika Santos",
-            details: ["Advanced diver", "Quezon City"],
-          },
           {
             quote:
               "I came for a long weekend and left certified. Small class, a patient instructor, and a house reef made for first dives.",
@@ -161,26 +163,39 @@ export const talimPoint: SiteContent = {
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Our story",
         heading: "Run by divers who grew up on this coast",
         paragraphs: [
           "Ramil and Joy Dela Cruz opened Talim Point in 2014 with one boat and six rooms. Today eleven guides and instructors lead every dive, and we still keep groups small enough to stop for a single pygmy seahorse.",
           "Twice a year we join the Mabini fisherfolk for reef cleanups, and every diver gets a reef safe briefing before the first descent.",
         ],
         link: { label: "Meet the team", href: "/talim-point/about" },
-        image: {
+        mainImage: {
           kind: "placeholder",
           description: "Ramil and Joy on the dive boat",
           tone: "2",
         },
+        detailImage: {
+          kind: "placeholder",
+          description: "Pygmy seahorse macro",
+          tone: "3",
+        },
+        badge: { label: "Est.", value: "2014" },
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before you pack your fins",
+        help: {
+          before: "Something we haven't covered?",
+          link: {
+            label: "Message the front desk",
+            href: "/talim-point/contact",
+          },
+          after: "and we usually reply within the hour.",
+        },
         items: [
           {
             question: "Do I need to be certified?",
@@ -216,21 +231,20 @@ export const talimPoint: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["The boat leaves at 8:30.", "Save your spot."],
         subline:
           "Send your dates and we reply within a few hours with availability and a full quote.",
-        guarantee: "Free cancellation up to 14 days before arrival",
+        footnote: "Free cancellation up to 14 days before arrival",
         // TODO(content): replace with the resort's Messenger link (https://m.me/<page>) once the client supplies it.
         secondary: {
-          label: "Message us on Messenger",
+          label: "Or message us on Messenger",
           href: "/talim-point/contact",
-          icon: "chat",
         },
         image: {
           kind: "placeholder",
-          description: "Background photo: boat on calm water at dawn",
+          description: "Background photo: dive boat on glassy water at dawn",
           tone: "reef",
         },
         form: {
@@ -283,7 +297,7 @@ export const talimPoint: SiteContent = {
   ],
 
   footer: {
-    brand: "Talim Point Dive Resort",
+    brand: "Talim Point",
     description: "Small group diving and stays on the Anilao coast since 2014.",
     columns: [
       {
@@ -306,7 +320,7 @@ export const talimPoint: SiteContent = {
     ],
     visit: {
       heading: "Visit",
-      address: ["Barangay San Teodoro, Mabini,", "Batangas"],
+      address: ["Barangay San Teodoro, Mabini, Batangas"],
       // TODO(content): client supplied phone and email. Never ship invented contact details.
       contact: ["{{phone}}", "{{email}}"],
     },
@@ -328,7 +342,6 @@ export const talimPoint: SiteContent = {
       title: "Diving",
       description:
         "Daily small group boat dives to the walls and macro sites of Anilao.",
-      eyebrow: "Diving",
       heading: "Dive sites and the daily boat",
       body: "We're putting together the full guide to our sites, boat times and night dives. Until then, send us your dates and we'll plan the dives with you.",
     },
@@ -336,7 +349,6 @@ export const talimPoint: SiteContent = {
       title: "Courses",
       description:
         "PADI courses from Discover Scuba to Divemaster, three students or fewer per instructor.",
-      eyebrow: "Courses",
       heading: "Learn to dive, or go further",
       body: "Course dates, prices and what each one covers will live here. Until then, send us your dates and we'll match you with an instructor.",
     },
@@ -344,7 +356,6 @@ export const talimPoint: SiteContent = {
       title: "Stay",
       description:
         "Sea view rooms and dive packages thirty steps from the dive deck.",
-      eyebrow: "Stay",
       heading: "Rooms and dive packages",
       body: "Room photos and package details are on their way. Until then, send us your dates and we'll quote a package for your group.",
     },
@@ -352,35 +363,30 @@ export const talimPoint: SiteContent = {
       title: "Gallery",
       description:
         "Photos from the walls, the macro sites and life on the resort.",
-      eyebrow: "Gallery",
       heading: "From the reef and the deck",
       body: "Our guests' and guides' photos will fill this page soon. Until then, the home page shows what a day here looks like.",
     },
     about: {
       title: "About",
       description: "Meet the family and the guides behind Talim Point.",
-      eyebrow: "About",
       heading: "The people behind Talim Point",
       body: "Profiles of our guides and instructors are coming. Until then, send us your dates and you'll meet them on the boat.",
     },
     contact: {
       title: "Contact",
       description: "How to reach Talim Point and get to Anilao from Manila.",
-      eyebrow: "Contact",
       heading: "Get in touch",
       body: "Directions, phone and Messenger details will be here soon. Until then, send us your dates and we'll reply within a few hours.",
     },
     privacy: {
       title: "Privacy policy",
       description: "How Talim Point handles your personal data.",
-      eyebrow: "Legal",
       heading: "Privacy policy",
       body: "We'll publish our privacy policy here before the site goes live.",
     },
     terms: {
       title: "Terms",
       description: "Booking and cancellation terms for Talim Point.",
-      eyebrow: "Legal",
       heading: "Terms",
       body: "We'll publish our booking and cancellation terms here before the site goes live.",
     },

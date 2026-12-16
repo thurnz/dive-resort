@@ -10,16 +10,19 @@ type MobileMenuProps = {
   links: Action[];
   openLabel: string;
   closeLabel: string;
+  /** Text style of the panel links. */
+  linkClassName?: string;
   className?: string;
 };
 
 const PANEL_ID = "mobile-menu";
 
-/** Menu button plus the full height panel. Must render inside the nav pill (see Nav.tsx). */
+/** Menu button plus the full height panel. Must render inside the nav (see Nav.tsx and EditorialNav.tsx). */
 export function MobileMenu({
   links,
   openLabel,
   closeLabel,
+  linkClassName = "heading-4",
   className,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -94,7 +97,8 @@ export function MobileMenu({
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "inline-flex min-h-11 items-center heading-4 text-ink transition-colors duration-300 ease-out-expo",
+                    "inline-flex min-h-11 items-center text-ink transition-colors duration-300 ease-out-expo",
+                    linkClassName,
                     !current && "hover:text-accent",
                   )}
                 >

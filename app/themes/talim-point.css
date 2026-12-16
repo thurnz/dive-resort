@@ -1,0 +1,9 @@
+/*
+ * Talim Point theme: deep ocean, editorial. Its colors are the defaults in app/globals.css.
+ * Only the fonts live here, because not every other theme overrides the font variables.
+ * Values from DESIGN.md §3: Cormorant Garamond for display and the wordmark, Manrope for everything else.
+ */
+:root:has([data-theme="talim-point"]) {
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-logo: var(--font-display);
+}

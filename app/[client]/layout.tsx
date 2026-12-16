@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClientShellProvider } from "@/components/layout/ClientShell";
+import { EditorialNav } from "@/components/layout/EditorialNav";
 import { Nav } from "@/components/layout/Nav";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { EditorialFooter } from "@/components/sections/EditorialFooter";
 import { Footer } from "@/components/sections/Footer";
 import { clientSlugs, getClient } from "@/content/clients";
 
@@ -37,20 +39,34 @@ export default async function ClientLayout({
   if (!site) notFound();
 
   const homeHref = `/${site.slug}`;
+  const chrome = site.chrome ?? "standard";
 
   return (
     <div data-theme={site.slug}>
       <SkipLink label={site.ui.skipLink} />
-      <Nav
-        name={site.shortName}
-        homeHref={homeHref}
-        logo={site.logo}
-        label={site.ui.navLabel}
-        links={site.nav}
-        primaryAction={site.primaryAction}
-        openMenuLabel={site.ui.openMenu}
-        closeMenuLabel={site.ui.closeMenu}
-      />
+      {chrome === "editorial" ? (
+        <EditorialNav
+          name={site.shortName}
+          sub={site.wordmarkSub}
+          homeHref={homeHref}
+          label={site.ui.navLabel}
+          links={site.nav}
+          primaryAction={site.primaryAction}
+          openMenuLabel={site.ui.openMenu}
+          closeMenuLabel={site.ui.closeMenu}
+        />
+      ) : (
+        <Nav
+          name={site.shortName}
+          homeHref={homeHref}
+          logo={site.logo}
+          label={site.ui.navLabel}
+          links={site.nav}
+          primaryAction={site.primaryAction}
+          openMenuLabel={site.ui.openMenu}
+          closeMenuLabel={site.ui.closeMenu}
+        />
+      )}
       <main id="main" tabIndex={-1} className="outline-none">
         <ClientShellProvider
           value={{
@@ -58,12 +74,17 @@ export default async function ClientLayout({
             homeLabel: site.ui.homeLink,
             primaryAction: site.primaryAction,
             notFound: site.ui.notFound,
+            chrome,
           }}
         >
           {children}
         </ClientShellProvider>
       </main>
-      <Footer content={site.footer} />
+      {chrome === "editorial" ? (
+        <EditorialFooter content={site.footer} />
+      ) : (
+        <Footer content={site.footer} />
+      )}
     </div>
   );
 }
