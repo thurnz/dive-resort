@@ -202,8 +202,8 @@ export type EditorialServicesSection = {
 };
 
 export type FeaturedTestimonial = Testimonial & {
-  /** 48px round portrait of the guest. */
-  avatar: ImageSlot;
+  /** 48px round portrait of the guest. Leave out when there is none: the name then stands alone. */
+  avatar?: ImageSlot;
 };
 
 export type EditorialProofSection = {

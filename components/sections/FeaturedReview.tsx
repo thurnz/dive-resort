@@ -7,7 +7,7 @@ type FeaturedReviewProps = {
   className?: string;
 };
 
-/** Sand quote mark, large serif quote, then avatar, name and role · city. */
+/** Sand quote mark, large serif quote, then avatar (when there is one), name and role · city. */
 export function FeaturedReview({
   testimonial,
   className,
@@ -27,19 +27,19 @@ export function FeaturedReview({
         <p>{testimonial.quote}</p>
       </blockquote>
       <figcaption className="mt-8 flex items-center gap-4">
-        {avatar.kind === "photo" ? (
+        {avatar?.kind === "photo" ? (
           <Media
             image={avatar}
             sizes="48px"
             className="size-12 shrink-0 rounded-full"
           />
-        ) : (
+        ) : avatar ? (
           // TODO(asset): guest portrait. The 48px circle is too small for the placeholder label.
           <span
             aria-hidden="true"
             className="size-12 shrink-0 rounded-full bg-placeholder-2"
           />
-        )}
+        ) : null}
         <span className="flex flex-col">
           <span className="body-strong text-ink">{testimonial.name}</span>
           <span className="label text-ink-muted">

@@ -37,6 +37,6 @@ export function BookingBarField({
   );
 }
 
-/** Borderless control: 16/24 foam at 500, room above for the label. */
+/** Borderless control: 16/24 ink at 500, room above for the label. Date pickers follow the theme's color scheme. */
 export const barControlClasses =
-  "block min-h-11 w-full min-w-0 rounded bg-transparent px-4 pt-8 pb-3 body font-medium text-ink scheme-dark placeholder:text-ink-muted";
+  "block min-h-11 w-full min-w-0 rounded bg-transparent px-4 pt-8 pb-3 body font-medium text-ink placeholder:text-ink-muted";

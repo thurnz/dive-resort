@@ -114,6 +114,7 @@ const reservationsEmail = "dro@cocoviewresort.com";
 export const cocoView: SiteContent = {
   slug: "coco-view",
   status: "client supplied",
+  chrome: "editorial",
   name: "CoCo View Resort",
   shortName: "CoCo View",
   title: "CoCo View Resort · Dive resort on the reef in Roatan, Honduras",
@@ -158,23 +159,28 @@ export const cocoView: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Roatan, Honduras · Since 1982",
         headline: ["The reef starts", "at your door."],
         subline:
           "CoCo View sits on the edge of the world's second largest barrier reef. Shore dive our Front Yard any hour, day or night, or take a custom boat to Roatan's best sites.",
         proof: {
           text: "The most returned to dive resort in the world",
-          stars: false,
+          star: false,
         },
         image: photos.hero,
       },
     },
     {
-      type: "services",
+      type: "editorialTagline",
       content: {
-        eyebrow: "Eat, sleep, dive",
+        lead: "Dive, relax, dine and sleep.",
+        rest: "And repeat.",
+      },
+    },
+    {
+      type: "editorialServices",
+      content: {
         heading: "Everything is a few fin kicks away",
         intro:
           "Your room, the Clubhouse, the dock and the reef are all on one small key, reached only by boat.",
@@ -207,13 +213,6 @@ export const cocoView: SiteContent = {
             image: photos.overwater,
           },
         ],
-      },
-    },
-    {
-      type: "tagline",
-      content: {
-        lead: "Dive, relax, dine and sleep.",
-        rest: "And repeat.",
       },
     },
     {
@@ -346,11 +345,9 @@ export const cocoView: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
-        eyebrow: "Guest reviews",
         heading: "Why guests keep coming back",
-        headingVisible: true,
         stats: [
           {
             value: "2,012",
@@ -360,13 +357,14 @@ export const cocoView: SiteContent = {
           { value: "621", label: "Years our staff have worked here, together" },
           { value: "1,918", label: "Tanks filled in an average week" },
         ],
+        // Their reviews carry a headline, not a name, and no guest photo, so the featured review has no avatar.
+        featured: {
+          quote:
+            "Summer camp for scuba divers is the perfect description of this resort. We stayed in bungalow D and thoroughly enjoyed having a porch over the water…The staff is OUTSTANDING and always willing to go above and beyond.",
+          name: "Summer camp for divers",
+          details: ["Guest review"],
+        },
         testimonials: [
-          {
-            quote:
-              "Summer camp for scuba divers is the perfect description of this resort. We stayed in bungalow D and thoroughly enjoyed having a porch over the water…The staff is OUTSTANDING and always willing to go above and beyond.",
-            name: "Summer camp for divers",
-            details: ["Guest review"],
-          },
           {
             quote:
               "This little place is a hidden gem!…The reef is right outside your front door that you can simply walk off to….The staff treat you special, as if you are family.",
@@ -383,9 +381,8 @@ export const cocoView: SiteContent = {
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Our story",
         heading: "Roatan's most returned to dive resort",
         paragraphs: [
           "Bill and Evelyn Evans founded CoCo View in 1982. For over 40 years we've kept the same tradition of laid back comfort and excellent diving, and kept refining the dive operation around our guests.",
@@ -393,7 +390,9 @@ export const cocoView: SiteContent = {
           "Between dives, the Clubhouse is the heart of the resort: hearty buffets, a well stocked bar, a games room and a lending library, with local musicians and dancers some evenings.",
         ],
         link: { label: "Read our story", href: page("about") },
-        image: photos.resort,
+        mainImage: photos.resort,
+        detailImage: photos.boats,
+        badge: { label: "Since", value: "1982" },
       },
     },
     {
@@ -413,9 +412,15 @@ export const cocoView: SiteContent = {
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before you come to CoCo View",
+        help: {
+          before: "Still have a question?",
+          link: { label: "Contact us", href: page("contact") },
+          // Non-breaking hyphens keep the number on one line.
+          after: `or call toll free ${tollFree.label.replace(/-/g, "\u2011")}.`,
+        },
         items: [
           {
             question: "How do I get from the airport to the resort?",
@@ -461,18 +466,17 @@ export const cocoView: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["Come see why", "guests keep coming back."],
         subline:
           "Tell us your dates. Our reservation office will reply with room availability, rates for your group and a free airfare quote if you'd like one.",
-        guarantee: "Free airport transfers for stays of 5 nights or more.",
+        footnote: "Free airport transfers for stays of 5 nights or more.",
         secondary: {
-          label: `Call toll free ${tollFree.label}`,
+          label: `Or call toll free ${tollFree.label}`,
           href: tollFree.href,
-          icon: "phone",
         },
-        image: photos.reefEdge,
+        image: { ...photos.reefEdge, alt: "" },
         form: {
           kind: "booking",
           title: "Check availability",
