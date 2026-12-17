@@ -11,7 +11,7 @@ type EditorialHeroProps = {
   primaryAction: Action;
 };
 
-/** Full bleed photo, content anchored bottom left, full width like the nav (DESIGN.md §7, Hero). */
+/** Full bleed photo, content anchored bottom left inside the editorial container, like the nav (DESIGN.md §7, Hero). */
 export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
   return (
     <section
@@ -32,7 +32,7 @@ export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
         className="absolute inset-0 -z-10 bg-scrim-hero"
       />
 
-      <div className="w-full px-6 pt-24 pb-16 md:px-12">
+      <div className="mx-auto w-full max-w-editorial px-6 pt-24 pb-16 md:px-12">
         <h1
           id="hero-heading"
           className="max-w-hero-heading bg-linear-to-r from-heading-from to-heading-to bg-clip-text display-1 text-transparent"
