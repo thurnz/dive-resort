@@ -48,6 +48,7 @@ export default async function ClientLayout({
         <EditorialNav
           name={site.shortName}
           sub={site.wordmarkSub}
+          logo={site.logo}
           homeHref={homeHref}
           label={site.ui.navLabel}
           links={site.nav}

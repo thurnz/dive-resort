@@ -2,15 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { WavesIcon } from "@phosphor-icons/react/ssr";
 import type { SiteContent } from "@/content/types";
+import { cn } from "@/lib/utils";
 
 type LogoProps = {
   name: string;
   href: string;
   /** Client logo file; without one the waves mark is shown. */
   image?: SiteContent["logo"];
+  /** Text color of the name; defaults to ink. */
+  className?: string;
 };
 
-export function Logo({ name, href, image }: LogoProps) {
+export function Logo({ name, href, image, className }: LogoProps) {
   // A wide logo that already spells the name stands alone; its alt text names the link.
   if (image?.wordmark) {
     return (
@@ -29,7 +32,10 @@ export function Logo({ name, href, image }: LogoProps) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-11 items-center gap-2 font-logo body-strong whitespace-nowrap text-ink"
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2 font-logo body-strong whitespace-nowrap text-ink",
+        className,
+      )}
     >
       {image ? (
         <Image

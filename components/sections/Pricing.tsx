@@ -1,18 +1,25 @@
-import type { PricingSection } from "@/content/types";
+import type { Chrome, PricingSection } from "@/content/types";
 import { Section } from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 import { PriceGroupCard } from "./PriceGroupCard";
-import { SectionHeader } from "./SectionHeader";
+import { SectionIntro } from "./SectionIntro";
 
 type PricingProps = {
   content: PricingSection;
+  /** `editorial` swaps the eyebrow header for the hairline header and uses the editorial container. */
+  layout?: Chrome;
 };
 
 /** Price list grouped by who it's for, with what each price includes beside it. */
-export function Pricing({ content }: PricingProps) {
+export function Pricing({ content, layout = "standard" }: PricingProps) {
   return (
-    <Section id="pricing" labelledBy="pricing-heading">
-      <SectionHeader
+    <Section
+      id="pricing"
+      labelledBy="pricing-heading"
+      container={layout === "editorial" ? "editorial" : "default"}
+    >
+      <SectionIntro
+        layout={layout}
         id="pricing-heading"
         eyebrow={content.eyebrow}
         heading={content.heading}

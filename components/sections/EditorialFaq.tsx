@@ -7,7 +7,8 @@ type EditorialFaqProps = {
   content: EditorialFaqSection;
 };
 
-/** Heading block left, hairline question list right; the first question starts open (DESIGN.md §7, FAQ). */
+/** Heading block left, hairline question list right; the first question starts open (DESIGN.md §7, FAQ).
+ * Answers grow open and shut: `disclosure` utility in globals.css. */
 export function EditorialFaq({ content }: EditorialFaqProps) {
   const { help } = content;
 
@@ -35,7 +36,7 @@ export function EditorialFaq({ content }: EditorialFaqProps) {
             <details
               key={item.question}
               open={index === 0}
-              className="group border-t border-hairline"
+              className="group disclosure border-t border-hairline"
             >
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 title text-ink">
                 {item.question}
@@ -51,7 +52,7 @@ export function EditorialFaq({ content }: EditorialFaqProps) {
                   />
                 </span>
               </summary>
-              <p className="-mt-3 max-w-160 pb-6 body text-ink-muted">
+              <p className="max-w-160 pb-6 body text-ink-muted">
                 {item.answer}
               </p>
             </details>

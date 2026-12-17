@@ -16,6 +16,8 @@ export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
+      // data-over-media switches the editorial nav to its on-photo colors (globals.css).
+      data-over-media=""
       className="relative isolate flex min-h-svh items-end overflow-hidden bg-media-fallback md:min-h-230"
     >
       {/* TODO(asset): muted looping hero video with a still poster (priority), paused for reduced motion and save data. */}
@@ -33,7 +35,7 @@ export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
       <div className="w-full px-6 pt-24 pb-16 md:px-12">
         <h1
           id="hero-heading"
-          className="max-w-230 bg-linear-to-r from-heading-from to-heading-to bg-clip-text display-1 text-transparent"
+          className="max-w-hero-heading bg-linear-to-r from-heading-from to-heading-to bg-clip-text display-1 text-transparent"
         >
           {content.headline.map((line) => (
             <span key={line} className="block">
@@ -41,7 +43,7 @@ export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
             </span>
           ))}
         </h1>
-        <p className="mt-8 max-w-140 body-lg text-media-muted">
+        <p className="mt-8 max-w-hero-sub body-lg text-media-muted">
           {content.subline}
         </p>
 
@@ -50,15 +52,17 @@ export function EditorialHero({ content, primaryAction }: EditorialHeroProps) {
             {primaryAction.label}
             <ArrowRightIcon size={18} aria-hidden="true" />
           </ButtonLink>
-          {content.rating ? (
+          {content.proof ? (
             <p className="flex items-center gap-2 label text-media-muted">
-              <StarIcon
-                size={16}
-                weight="fill"
-                aria-hidden="true"
-                className="text-media-accent"
-              />
-              {content.rating}
+              {content.proof.star ? (
+                <StarIcon
+                  size={16}
+                  weight="fill"
+                  aria-hidden="true"
+                  className="text-media-accent"
+                />
+              ) : null}
+              {content.proof.text}
             </p>
           ) : null}
         </div>

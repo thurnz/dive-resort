@@ -67,13 +67,31 @@
   --color-line-strong: rgb(255 255 255 / 0.18);
   --color-line-button: rgb(255 255 255 / 0.3);
 
-  /* Editorial layout (Talim Point, DESIGN.md §2 "Overlays, glass and lines"). Only editorial components use these. */
+  /*
+   * Editorial layout (clients with chrome: "editorial"). Defaults are Talim Point, DESIGN.md §2
+   * "Overlays, glass and lines"; editorial themes override them. Only editorial components use these.
+   */
   --color-scrim-card: rgb(4 18 26 / 0.4);
   --color-glass-bar: rgb(4 18 26 / 0.7);
   --color-glass-badge: rgb(4 18 26 / 0.6);
   --color-hairline: rgb(255 255 255 / 0.12);
-  --color-line-nav: rgb(255 255 255 / 0.14);
+  --color-line-nav: rgb(255 255 255 / 0.14); /* nav rule over the page */
+  --color-line-nav-media: rgb(
+    255 255 255 / 0.14
+  ); /* nav rule over the hero photo */
   --color-line-photo: rgb(255 255 255 / 0.2);
+  --color-ink-soft: #c9dce2; /* mist: smaller review quotes on solid surfaces */
+  --color-footer-heading: #e6c190; /* sand: footer column headings */
+  /* Nav colors. Over the home hero photo the nav switches to the on-photo colors (see @layer base). */
+  --color-nav-ink: var(--color-ink);
+  --color-nav-muted: var(--color-ink-muted);
+  --color-nav-accent: var(--color-accent);
+  --color-nav-line: var(--color-line-nav);
+
+  /* Editorial radius (Talim: 4px photos and buttons, DESIGN.md §5) */
+  --radius-media: 0.25rem;
+  --radius-button: 0.25rem;
+  --radius-nav-button: 0.25rem;
 
   /* Hero headline text gradient (DESIGN.md §3, "Hero headline treatment") */
   --color-heading-from: #ffffff;
@@ -95,6 +113,8 @@
   --container-tagline: 960px; /* DESIGN.md §8: tagline statement */
   /* Editorial layout (Talim Point, DESIGN.md §4): 1344px including 48px side padding. */
   --container-editorial: 1344px;
+  --container-hero-heading: 920px; /* editorial hero headline */
+  --container-hero-sub: 560px; /* editorial hero subline */
 }
 
 /*
@@ -206,43 +226,44 @@
 }
 
 /*
- * Editorial text styles (Talim Point, DESIGN.md §3). Display styles use --font-display,
- * which the Talim theme sets to Cormorant Garamond.
+ * Editorial text styles. Defaults are Talim Point (DESIGN.md §3); editorial themes override the
+ * --display-*, --title-* variables. Display styles use --font-display (Cormorant Garamond for Talim).
  */
 @utility display-xl {
   font-family: var(--font-display);
-  font-size: 6rem;
+  font-size: var(--display-xl-size, 6rem);
   line-height: 1;
-  font-weight: 500;
+  font-weight: var(--display-weight, 500);
   text-wrap: balance;
 }
 @utility display-1 {
   font-family: var(--font-display);
-  font-size: 4.5rem;
+  font-size: var(--display-1-size, 4.5rem);
   line-height: 1;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-1-tracking, -0.01em);
   text-wrap: balance;
 }
 @utility display-2 {
   font-family: var(--font-display);
-  font-size: 3.75rem;
+  font-size: var(--display-2-size, 3.75rem);
   line-height: 1;
-  font-weight: 500;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-2-tracking, 0);
   text-wrap: balance;
 }
 @utility display-3 {
   font-family: var(--font-display);
-  font-size: 3rem;
-  line-height: 1;
-  font-weight: 500;
+  font-size: var(--display-3-size, 3rem);
+  line-height: var(--display-3-leading, 1);
+  font-weight: var(--display-weight, 500);
   text-wrap: balance;
 }
 @utility display-4 {
   font-family: var(--font-display);
-  font-size: 2.25rem;
-  line-height: 2.5rem;
-  font-weight: 500;
+  font-size: var(--display-4-size, 2.25rem);
+  line-height: var(--display-4-leading, 2.5rem);
+  font-weight: var(--display-weight, 500);
 }
 @utility wordmark {
   font-family: var(--font-logo);
@@ -252,9 +273,19 @@
   letter-spacing: 0.02em;
 }
 @utility title {
-  font-size: 1.25rem;
+  font-size: var(--title-size, 1.25rem);
   line-height: 1.75rem;
-  font-weight: 500;
+  font-weight: var(--title-weight, 500);
+}
+
+/* Editorial button padding (Talim: 16px 32px and 12px 24px, DESIGN.md §7). Themes set the variables. */
+@utility button-pad {
+  padding-block: var(--button-pad-y, 1rem);
+  padding-inline: var(--button-pad-x, 2rem);
+}
+@utility button-pad-sm {
+  padding-block: var(--button-pad-sm-y, 0.75rem);
+  padding-inline: var(--button-pad-sm-x, 1.5rem);
 }
 @utility link-caps {
   font-size: 0.875rem;
@@ -300,19 +331,19 @@
     line-height: 1;
   }
   .display-xl {
-    font-size: 3.75rem;
+    font-size: var(--display-xl-size-sm, 3.75rem);
     line-height: 1;
   }
   .display-1 {
-    font-size: 3rem;
-    line-height: 1;
+    font-size: var(--display-1-size-sm, 3rem);
+    line-height: var(--display-1-leading-sm, 1);
   }
   .display-2 {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
+    font-size: var(--display-2-size-sm, 2.25rem);
+    line-height: var(--display-2-leading-sm, 2.5rem);
   }
   .display-3 {
-    font-size: 1.875rem;
+    font-size: var(--display-3-size-sm, 1.875rem);
     line-height: 2.25rem;
   }
 }
@@ -341,6 +372,62 @@
 
   summary::-webkit-details-marker {
     display: none;
+  }
+
+  /*
+   * Editorial nav over the home hero photo: on-photo colors, unless its menu panel is open.
+   * The hero marks itself with data-over-media; the nav header comes before <main>.
+   */
+  [data-editorial-nav]:has(~ main [data-over-media]):not(
+      :has([aria-expanded="true"])
+    ) {
+    --color-nav-ink: var(--color-media-ink);
+    --color-nav-muted: var(--color-media-muted);
+    --color-nav-accent: var(--color-media-accent);
+    --color-nav-line: var(--color-line-nav-media);
+  }
+}
+
+/*
+ * FAQ answers grow open and shut (250ms) and fade. Put on <details>; the answer follows the <summary>.
+ * Without ::details-content support they snap, as before. Reduced motion: fade only.
+ */
+@utility disclosure {
+  interpolate-size: allow-keywords;
+
+  /* The answer sits 12px under the question, inside the summary's bottom padding. */
+  & > summary + * {
+    margin-block-start: calc(--spacing(3) * -1);
+  }
+
+  @supports selector(::details-content) {
+    /* The answer's pull up moves onto its box, which clips while it animates. */
+    & > summary + * {
+      margin-block-start: 0;
+    }
+
+    &::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition-property:
+        block-size, margin-block-start, opacity, content-visibility;
+      transition-duration: 250ms;
+      transition-timing-function: var(--ease-out-expo);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      margin-block-start: calc(--spacing(3) * -1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content {
+        transition-property: opacity, content-visibility;
+      }
+    }
   }
 }
 

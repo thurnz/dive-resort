@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 
 type SectionHeaderProps = {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   intro: string;
 };
@@ -17,7 +17,7 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div>
-        <Eyebrow text={eyebrow} />
+        {eyebrow ? <Eyebrow text={eyebrow} /> : null}
         <h2 id={id} className="heading-2 text-ink">
           {heading}
         </h2>

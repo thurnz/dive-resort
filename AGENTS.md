@@ -233,7 +233,7 @@ A client config must satisfy the shared `SiteContent` type. Unknown slugs call `
 
 - Fonts via `next/font` with `display: swap`, only the weights `DESIGN.md` uses.
 - No layout shift: reserve space for images, embeds and fonts.
-- Animate only `transform` and `opacity`. Trigger scroll effects with `IntersectionObserver`, never an unthrottled scroll listener.
+- Animate `transform` and `opacity`. Content that opens and closes in place (accordions, disclosures) may also animate its height and the gap above it, clipped while it moves; `DESIGN.md` lists where. Never animate width, margin, padding or position (`top`, `left`) anywhere else. Trigger scroll effects with `IntersectionObserver`, never an unthrottled scroll listener.
 - Keep client JavaScript small; check `npm run build` output for unexpectedly large routes.
 - Target Lighthouse 90+ on Performance, Accessibility, Best Practices and SEO (mobile).
 

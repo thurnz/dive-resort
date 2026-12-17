@@ -1,13 +1,16 @@
 import Link from "next/link";
-import type { Action } from "@/content/types";
+import type { Action, SiteContent } from "@/content/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 
 type EditorialNavProps = {
   name: string;
-  /** Small uppercase line under the name. */
+  /** Small uppercase line under the name, shown with the text wordmark. */
   sub?: string;
+  /** Client logo: shown with the name instead of the text wordmark. */
+  logo?: SiteContent["logo"];
   homeHref: string;
   label: string;
   links: Action[];
@@ -16,14 +19,19 @@ type EditorialNavProps = {
   closeMenuLabel: string;
 };
 
+const navColor =
+  "text-nav-ink hover:text-nav-accent focus-visible:outline-nav-accent";
+
 /**
- * Full width transparent bar over the hero with a bottom rule (DESIGN.md §7, Navigation).
- * Wordmark left; links and the button together on the right. It scrolls away with the page.
+ * Full width transparent bar over the hero with a bottom rule (Talim DESIGN.md §7, Navigation).
+ * Logo left; links and the button together on the right. It scrolls away with the page.
+ * Colors come from the nav-* tokens, which switch to the on-photo colors over the home hero (globals.css).
  * The nav is `isolate`, so the mobile menu's fixed panel sits behind the logo and close button.
  */
 export function EditorialNav({
   name,
   sub,
+  logo,
   homeHref,
   label,
   links,
@@ -32,23 +40,36 @@ export function EditorialNav({
   closeMenuLabel,
 }: EditorialNavProps) {
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header data-editorial-nav="" className="absolute inset-x-0 top-0 z-50">
       <nav
         aria-label={label}
-        className="relative isolate flex items-center justify-between gap-4 border-b border-line-nav px-6 py-6 md:px-12"
+        className="relative isolate flex items-center justify-between gap-4 border-b border-nav-line px-6 py-6 transition-colors duration-300 ease-out-expo md:px-12"
       >
-        <Link
-          href={homeHref}
-          className="flex min-h-11 flex-col justify-center text-ink"
-        >
-          <span className="wordmark whitespace-nowrap">{name}</span>
-          {sub ? (
-            <span className="wordmark-sub text-ink-muted">{sub}</span>
-          ) : null}
-        </Link>
+        {logo ? (
+          <Logo
+            name={name}
+            href={homeHref}
+            image={logo}
+            className="text-nav-ink focus-visible:outline-nav-accent"
+          />
+        ) : (
+          <Link
+            href={homeHref}
+            className="flex min-h-11 flex-col justify-center text-nav-ink focus-visible:outline-nav-accent"
+          >
+            <span className="wordmark whitespace-nowrap">{name}</span>
+            {sub ? (
+              <span className="wordmark-sub text-nav-muted">{sub}</span>
+            ) : null}
+          </Link>
+        )}
 
         <div className="flex items-center gap-2 lg:gap-8">
-          <NavLinks links={links} className="hidden gap-8 lg:flex" />
+          <NavLinks
+            links={links}
+            className="hidden gap-8 lg:flex"
+            linkClassName={navColor}
+          />
           {/*
            * TODO(design): DESIGN.md §7 puts the button beside the menu icon on phones, but wordmark, button and
            * icon need about 410px. Below 640px the button is hidden; the hero's primary button is on the first screen.
@@ -65,6 +86,7 @@ export function EditorialNav({
             openLabel={openMenuLabel}
             closeLabel={closeMenuLabel}
             linkClassName="display-3"
+            buttonClassName={navColor}
             className="lg:hidden"
           />
         </div>

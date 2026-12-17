@@ -37,7 +37,7 @@ export function EditorialProof({ content }: EditorialProofProps) {
         {content.testimonials.map((testimonial) => (
           <li key={testimonial.name} className="border-t border-hairline pt-8">
             <figure>
-              <blockquote className="body-lg text-media-muted">
+              <blockquote className="body-lg text-ink-soft">
                 <p>“{testimonial.quote}”</p>
               </blockquote>
               <figcaption className="mt-6 label text-ink-muted">

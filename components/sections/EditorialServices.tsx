@@ -1,5 +1,6 @@
 import type { EditorialServicesSection } from "@/content/types";
 import { Section } from "@/components/ui/Section";
+import { EditorialSectionHeader } from "./EditorialSectionHeader";
 import { EditorialServiceColumn } from "./EditorialServiceColumn";
 
 type EditorialServicesProps = {
@@ -19,16 +20,15 @@ export function EditorialServices({ content }: EditorialServicesProps) {
       container="editorial"
       className="pt-0 md:pt-0"
     >
-      <div className="flex flex-col gap-6 border-t border-hairline pt-12 lg:flex-row lg:items-end lg:justify-between">
-        <h2 id="services-heading" className="display-2 text-ink">
-          {content.heading}
-        </h2>
-        <p className="max-w-105 body text-ink-muted">{content.intro}</p>
-      </div>
+      <EditorialSectionHeader
+        id="services-heading"
+        heading={content.heading}
+        intro={content.intro}
+      />
 
       <ul className="mt-8 grid gap-8 md:mt-12 xl:grid-cols-3 xl:gap-6">
         {content.items.map((service) => (
-          <li key={service.href}>
+          <li key={service.title}>
             <EditorialServiceColumn service={service} />
           </li>
         ))}

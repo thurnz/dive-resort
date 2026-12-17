@@ -19,15 +19,15 @@ export function EditorialFooter({ content }: EditorialFooterProps) {
             <p className="display-xl whitespace-nowrap text-footer-ink">
               {content.brand}
             </p>
-            <p className="mt-4 label text-footer-muted">
+            <p className="mt-4 max-w-sm label text-footer-muted">
               {content.description}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 md:gap-16">
+          <div className="grid grid-cols-2 gap-8 md:flex md:gap-16">
             {content.columns.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
-                <h2 className="overline-label text-footer-accent">
+                <h2 className="overline-label text-footer-heading">
                   {column.heading}
                 </h2>
                 {/* TODO(design): links are 12px apart in DESIGN.md §7; each keeps a 44px touch target (AGENTS.md §11), so rows sit 44px apart. */}
@@ -43,12 +43,19 @@ export function EditorialFooter({ content }: EditorialFooterProps) {
               </nav>
             ))}
 
-            <div>
-              <h2 className="overline-label text-footer-accent">
+            {/* Full row on phones, so long contact lines (emails) don't break. */}
+            <div className="col-span-2">
+              <h2 className="overline-label text-footer-heading">
                 {content.visit.heading}
               </h2>
-              <address className="mt-4 flex flex-col gap-3 label text-footer-muted not-italic">
-                <span>{content.visit.address.join(" ")}</span>
+              <address className="mt-4 flex flex-col gap-3 label wrap-anywhere text-footer-muted not-italic">
+                <span>
+                  {content.visit.address.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </span>
                 {content.visit.contact.map((line) => (
                   <span key={line}>{line}</span>
                 ))}

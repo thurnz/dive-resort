@@ -25,7 +25,7 @@ export function AboutCollage({
         <Media
           image={mainImage}
           sizes="(min-width: 1024px) 540px, 80vw"
-          className="h-72 rounded md:h-130"
+          className="h-72 rounded-media md:h-130"
         />
         <p className="absolute top-6 -left-12 flex size-24 flex-col items-center justify-center rounded-full border border-accent bg-glass-badge text-center backdrop-blur-sm md:top-12 md:-left-24 md:size-32">
           <span className="overline-label text-accent">{badge.label}</span>
@@ -36,7 +36,7 @@ export function AboutCollage({
       <Media
         image={detailImage}
         sizes="(min-width: 1024px) 300px, 44vw"
-        className="absolute bottom-0 left-0 h-48 w-11/25 rounded border-8 border-band md:h-80"
+        className="absolute bottom-0 left-0 h-48 w-11/25 rounded-media border-8 border-band md:h-80"
       />
     </div>
   );

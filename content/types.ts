@@ -99,7 +99,8 @@ export type Feature = {
 };
 
 export type FeaturesSection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   items: Feature[];
@@ -124,7 +125,8 @@ export type PriceGroup = {
 };
 
 export type PricingSection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   groups: PriceGroup[];
@@ -163,7 +165,8 @@ export type AboutSection = {
 };
 
 export type GallerySection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   /** Five images fill the mosaic: the first is the large one. Placeholders stand in until a photo is large enough. */
@@ -187,8 +190,8 @@ export type EditorialHero = {
   /** One entry per line; break where the thought breaks. */
   headline: string[];
   subline: string;
-  /** Rating line next to the primary action, shown after one star. */
-  rating?: string;
+  /** Short proof line next to the primary action. One star only when there is a real rating behind it. */
+  proof?: { text: string; star: boolean };
   image: ImageSlot;
 };
 
@@ -238,7 +241,8 @@ export type EditorialCtaSection = {
   footnote: string;
   secondary: Action;
   image: ImageSlot;
-  form: BookingFormContent;
+  /** A booking form renders as the one row bar; an inquiry form as a centered glass panel. */
+  form: CtaFormContent;
 };
 
 /* ------------------------------------------------------------------- Forms */

@@ -60,7 +60,7 @@ export const talimPoint: SiteContent = {
         headline: ["Leave Manila on Friday.", "Be on the reef wall by noon."],
         subline:
           "Small group boat dives on the walls and macro sites of Anilao, PADI courses for every level, and rooms thirty steps from the dive deck.",
-        rating: "4.9 from 412 diver reviews",
+        proof: { text: "4.9 from 412 diver reviews", star: true },
         image: {
           kind: "placeholder",
           description:

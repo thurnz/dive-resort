@@ -109,6 +109,8 @@ const whatsApp = "https://api.whatsapp.com/send?phone=639952801505";
 
 export const passionDive: SiteContent = {
   slug: "passion-dive",
+  // Home sections, nav and footer follow docs/design/mockup-home.png; colors, type and radius stay Passion's.
+  chrome: "editorial",
   status: "client supplied",
   name: "Passion Dive",
   shortName: "Passion Dive",
@@ -146,7 +148,6 @@ export const passionDive: SiteContent = {
     notFound: {
       title: "Page not found",
       description: "This page isn't here.",
-      eyebrow: "Error 404",
       heading: "This page swam away",
       body: "The page you're looking for isn't here. Head back to the home page, or tell us your dates and we'll plan your dive.",
     },
@@ -154,23 +155,28 @@ export const passionDive: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Kontiki Marina, Mactan, Cebu · Since 2011",
         headline: ["Step off our deck", "and onto the reef."],
         subline:
           "Passion Dive is a PADI and SSI dive center right on the water in Mactan. Try your first dive, explore the house reef and marine sanctuaries, or get certified in two days.",
         proof: {
           text: "Instructors in English, Tagalog, Visaya and Korean",
-          stars: false,
+          star: false,
         },
         image: photos.hero,
       },
     },
     {
-      type: "services",
+      type: "editorialTagline",
       content: {
-        eyebrow: "Find your perfect dive",
+        lead: "Feel the depth of the ocean,",
+        rest: "not the barrier of language.",
+      },
+    },
+    {
+      type: "editorialServices",
+      content: {
         heading: "Three ways into the water",
         intro:
           "First breath underwater or hundredth dive, gear rental and the necessary fees are in every price.",
@@ -206,16 +212,8 @@ export const passionDive: SiteContent = {
       },
     },
     {
-      type: "tagline",
-      content: {
-        lead: "Feel the depth of the ocean,",
-        rest: "not the barrier of language.",
-      },
-    },
-    {
       type: "features",
       content: {
-        eyebrow: "Why dive with Passion",
         heading: "More than a dive shop",
         intro: "We are your trusted, professional partners in the water.",
         items: [
@@ -245,7 +243,6 @@ export const passionDive: SiteContent = {
     {
       type: "pricing",
       content: {
-        eyebrow: "Services and pricing",
         heading: "Clear prices, gear included",
         intro:
           "Every price is per person, in Philippine pesos (PHP). Bigger groups pay less on boat trips.",
@@ -333,11 +330,21 @@ export const passionDive: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
-        eyebrow: "Google reviews",
         heading: "What our happy divers say",
-        headingVisible: true,
+        featured: {
+          quote:
+            "The best dive shop ever in Cebu. All staffs are kindly welcoming me. I took free diving lessons and successfully got one. Anyone looking for dive shop here, that could be best choice for sure.",
+          name: "Roy Kim",
+          details: ["Google review"],
+          // TODO(asset): reviewer photo, with their consent. Avatars use placeholder-2 (DESIGN.md §2).
+          avatar: {
+            kind: "placeholder",
+            description: "Portrait of Roy Kim",
+            tone: "2",
+          },
+        },
         stats: [
           { value: "15+", label: "Years diving Mactan, since 2011" },
           { value: "4", label: "Languages spoken by our team" },
@@ -353,12 +360,6 @@ export const passionDive: SiteContent = {
           },
           {
             quote:
-              "The best dive shop ever in Cebu. All staffs are kindly welcoming me. I took free diving lessons and successfully got one. Anyone looking for dive shop here, that could be best choice for sure.",
-            name: "Roy Kim",
-            details: ["Google review"],
-          },
-          {
-            quote:
               "I took the Open Water + Advanced course. Nick is a star instructor! I was a total non-swimmer, but I completed it… Also, the food is so delicious… the daily Korean lunch was amazing.",
             name: "Goojikgoojik",
             details: ["Google review", "Translated from Korean"],
@@ -367,22 +368,23 @@ export const passionDive: SiteContent = {
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Our story",
         heading: "A decade of passion, a lifetime of trust",
         paragraphs: [
           "Since 2011, we've grown from a small shop in Tambuli into the Passion Dive Center you see today. We're not just a dive shop; we're a home for divers, built on safety, professionalism and a true passion for the sea.",
           "We moved to Kontiki in 2014 for better facilities, and in 2018 changed our name from Poseidon to Passion Dive. Our commitment to safe, professional and unforgettable diving in Mactan has never wavered.",
         ],
         link: { label: "Read our full story", href: page("about") },
-        image: photos.shopFront,
+        mainImage: photos.shopFront,
+        // The boat photo is also the CTA backdrop; cropped to a portrait it frames the divers on deck.
+        detailImage: { ...photos.boat, focus: "center" },
+        badge: { label: "Since", value: "2011" },
       },
     },
     {
       type: "gallery",
       content: {
-        eyebrow: "Life at Kontiki",
         heading: "The reef starts at our steps",
         intro:
           "Clear water below the deck, tanks filled before you arrive, and boat trips out to the sanctuaries and beyond.",
@@ -396,9 +398,14 @@ export const passionDive: SiteContent = {
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before you dive with us",
+        help: {
+          before: "Still have a question?",
+          link: { label: "Contact us", href: page("contact") },
+          after: "and our team will get back to you.",
+        },
         items: [
           {
             question: "Do I need a diving certification?",
@@ -439,16 +446,15 @@ export const passionDive: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["Your Cebu", "adventure awaits."],
         subline:
           "Tell us your dates and group size. Our multilingual team will reply with availability and the best package for your group.",
-        guarantee: "Intro dives need no booking. Walk in daily, 9 AM to 5 PM.",
+        footnote: "Intro dives need no booking. Walk in daily, 9 AM to 5 PM.",
         secondary: {
-          label: "Chat on WhatsApp",
+          label: "Or chat on WhatsApp",
           href: whatsApp,
-          icon: "whatsapp",
         },
         image: { ...photos.boat, alt: "" },
         form: {
@@ -566,7 +572,6 @@ export const passionDive: SiteContent = {
       title: "About us",
       description:
         "Passion Dive has guided divers in Mactan, Cebu since 2011, with PADI and SSI instructors in four languages.",
-      eyebrow: "About us",
       heading: "Our story, team and promise",
       body: "The full story of our journey from Tambuli to Kontiki, and the instructors who'll dive with you, is coming to this page. Until then, tell us your dates and we'll plan your dive.",
     },
@@ -574,7 +579,6 @@ export const passionDive: SiteContent = {
       title: "Services and pricing",
       description:
         "Intro diving from ₱2,000, fun dives from ₱2,000 and SSI courses from ₱16,000 in Mactan, Cebu. Gear rental included.",
-      eyebrow: "Services and pricing",
       heading: "Every dive, every price",
       body: "The full price list is on its way to this page. The home page already shows every current price, and we're happy to quote your group directly.",
     },
@@ -582,7 +586,6 @@ export const passionDive: SiteContent = {
       title: "Fun diving",
       description:
         "Beach dives on the Kontiki house reef and boat dives to Hilutungan, Nalusuan, Olango, Bus Point and Buyong Point.",
-      eyebrow: "Fun diving",
       heading: "Beach and boat dives around Mactan",
       body: "Dive site guides for Hilutungan, Nalusuan, Olango, Bus Point and Buyong Point are coming here. Until then, tell us your dates and certification level.",
     },
@@ -590,7 +593,6 @@ export const passionDive: SiteContent = {
       title: "Group diving",
       description:
         "A group diving program for 5 or more divers, with BBQ dinner and free transfers included.",
-      eyebrow: "Group trips",
       heading: "Dive trips for clubs and groups",
       body: "Our program for 5 or more divers runs at least 2 days, with a BBQ dinner, free transfers and an itinerary built around your group. Details are coming to this page.",
     },
@@ -598,7 +600,6 @@ export const passionDive: SiteContent = {
       title: "Island hopping",
       description:
         "Private island hopping tours from our shop, with snorkeling, Korean style lunch and free GoPro or Insta360 photos.",
-      eyebrow: "Island hopping",
       heading: "A day on the turquoise water",
       body: "Private tours with snorkeling, a Korean style lunch and free GoPro or Insta360 photos. Routes and prices are coming to this page; ask us for a quote in the meantime.",
     },
@@ -606,7 +607,6 @@ export const passionDive: SiteContent = {
       title: "Contact us",
       description:
         "Find Passion Dive at Kontiki Marina, Mactan. Call, email or message us on WhatsApp, KakaoTalk, LINE or WeChat.",
-      eyebrow: "Contact us",
       heading: "Find us at Kontiki Marina",
       body: "Look for the ‘Poseidon Dive (Passion Dive)’ sign as you enter Kontiki. It's an easy Grab or taxi ride. A map and all our messaging channels are coming to this page.",
     },
@@ -614,14 +614,12 @@ export const passionDive: SiteContent = {
       title: "Booking and cancellation policy",
       description:
         "Deposits, refunds and weather cancellations for fun diving and courses at Passion Dive.",
-      eyebrow: "Policies",
       heading: "Booking and cancellation policy",
       body: "Fun diving and courses need a deposit. We refund 50% of it if you cancel 7 or more days before, 30% at 4 to 6 days, and nothing within 3 days. Weather cancellations can be moved or fully refunded.",
     },
     privacy: {
       title: "Privacy policy",
       description: "How Passion Dive handles your personal data.",
-      eyebrow: "Policies",
       heading: "Privacy policy",
       // TODO(content): client supplied privacy policy.
       body: "We'll publish our privacy policy here before the site goes live.",

@@ -17,12 +17,14 @@ import {
   WavesIcon,
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
-import type { FeatureIcon, FeaturesSection } from "@/content/types";
+import type { Chrome, FeatureIcon, FeaturesSection } from "@/content/types";
 import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "./SectionHeader";
+import { SectionIntro } from "./SectionIntro";
 
 type FeaturesProps = {
   content: FeaturesSection;
+  /** `editorial` swaps the eyebrow header for the hairline header and uses the editorial container. */
+  layout?: Chrome;
 };
 
 const icons: Record<FeatureIcon, Icon> = {
@@ -45,10 +47,16 @@ const icons: Record<FeatureIcon, Icon> = {
 };
 
 /** Reasons to choose the client: icon, title and a short proof line each. */
-export function Features({ content }: FeaturesProps) {
+export function Features({ content, layout = "standard" }: FeaturesProps) {
   return (
-    <Section id="why" labelledBy="why-heading" tone="band">
-      <SectionHeader
+    <Section
+      id="why"
+      labelledBy="why-heading"
+      container={layout === "editorial" ? "editorial" : "default"}
+      tone="band"
+    >
+      <SectionIntro
+        layout={layout}
         id="why-heading"
         eyebrow={content.eyebrow}
         heading={content.heading}

@@ -23,6 +23,7 @@ type HomeSectionsProps = {
 };
 
 function renderSection(section: HomeSection, site: SiteContent) {
+  const layout = site.chrome ?? "standard";
   switch (section.type) {
     case "hero":
       return (
@@ -33,15 +34,15 @@ function renderSection(section: HomeSection, site: SiteContent) {
     case "services":
       return <Services content={section.content} />;
     case "features":
-      return <Features content={section.content} />;
+      return <Features content={section.content} layout={layout} />;
     case "pricing":
-      return <Pricing content={section.content} />;
+      return <Pricing content={section.content} layout={layout} />;
     case "socialProof":
       return <SocialProof content={section.content} />;
     case "about":
       return <About content={section.content} />;
     case "gallery":
-      return <Gallery content={section.content} />;
+      return <Gallery content={section.content} layout={layout} />;
     case "faq":
       return <Faq content={section.content} />;
     case "cta":

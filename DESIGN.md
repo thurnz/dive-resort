@@ -172,7 +172,7 @@ Everything else is square. Nested radius: when one shape sits inside another wit
 - **Logo left:** `wordmark` "Talim Point" with `wordmark-sub` "Dive resort" underneath, left aligned.
 - **Right group:** all links together (Diving, Courses, Stay, Gallery, About, Contact) in `label`, 32px apart, then the sand button (`button-sm`, padding 12px 24px, `rounded`). Never split the links around the logo.
 - Current page: `aria-current="page"`. Hover: `foam` → `sand`.
-- Phones: logo left, button + menu icon right. The menu opens as a full height `abyss` panel at 95% with a strong blur; links in `display-3`, fading up 24px with a 60ms stagger (under 400ms total). The icon morphs between open and close.
+- Phones: logo left, button + menu icon right. The menu opens as a full height `abyss` panel at 95% with a strong blur; links in `display-3`, each fading up 24px over 250ms with a 30ms stagger (400ms total for six links). The icon morphs between open and close.
 
 ### Buttons and links
 
@@ -198,7 +198,8 @@ States: hover lightens sand slightly; active `scale(0.98)`; focus a 2px `sand` o
 - Section header row: a full-width `hairline` above, then `display-2` "Three ways in" on the left and a short `body` intro in `tide` (max 420px) on the right.
 - Each column is a link to its sub page: min height 680px, `rounded`, photo full bleed under `scrim-card`, padding 40px, content at the bottom.
 - Content: `display-3` title, `body` description in `mist`, then a `line-photo` rule with the price (left) and "Explore →" (right) in `label-strong`. No labels or numbers above the title.
-- Hover: photo scales to 1.04 inside the column.
+- Hover or keyboard focus: photo scales to 1.04 inside the column; the `scrim-card` overlay lifts off the top of the photo (clear above 80% of the height, fading out from 45%; the bottom 45%, behind the text, stays as dark as at rest); "Explore" turns `media-accent` and its "→" nudges 4px right.
+- Press: the whole column scales to 0.98.
 
 ### Social proof
 - **Featured review:** sand quote mark (40 × 32), `display-3` quote in `foam`, then a 48px round avatar, name (`body-strong`) and role · city (`label`, `tide`).
@@ -271,14 +272,18 @@ Sub pages (Diving, Courses, Stay, Gallery, About, Contact) reuse the nav, type s
 |---|---|
 | `ease-out-expo` | `cubic-bezier(0.22, 1, 0.36, 1)` (the only easing curve) |
 | `duration-layout` | 500ms (position, transforms) |
-| `duration-hover` | 300ms (color and opacity; never under 200ms) |
+| `duration-hover` | 300ms for color and opacity on links and text. Buttons change on hover over their release timing, 160ms. Never under 160ms. |
+| `duration-press` | 100ms press, 160ms release (`scale(0.98)` on buttons and service columns) |
 | `duration-reveal` | 700ms |
 
-- Animate only `transform` and `opacity`.
+- Animate `transform` and `opacity`. Content that opens and closes in place (FAQ answers) may also animate its height and the gap above it, clipped while it moves. Never animate width, margin, padding or position (`top`, `left`) anywhere else.
 - **Section reveal:** sections rise 32px and fade in once on entering the viewport (IntersectionObserver); no replay.
 - **Tagline reveal:** each word moves from `foam-dim` to `foam` in reading order as it crosses a line about 60% down the viewport.
-- **Service columns:** photo scale 1 → 1.04 on hover over 500ms.
-- **Reduced motion:** no movement; reveals become a simple fade and the tagline shows fully in `foam`.
+- **Service columns:** on hover or keyboard focus, photo scale 1 → 1.04 and the overlay crossfade (see §7) over 500ms; the arrow nudges over 200ms. Press scale per `duration-press`.
+- **Mobile menu:** links fade up 24px over 250ms, 30ms apart; the last of six settles at 400ms.
+- **FAQ:** answers open and close over 250ms (height and opacity); the plus turns into a minus.
+- **Form confirmation:** rises 8px and fades in over 400ms when it replaces the form.
+- **Reduced motion:** no movement; reveals, the menu links, FAQ answers and the form confirmation become a simple fade; the tagline shows fully in `foam`; service photos don't zoom and the arrow doesn't nudge. Press feedback (`scale(0.98)`) stays.
 
 ---
 
