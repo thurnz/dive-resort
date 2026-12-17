@@ -61,3 +61,57 @@
   --elevation-card:
     0 1px 2px rgb(11 37 69 / 0.06), 0 12px 32px rgb(11 37 69 / 0.08);
 }
+
+/*
+ * Editorial layout (home sections, nav and footer laid out like docs/design/mockup-home.png).
+ * Passion's own type, radius and colors from docs/clients/passion-dive/DESIGN.md §2, §3, §5 and §7.
+ */
+:root:has([data-theme="passion-dive"]) {
+  /* Display styles map to Passion's heading styles: display-1 → heading-1, display-2 → heading-2, display-3 → heading-4. */
+  --display-weight: 600;
+  /* TODO(design): the footer wordmark has no Passion style; heading-1 is the nearest. */
+  --display-xl-size: 3.75rem;
+  --display-xl-size-sm: 2.25rem;
+  --display-1-size: 3.75rem;
+  --display-1-size-sm: 2.25rem;
+  --display-1-leading-sm: 2.5rem;
+  --display-1-tracking: -0.02em;
+  --display-2-size: 3rem;
+  --display-2-size-sm: 1.875rem;
+  --display-2-leading-sm: 2.25rem;
+  --display-2-tracking: -0.02em;
+  /* TODO(design): stat values and the featured quote also use display-3, so they get heading-4 (30/36), not stat or quote. */
+  --display-3-size: 1.875rem;
+  --display-3-leading: 2.25rem;
+  --display-4-size: 1.875rem;
+  --display-4-leading: 2.25rem;
+  --title-size: 1.125rem; /* title-2 */
+  --title-weight: 600;
+
+  /* Buttons: primary 12px 24px rounded-xl; nav CTA 8px 16px rounded-full. Photos rounded-3xl. */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-pad-sm-y: 0.5rem;
+  --button-pad-sm-x: 1rem;
+  --radius-button: 0.75rem;
+  --radius-nav-button: 9999px;
+  --radius-media: 1.5rem;
+
+  --container-hero-heading: 680px;
+  --container-hero-sub: 680px;
+
+  /* Same navy layer as scrim-hero (DESIGN.md §2). */
+  --color-scrim-card: rgb(11 37 69 / 0.6);
+  --color-glass-bar: rgb(255 255 255 / 0.97); /* glass-form */
+  --color-glass-badge: rgb(255 255 255 / 0.92); /* glass-card */
+  --color-hairline: rgb(11 37 69 / 0.12); /* line */
+  --color-line-nav: rgb(11 37 69 / 0.12); /* line */
+  --color-line-nav-media: rgb(
+    255 255 255 / 0.12
+  ); /* footer-line: white rule over the hero */
+  --color-line-photo: rgb(
+    255 255 255 / 0.12
+  ); /* footer-line: rule inside service photos */
+  --color-ink-soft: #0b2545; /* ink: review quotes */
+  --color-footer-heading: #ffffff; /* footer-ink */
+}

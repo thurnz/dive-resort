@@ -50,7 +50,7 @@ Light theme. Token names are the shared semantic names every theme fills in (`ap
 | `media-ink` | `#FFFFFF` | Headings on photos (CTA), secondary button text |
 | `media-muted` | `#E6F4F7` (spray) | Sublines and proof text on photos |
 | `media-accent` | `#B5F1F6` (shallows) | Hero eyebrow, secondary button hover border |
-| `glass-ink` | `#0B2545` | Text on white glass (service card caption, inquiry form) |
+| `glass-ink` | `#0B2545` | Text on white glass (inquiry form) |
 | `glass-muted` | `#3D4E64` (slate deep) | Descriptions and form labels on glass |
 | `control` | `#FFFFFF` | Input and select fill |
 | `control-ink` | `#0B2545` | Input text |
@@ -65,13 +65,15 @@ Light theme. Token names are the shared semantic names every theme fills in (`ap
 | Token | Value | Use |
 |---|---|---|
 | `scrim-hero` | `rgb(11 37 69 / 0.6)` | Flat navy layer over the hero photo |
+| `scrim-card` | `rgb(11 37 69 / 0.6)` | Navy layer over service column photos (same as `scrim-hero`) |
 | `scrim-cta` | `rgb(11 37 69 / 0.65)` | Flat navy layer over the CTA photo |
 | `glass-nav` | `rgb(255 255 255 / 0.85)` | Nav pill, with background blur |
-| `glass-card` | `rgb(255 255 255 / 0.92)` | Service card caption panel |
+| `glass-card` | `rgb(255 255 255 / 0.92)` | About badge ("Since 2011"), set as `glass-badge` |
 | `glass-form` | `rgb(255 255 255 / 0.97)` | Inquiry form panel |
 | `line-subtle` | `rgb(11 37 69 / 0.08)` | Card borders, price row dividers |
 | `line` | `rgb(11 37 69 / 0.12)` | Dividers |
 | `line-glass` | `rgb(11 37 69 / 0.1)` | Glass panel borders |
+| `line-photo` | `rgb(255 255 255 / 0.12)` | Price rule inside service columns |
 | `line-strong` | `rgb(11 37 69 / 0.22)` | Input borders |
 | `line-button` | `rgb(255 255 255 / 0.6)` | Secondary button border on photos |
 | `heading-from` → `heading-to` | `#FFFFFF` → `#C4ECF2` | Hero heading text gradient |
@@ -98,7 +100,7 @@ Shared with every theme (`app/globals.css`). Same names, sizes and line heights 
 |---|---|---|---|
 | `heading-1` | 60/60 (36/40 on phones) | 600 | Hero, tagline, CTA heading, page titles |
 | `heading-2` | 48/48 (30/36 on phones) | 600 | Section headings |
-| `heading-4` | 30/36 | 600 | Service card titles |
+| `heading-4` | 30/36 | 600 | Service column titles |
 | `heading-6` | 20/28 | 600 | Feature titles, price group titles, prices, form title |
 | `stat` | 60/60 (48 on phones) | 600 | Stat numbers |
 | `title-2` | 18/28 | 600 | FAQ questions |
@@ -136,8 +138,8 @@ Same scale and layout as the shared system: only 0, 2, 4, 8, 12, 16, 24, 32, 40,
 
 | Element | Radius |
 |---|---|
-| Cards, feature cards, price groups, testimonials, form panel, About photo | `rounded-3xl` (24px) |
-| Service caption panel (8px inset), FAQ items, gallery photos, "Included" panel, feature icon chip | `rounded-2xl` (16px) |
+| Service columns, feature cards, price groups, testimonials, form panel, About photo | `rounded-3xl` (24px) |
+| FAQ items, gallery photos, "Included" panel, feature icon chip | `rounded-2xl` (16px) |
 | Buttons | `rounded-xl` (12px) |
 | Inputs | `rounded-lg` (8px) |
 | Nav pill, nav CTA, logo, avatars | `rounded-full` |
@@ -169,8 +171,13 @@ White glass pill (`glass-nav`, `line-glass` border, blur) floating 24px from the
 
 States as in the shared spec: hover brightens the fill, active `scale(0.98)`, focus a 2px `accent` outline with 2px offset, disabled 40%, minimum height 44px.
 
-### Service card
-Full bleed photo, min height 520px, `rounded-3xl`, card shadow. White glass caption: price tag (`caption`, `accent`), title (`heading-4`), description (`body-sm`, `glass-muted`), link text. The photo scales to 1.04 on hover. No "featured" tag on this site.
+### Service column
+The shared service column, dressed by the theme. "Three ways into the water": three columns, 3 across from 1280px wide with 24px gaps, stacked below that with 32px gaps.
+- Each column is one link to its sub page: min height 680px, `rounded-3xl`, card shadow, full bleed photo under `scrim-card`, padding 40px, content at the bottom.
+- Content: title (`heading-4`, `media-ink`), description (`body`, `media-muted`), then a `line-photo` rule with the price on the left and the link text with "→" on the right, both `label-strong` `media-ink`. No "featured" tag on this site.
+- Hover or keyboard focus: the photo scales to 1.04; the `scrim-card` layer lifts off the top of the photo, while the bottom 45%, behind the text, stays as dark as at rest; the link text turns `media-accent` and its "→" nudges 4px right.
+- Press: the column scales to 0.98.
+- Timings and reduced motion as in the shared spec §11.
 
 ### Feature card (Why dive with Passion)
 `card` fill, `line-subtle` border, shadow, `rounded-3xl`, padding 32px, 16px gaps. A 48px `band` chip with a 24px Phosphor icon in `accent`, then the title (`heading-6`) and one or two lines of `body` `ink-muted`.
@@ -231,7 +238,7 @@ Phosphor, Regular weight (Bold for the small check marks). 24px in feature chips
 
 ## 11. Motion
 
-Shared motion: sections rise 32px and fade in once (700ms, `cubic-bezier(0.22, 1, 0.36, 1)`), the tagline reveals word by word, service photos scale on hover, the menu icon morphs. Reduced motion: fades only, tagline shown in full.
+Shared motion: sections rise 32px and fade in once (700ms, `cubic-bezier(0.22, 1, 0.36, 1)`), the tagline reveals word by word, service columns zoom and brighten on hover or keyboard focus and scale to 0.98 when pressed, the menu links fade up 30ms apart (400ms total), the menu icon morphs. Reduced motion: fades only, tagline shown in full.
 
 ---
 

@@ -63,3 +63,55 @@
 
   /* Flat: no card shadow on the dark theme (DESIGN.md §6). */
 }
+
+/*
+ * Editorial layout (home sections, nav and footer laid out like docs/design/mockup-home.png).
+ * Wall to Wall's own type, radius and colors from docs/clients/wall-to-wall/DESIGN.md §2, §3 and §5.
+ */
+:root:has([data-theme="wall-to-wall"]) {
+  /* Display styles map to the heading styles: display-1 → heading-1, display-2 → heading-2, display-3 and display-4 → heading-4. */
+  --display-weight: 600;
+  /* The footer wordmark takes heading-1. */
+  --display-xl-size: 3.75rem;
+  --display-xl-size-sm: 2.25rem;
+  --display-1-size: 3.75rem;
+  --display-1-size-sm: 2.25rem;
+  --display-1-leading-sm: 2.5rem;
+  --display-1-tracking: -0.025em;
+  --display-2-size: 3rem;
+  --display-2-size-sm: 1.875rem;
+  --display-2-leading-sm: 2.25rem;
+  --display-2-tracking: -0.025em;
+  --display-3-size: 1.875rem;
+  --display-3-leading: 2.25rem;
+  --display-4-size: 1.875rem;
+  --display-4-leading: 2.25rem;
+  --title-size: 1.125rem; /* title-2 */
+  --title-weight: 600;
+
+  /* Buttons: primary 12px 24px rounded-xl; nav CTA 8px 16px rounded-full. Photos rounded-3xl. */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-pad-sm-y: 0.5rem;
+  --button-pad-sm-x: 1rem;
+  --radius-button: 0.75rem;
+  --radius-nav-button: 9999px;
+  --radius-media: 1.5rem;
+
+  --container-hero-heading: 680px;
+  --container-hero-sub: 680px;
+
+  --color-scrim-card: rgb(4 16 31 / 0.5); /* same as scrim-hero */
+  --color-glass-bar: rgb(7 23 45 / 0.88); /* glass-form */
+  --color-glass-badge: rgb(7 23 45 / 0.8); /* glass-card */
+  --color-hairline: rgb(242 246 251 / 0.1); /* line */
+  --color-line-nav: rgb(242 246 251 / 0.1); /* line */
+  --color-line-nav-media: rgb(
+    242 246 251 / 0.14
+  ); /* line-glass, over the hero */
+  --color-line-photo: rgb(
+    242 246 251 / 0.22
+  ); /* line-strong: rule inside service images */
+  --color-ink-soft: #dde7f3; /* spray: review quotes, once the client sends some */
+  --color-footer-heading: #f2f6fb; /* footer-ink */
+}

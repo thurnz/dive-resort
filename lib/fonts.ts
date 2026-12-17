@@ -2,6 +2,7 @@ import {
   Barlow,
   Barlow_Condensed,
   Bricolage_Grotesque,
+  Cormorant_Garamond,
   DM_Sans,
   Figtree,
   Fraunces,
@@ -20,6 +21,14 @@ export const manrope = Manrope({
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-manrope",
+});
+
+/** Talim Point display face (headlines, big numbers, quotes and the wordmark). 600 is for the wordmark only. */
+export const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-cormorant",
 });
 
 export const poppins = Poppins({

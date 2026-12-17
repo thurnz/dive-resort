@@ -63,3 +63,55 @@
   --elevation-card:
     0 1px 2px rgb(16 26 94 / 0.05), 0 12px 32px rgb(16 26 94 / 0.08);
 }
+
+/*
+ * Editorial layout (home sections, nav and footer laid out like docs/design/mockup-home.png).
+ * Tropical Divers' own type, radius and colors from docs/clients/tropical-divers/DESIGN.md §2, §3, §5 and §7.
+ */
+:root:has([data-theme="tropical-divers"]) {
+  /* Display styles map to the heading styles: display-1 → heading-1, display-2 → heading-2, display-3 and display-4 → heading-4. */
+  --display-weight: 600;
+  /* The footer wordmark takes heading-2: "Tropical Divers Resort" is long, and at heading-1 it squeezes the footer columns (DESIGN.md §7, Footer). */
+  --display-xl-size: 3rem;
+  --display-xl-size-sm: 2.25rem;
+  --display-1-size: 3.75rem;
+  --display-1-size-sm: 2.25rem;
+  --display-1-leading-sm: 2.5rem;
+  --display-1-tracking: -0.025em;
+  --display-2-size: 3rem;
+  --display-2-size-sm: 1.875rem;
+  --display-2-leading-sm: 2.25rem;
+  --display-2-tracking: -0.025em;
+  --display-3-size: 1.875rem;
+  --display-3-leading: 2.25rem;
+  --display-4-size: 1.875rem;
+  --display-4-leading: 2.25rem;
+  --title-size: 1.125rem; /* title-2 */
+  --title-weight: 600;
+
+  /* Buttons: primary 12px 24px rounded-xl; nav CTA 8px 16px rounded-full. Photos rounded-3xl. */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-pad-sm-y: 0.5rem;
+  --button-pad-sm-x: 1rem;
+  --radius-button: 0.75rem;
+  --radius-nav-button: 9999px;
+  --radius-media: 1.5rem;
+
+  --container-hero-heading: 680px;
+  --container-hero-sub: 680px;
+
+  --color-scrim-card: rgb(12 20 80 / 0.64); /* same as scrim-hero */
+  --color-glass-bar: rgb(255 253 248 / 0.97); /* glass-form: quote bar */
+  --color-glass-badge: rgb(255 253 248 / 0.93); /* glass-card */
+  --color-hairline: rgb(16 26 94 / 0.12); /* line */
+  --color-line-nav: rgb(16 26 94 / 0.12); /* line */
+  --color-line-nav-media: rgb(
+    255 255 255 / 0.12
+  ); /* footer-line: white rule over the hero */
+  --color-line-photo: rgb(
+    255 255 255 / 0.12
+  ); /* footer-line: rule inside service photos */
+  --color-ink-soft: #101a5e; /* ink: review quotes */
+  --color-footer-heading: #fffdf8; /* footer-ink */
+}

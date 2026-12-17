@@ -14,6 +14,7 @@ export function ClientNotFound() {
       primaryAction={shell.primaryAction}
       homeHref={shell.homeHref}
       homeLabel={shell.homeLabel}
+      chrome={shell.chrome}
     />
   );
 }

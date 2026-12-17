@@ -10,16 +10,22 @@ type MobileMenuProps = {
   links: Action[];
   openLabel: string;
   closeLabel: string;
+  /** Text style of the panel links. */
+  linkClassName?: string;
+  /** Color classes for the menu button; defaults to ink with an accent hover. */
+  buttonClassName?: string;
   className?: string;
 };
 
 const PANEL_ID = "mobile-menu";
 
-/** Menu button plus the full height panel. Must render inside the nav pill (see Nav.tsx). */
+/** Menu button plus the full height panel. Must render inside the nav (see Nav.tsx and EditorialNav.tsx). */
 export function MobileMenu({
   links,
   openLabel,
   closeLabel,
+  linkClassName = "heading-4",
+  buttonClassName = "text-ink hover:text-accent",
   className,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -47,7 +53,10 @@ export function MobileMenu({
         aria-controls={PANEL_ID}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
-        className="relative inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-300 ease-out-expo hover:text-accent"
+        className={cn(
+          "relative inline-flex size-11 items-center justify-center rounded-full transition-colors duration-300 ease-out-expo",
+          buttonClassName,
+        )}
       >
         <span
           aria-hidden="true"
@@ -80,10 +89,10 @@ export function MobileMenu({
               <li
                 key={link.href}
                 // Stagger is index based, so the delay is a truly dynamic value.
-                // TODO(design): 6 links × 60ms stagger plus a 300ms fade runs past the 400ms total in DESIGN.md §7.
-                style={{ transitionDelay: open ? `${index * 60}ms` : "0ms" }}
+                // 6 links: 5 × 30ms stagger + 250ms rise ends at 400ms, as in DESIGN.md §7.
+                style={{ transitionDelay: open ? `${index * 30}ms` : "0ms" }}
                 className={cn(
-                  "transition duration-300 ease-out-expo motion-reduce:translate-y-0",
+                  "transition duration-250 ease-out-expo motion-reduce:translate-y-0",
                   open
                     ? "translate-y-0 opacity-100"
                     : "translate-y-6 opacity-0",
@@ -94,7 +103,8 @@ export function MobileMenu({
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "inline-flex min-h-11 items-center heading-4 text-ink transition-colors duration-300 ease-out-expo",
+                    "inline-flex min-h-11 items-center text-ink transition-colors duration-300 ease-out-expo",
+                    linkClassName,
                     !current && "hover:text-accent",
                   )}
                 >

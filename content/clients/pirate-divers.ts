@@ -17,7 +17,7 @@ import type {
 
 const asset = (file: string) => `/clients/pirate-divers/${file}`;
 
-/* The client's photos are 440 × 310px: used only in the small gallery tiles (DESIGN.md §10). */
+/* The client's photos are 440 × 310px: used only in small slots, the gallery tiles and the boats collage detail (DESIGN.md §10). */
 const photos = {
   kittiwake: {
     kind: "photo",
@@ -101,6 +101,7 @@ const email = "info@piratediversgrandcayman.com";
 export const pirateDivers: SiteContent = {
   slug: "pirate-divers",
   status: "client supplied",
+  chrome: "editorial",
   name: "Pirate Divers Grand Cayman",
   shortName: "Pirate Divers",
   title: "Pirate Divers · Small group scuba diving in Grand Cayman",
@@ -145,23 +146,28 @@ export const pirateDivers: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Seven Mile Beach · Grand Cayman",
         headline: ["Small boats.", "Big Cayman walls."],
         subline:
           "Pirate Divers runs guided boat and shore dives all around Grand Cayman, never more than six divers to a trip. We pick you up, set up your gear and rinse it after every dive.",
         proof: {
           text: "6 divers max · A guide on every dive",
-          stars: false,
+          star: false,
         },
         image: placeholders.hero,
       },
     },
     {
-      type: "services",
+      type: "editorialTagline",
       content: {
-        eyebrow: "What we do",
+        lead: "Fewer divers on the boat,",
+        rest: "more time with the cool stuff below it.",
+      },
+    },
+    {
+      type: "editorialServices",
+      content: {
         heading: "Three ways to get wet",
         intro:
           "Wherever the wind blows, one side of the island is sheltered. With a boat on each side, we go where the diving is best that day.",
@@ -197,13 +203,6 @@ export const pirateDivers: SiteContent = {
       },
     },
     {
-      type: "tagline",
-      content: {
-        lead: "Fewer divers on the boat,",
-        rest: "more time with the cool stuff below it.",
-      },
-    },
-    {
       type: "features",
       content: {
         eyebrow: "Why Pirate Divers",
@@ -235,24 +234,20 @@ export const pirateDivers: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
-        eyebrow: "By the numbers",
         heading: "Small by design",
-        headingVisible: true,
         stats: [
           { value: "6", label: "Divers at most on any dive trip" },
           { value: "2", label: "Boats, one on each side of the island" },
           { value: "3", label: "Kittiwake wreck mornings a week" },
           { value: "25+", label: "PADI specialty courses we teach" },
         ],
-        testimonials: [],
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Our boats",
         heading: "Two boats, both sides of the island",
         paragraphs: [
           "Saffron, our 29 ft Dusky, runs the west side from Seven Mile Beach. Her 225 hp outboard gets you from Orange Canyon to the Kittiwake in next to no time, with a padded bow seat for six, full length shade and racks for 18 tanks.",
@@ -260,7 +255,10 @@ export const pirateDivers: SiteContent = {
           "Both carry iced water, snacks and fresh towels. Bring your own drinks if you like.",
         ],
         link: { label: "Meet Saffron and Serenity", href: page("boats") },
-        image: placeholders.boats,
+        mainImage: placeholders.boats,
+        // The client's 440px Saffron photo fits the small detail slot (300px wide on desktop).
+        detailImage: photos.saffron,
+        badge: { label: "Max", value: "6" },
       },
     },
     {
@@ -280,9 +278,15 @@ export const pirateDivers: SiteContent = {
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before you dive with us",
+        help: {
+          before: "Still have a question?",
+          link: { label: "Contact us", href: page("contact") },
+          // Non-breaking spaces keep the phone number on one line.
+          after: `or call ${phone.label.replace(/ /g, "\u00a0")}.`,
+        },
         items: [
           {
             question: "Do I need to be certified?",
@@ -323,16 +327,15 @@ export const pirateDivers: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["Tell us your dates.", "We'll plan the diving."],
         subline:
           "Say what you'd like to do and who's coming. We answer every request personally, with times, pickup and the best trips for your week.",
-        guarantee: "Pickup and drop off from your resort on every trip.",
+        footnote: "Pickup and drop off from your resort on every trip.",
         secondary: {
-          label: `Call ${phone.label}`,
+          label: `Or call ${phone.label}`,
           href: phone.href,
-          icon: "phone",
         },
         image: placeholders.cta,
         form: {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Container } from "./Container";
+import { Container, type ContainerSize } from "./Container";
 import { Reveal } from "./Reveal";
 
 type SectionTone = "page" | "band";
@@ -9,6 +9,7 @@ type SectionProps = {
   id?: string;
   labelledBy?: string;
   tone?: SectionTone;
+  container?: ContainerSize;
   className?: string;
   children: ReactNode;
 };
@@ -23,6 +24,7 @@ export function Section({
   id,
   labelledBy,
   tone = "page",
+  container = "default",
   className,
   children,
 }: SectionProps) {
@@ -32,7 +34,7 @@ export function Section({
       aria-labelledby={labelledBy}
       className={cn("py-16 md:py-24", tones[tone], className)}
     >
-      <Container>
+      <Container size={container}>
         <Reveal>{children}</Reveal>
       </Container>
     </section>

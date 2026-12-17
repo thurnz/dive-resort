@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { Action, PlaceholderPageContent } from "@/content/types";
+import type { Action, Chrome, PlaceholderPageContent } from "@/content/types";
 
 /** What client scoped UI outside the page tree (the branded 404) needs to know. */
 export type ClientShellValue = {
@@ -9,6 +9,7 @@ export type ClientShellValue = {
   homeLabel: string;
   primaryAction: Action;
   notFound: PlaceholderPageContent;
+  chrome: Chrome;
 };
 
 const ClientShellContext = createContext<ClientShellValue | null>(null);

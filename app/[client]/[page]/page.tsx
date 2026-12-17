@@ -53,6 +53,7 @@ export default async function ClientSubPage({
       primaryAction={site.primaryAction}
       homeHref={`/${site.slug}`}
       homeLabel={site.ui.homeLink}
+      chrome={site.chrome}
     />
   );
 }

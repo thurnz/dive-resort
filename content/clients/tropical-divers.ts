@@ -119,6 +119,7 @@ const email = "info@tropicaldiversbonaire.com";
 export const tropicalDivers: SiteContent = {
   slug: "tropical-divers",
   status: "client supplied",
+  chrome: "editorial",
   name: "Tropical Divers Resort",
   shortName: "Tropical Divers",
   title: "Tropical Divers Resort · Dive, drive and stay on Bonaire",
@@ -169,23 +170,28 @@ export const tropicalDivers: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Kralendijk, Bonaire · SSI dive center",
         headline: ["Dive, drive and stay", "on Bonaire."],
         subline:
           "Shore dive Bonaire at your own pace. We pick you up at the airport, hand you the keys to your pickup truck and keep tanks ready around the clock.",
         proof: {
           text: "4.8 out of 5 from 180+ Tripadvisor reviews",
-          stars: true,
+          star: true,
         },
         image: photos.hero,
       },
     },
     {
-      type: "services",
+      type: "editorialTagline",
       content: {
-        eyebrow: "Dive, drive and stay",
+        lead: "Book your flight.",
+        rest: "We'll take care of the rest.",
+      },
+    },
+    {
+      type: "editorialServices",
+      content: {
         heading: "Your whole dive trip, in one place",
         intro:
           "A dive center and resort combined, in a lush tropical garden. Town, restaurants and the ocean are a short stroll away.",
@@ -218,13 +224,6 @@ export const tropicalDivers: SiteContent = {
             image: photos.truck,
           },
         ],
-      },
-    },
-    {
-      type: "tagline",
-      content: {
-        lead: "Book your flight.",
-        rest: "We'll take care of the rest.",
       },
     },
     {
@@ -338,17 +337,21 @@ export const tropicalDivers: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
-        eyebrow: "Guest reviews",
         heading: "What our guests say",
-        headingVisible: true,
         stats: [
           { value: "4.8", label: "Out of 5 on Tripadvisor, from 180+ reviews" },
           { value: "12", label: "Private rooms in a tropical garden" },
           { value: "80+", label: "Shore dive sites on Bonaire" },
           { value: "1 min", label: "To Calabas Reef, our closest dive site" },
         ],
+        featured: {
+          quote:
+            "One of the cleanest accommodations we've ever stayed in, friendly staff, centrally located, and they arranged everything: the room, the rental vehicle, and our diving.",
+          name: "Donna F.",
+          details: ["Tripadvisor"],
+        },
         testimonials: [
           {
             quote:
@@ -362,19 +365,12 @@ export const tropicalDivers: SiteContent = {
             name: "I want to come back",
             details: ["Guest review"],
           },
-          {
-            quote:
-              "One of the cleanest accommodations we've ever stayed in, friendly staff, centrally located, and they arranged everything: the room, the rental vehicle, and our diving.",
-            name: "Donna F.",
-            details: ["Tripadvisor"],
-          },
         ],
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Small and family run",
         heading: "Meet Gerd, Sylvia, Prisca and Roger",
         paragraphs: [
           "Tropical Divers is a small, family run dive resort in Kralendijk. Our owners look after you personally, from your first email to the ride back to the airport.",
@@ -382,7 +378,10 @@ export const tropicalDivers: SiteContent = {
           "And Roger, our resort pup, greets every guest at reception with a wagging tail. We check the luggage to make sure nobody takes him home.",
         ],
         link: { label: "Meet the team", href: page("about") },
-        image: photos.team,
+        mainImage: photos.team,
+        // Also the booking background; there it is decorative, here it has its alt text.
+        detailImage: photos.poolAerial,
+        badge: { label: "Rated", value: "4.8" },
       },
     },
     {
@@ -402,9 +401,15 @@ export const tropicalDivers: SiteContent = {
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before you come to Bonaire",
+        help: {
+          before: "Still have a question?",
+          link: { label: "Contact us", href: page("contact") },
+          // Non-breaking spaces keep the number on one line.
+          after: `or WhatsApp us on ${phone.label.replace(/ /g, "\u00a0")}.`,
+        },
         items: [
           {
             question: "Do I really need a pickup truck?",
@@ -450,18 +455,17 @@ export const tropicalDivers: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["Tell us your dates.", "We'll plan the rest."],
         subline:
           "Sylvia or Prisca will reply with a quote for your room, pickup truck and diving, matched to your dates. In English, Dutch, German or French.",
-        guarantee: "Free airport pickup when you book directly with us.",
+        footnote: "Free airport pickup when you book directly with us.",
         secondary: {
-          label: `WhatsApp ${phone.label}`,
+          label: `Or WhatsApp ${phone.label}`,
           href: whatsapp,
-          icon: "whatsapp",
         },
-        image: photos.poolAerial,
+        image: { ...photos.poolAerial, alt: "" },
         form: {
           kind: "booking",
           title: "Request a quote",

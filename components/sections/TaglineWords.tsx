@@ -1,17 +1,23 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 type TaglineWordsProps = {
   text: string;
+  /** Opacity of words not revealed yet. */
+  dimClassName?: string;
 };
 
 /**
- * Each word goes from 30% to full ink as it crosses a line 60% down the viewport.
+ * Each word goes from dim (30% by default) to full ink as it crosses a line 60% down the viewport.
  * The change is animated as opacity only.
  * Reduced motion: every word shows in full ink.
  */
-export function TaglineWords({ text }: TaglineWordsProps) {
+export function TaglineWords({
+  text,
+  dimClassName = "opacity-30",
+}: TaglineWordsProps) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -41,7 +47,10 @@ export function TaglineWords({ text }: TaglineWordsProps) {
         <span key={index}>
           <span
             data-word=""
-            className="text-ink opacity-30 transition-opacity duration-300 ease-out-expo data-on:opacity-100 motion-reduce:opacity-100"
+            className={cn(
+              "text-ink transition-opacity duration-300 ease-out-expo data-on:opacity-100 motion-reduce:opacity-100",
+              dimClassName,
+            )}
           >
             {word}
           </span>

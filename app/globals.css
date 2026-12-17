@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes/talim-point.css";
 @import "./themes/passion-dive.css";
 @import "./themes/pirate-divers.css";
 @import "./themes/coco-view.css";
@@ -7,45 +8,46 @@
 
 /*
  * Semantic color tokens. Components use these names only; each client theme maps them to its palette.
- * Defaults below are the Talim Point theme: values from DESIGN.md §13, palette names in the comments.
+ * Defaults below are the Talim Point theme: values from DESIGN.md §2 and §13, palette names in the comments.
+ * Talim's fonts are set in app/themes/talim-point.css, because not every theme overrides the font variables.
  * Other themes override the same variables in app/themes/<client>.css. Edit the client's DESIGN.md first.
  */
 @theme {
   /* Solid surfaces */
   --color-page: #04121a; /* abyss */
   --color-band: #071e2a; /* trench */
-  --color-card: #0a1f2b; /* surface */
+  --color-card: #071e2a; /* trench (Talim has no cards) */
   --color-media-fallback: #0a2a3a; /* reef: behind hero and CTA photos */
   --color-footer: #020b10; /* seabed */
 
   /* Text on solid surfaces */
   --color-ink: #f2f7f8; /* foam */
   --color-ink-muted: #9db4bd; /* tide */
-  --color-accent: #5ee6e0; /* lagoon: eyebrows, links, focus ring, prices */
+  --color-accent: #e6c190; /* sand: link hover, focus ring and the functional accents in DESIGN.md §2 */
 
   /* Text on photos (behind a scrim) */
   --color-media-ink: #f2f7f8; /* foam */
   --color-media-muted: #c9dce2; /* mist */
-  --color-media-accent: #5ee6e0; /* lagoon */
+  --color-media-accent: #e6c190; /* sand */
 
   /* Text on glass panels (service card caption, booking form) */
   --color-glass-ink: #f2f7f8; /* foam */
   --color-glass-muted: #c9dce2; /* mist */
 
   /* Form controls */
-  --color-control: #0a1f2b; /* surface */
+  --color-control: #071e2a; /* trench */
   --color-control-ink: #f2f7f8; /* foam */
   --color-control-placeholder: #9db4bd; /* tide */
 
   /* Primary action */
-  --color-action: #ff8a50; /* coral */
-  --color-on-action: #04121a; /* abyss */
-  --color-highlight: #ffc46b; /* sun */
+  --color-action: #e6c190; /* sand */
+  --color-on-action: #04121a; /* on-sand */
+  --color-highlight: #e6c190; /* sand: Talim has one warm color */
 
   /* Footer */
   --color-footer-ink: #f2f7f8; /* foam */
   --color-footer-muted: #9db4bd; /* tide */
-  --color-footer-accent: #5ee6e0; /* lagoon */
+  --color-footer-accent: #e6c190; /* sand */
   --color-footer-line: rgb(255 255 255 / 0.1);
 
   --color-placeholder-1: #0f3446;
@@ -53,8 +55,8 @@
   --color-placeholder-3: #163c4c;
   --color-placeholder-label: #6f9aa8;
 
-  --color-scrim-hero: rgb(4 18 26 / 0.55);
-  --color-scrim-cta: rgb(4 18 26 / 0.6);
+  --color-scrim-hero: rgb(4 18 26 / 0.5);
+  --color-scrim-cta: rgb(4 18 26 / 0.55);
   --color-glass-nav: rgb(4 18 26 / 0.45);
   --color-glass-card: rgb(4 18 26 / 0.7);
   --color-glass-form: rgb(4 18 26 / 0.75);
@@ -64,6 +66,32 @@
   --color-line-glass: rgb(255 255 255 / 0.14);
   --color-line-strong: rgb(255 255 255 / 0.18);
   --color-line-button: rgb(255 255 255 / 0.3);
+
+  /*
+   * Editorial layout (clients with chrome: "editorial"). Defaults are Talim Point, DESIGN.md §2
+   * "Overlays, glass and lines"; editorial themes override them. Only editorial components use these.
+   */
+  --color-scrim-card: rgb(4 18 26 / 0.4);
+  --color-glass-bar: rgb(4 18 26 / 0.7);
+  --color-glass-badge: rgb(4 18 26 / 0.6);
+  --color-hairline: rgb(255 255 255 / 0.12);
+  --color-line-nav: rgb(255 255 255 / 0.14); /* nav rule over the page */
+  --color-line-nav-media: rgb(
+    255 255 255 / 0.14
+  ); /* nav rule over the hero photo */
+  --color-line-photo: rgb(255 255 255 / 0.2);
+  --color-ink-soft: #c9dce2; /* mist: smaller review quotes on solid surfaces */
+  --color-footer-heading: #e6c190; /* sand: footer column headings */
+  /* Nav colors. Over the home hero photo the nav switches to the on-photo colors (see @layer base). */
+  --color-nav-ink: var(--color-ink);
+  --color-nav-muted: var(--color-ink-muted);
+  --color-nav-accent: var(--color-accent);
+  --color-nav-line: var(--color-line-nav);
+
+  /* Editorial radius (Talim: 4px photos and buttons, DESIGN.md §5) */
+  --radius-media: 0.25rem;
+  --radius-button: 0.25rem;
+  --radius-nav-button: 0.25rem;
 
   /* Hero headline text gradient (DESIGN.md §3, "Hero headline treatment") */
   --color-heading-from: #ffffff;
@@ -83,6 +111,10 @@
   --container-site: 1280px;
   --container-hero: 680px; /* DESIGN.md §3: hero headline and subline */
   --container-tagline: 960px; /* DESIGN.md §8: tagline statement */
+  /* Editorial layout (Talim Point, DESIGN.md §4): 1344px including 48px side padding. */
+  --container-editorial: 1344px;
+  --container-hero-heading: 920px; /* editorial hero headline */
+  --container-hero-sub: 560px; /* editorial hero subline */
 }
 
 /*
@@ -193,6 +225,98 @@
   font-weight: 600;
 }
 
+/*
+ * Editorial text styles. Defaults are Talim Point (DESIGN.md §3); editorial themes override the
+ * --display-*, --title-* variables. Display styles use --font-display (Cormorant Garamond for Talim).
+ */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: var(--display-xl-size, 6rem);
+  line-height: 1;
+  font-weight: var(--display-weight, 500);
+  text-wrap: balance;
+}
+@utility display-1 {
+  font-family: var(--font-display);
+  font-size: var(--display-1-size, 4.5rem);
+  line-height: 1;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-1-tracking, -0.01em);
+  text-wrap: balance;
+}
+@utility display-2 {
+  font-family: var(--font-display);
+  font-size: var(--display-2-size, 3.75rem);
+  line-height: 1;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-2-tracking, 0);
+  text-wrap: balance;
+}
+@utility display-3 {
+  font-family: var(--font-display);
+  font-size: var(--display-3-size, 3rem);
+  line-height: var(--display-3-leading, 1);
+  font-weight: var(--display-weight, 500);
+  text-wrap: balance;
+}
+@utility display-4 {
+  font-family: var(--font-display);
+  font-size: var(--display-4-size, 2.25rem);
+  line-height: var(--display-4-leading, 2.5rem);
+  font-weight: var(--display-weight, 500);
+}
+@utility wordmark {
+  font-family: var(--font-logo);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@utility title {
+  font-size: var(--title-size, 1.25rem);
+  line-height: 1.75rem;
+  font-weight: var(--title-weight, 500);
+}
+
+/* Editorial button padding (Talim: 16px 32px and 12px 24px, DESIGN.md §7). Themes set the variables. */
+@utility button-pad {
+  padding-block: var(--button-pad-y, 1rem);
+  padding-inline: var(--button-pad-x, 2rem);
+}
+@utility button-pad-sm {
+  padding-block: var(--button-pad-sm-y, 0.75rem);
+  padding-inline: var(--button-pad-sm-x, 1.5rem);
+}
+@utility link-caps {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* DESIGN.md calls this style `overline`, but Tailwind already has an `overline` utility (text-decoration). */
+@utility overline-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@utility field-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@utility wordmark-sub {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 767px) {
   .heading-1 {
     font-size: 2.25rem;
@@ -205,6 +329,22 @@
   .stat {
     font-size: 3rem;
     line-height: 1;
+  }
+  .display-xl {
+    font-size: var(--display-xl-size-sm, 3.75rem);
+    line-height: 1;
+  }
+  .display-1 {
+    font-size: var(--display-1-size-sm, 3rem);
+    line-height: var(--display-1-leading-sm, 1);
+  }
+  .display-2 {
+    font-size: var(--display-2-size-sm, 2.25rem);
+    line-height: var(--display-2-leading-sm, 2.5rem);
+  }
+  .display-3 {
+    font-size: var(--display-3-size-sm, 1.875rem);
+    line-height: 2.25rem;
   }
 }
 
@@ -232,6 +372,62 @@
 
   summary::-webkit-details-marker {
     display: none;
+  }
+
+  /*
+   * Editorial nav over the home hero photo: on-photo colors, unless its menu panel is open.
+   * The hero marks itself with data-over-media; the nav header comes before <main>.
+   */
+  [data-editorial-nav]:has(~ main [data-over-media]):not(
+      :has([aria-expanded="true"])
+    ) {
+    --color-nav-ink: var(--color-media-ink);
+    --color-nav-muted: var(--color-media-muted);
+    --color-nav-accent: var(--color-media-accent);
+    --color-nav-line: var(--color-line-nav-media);
+  }
+}
+
+/*
+ * FAQ answers grow open and shut (250ms) and fade. Put on <details>; the answer follows the <summary>.
+ * Without ::details-content support they snap, as before. Reduced motion: fade only.
+ */
+@utility disclosure {
+  interpolate-size: allow-keywords;
+
+  /* The answer sits 12px under the question, inside the summary's bottom padding. */
+  & > summary + * {
+    margin-block-start: calc(--spacing(3) * -1);
+  }
+
+  @supports selector(::details-content) {
+    /* The answer's pull up moves onto its box, which clips while it animates. */
+    & > summary + * {
+      margin-block-start: 0;
+    }
+
+    &::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition-property:
+        block-size, margin-block-start, opacity, content-visibility;
+      transition-duration: 250ms;
+      transition-timing-function: var(--ease-out-expo);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      margin-block-start: calc(--spacing(3) * -1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content {
+        transition-property: opacity, content-visibility;
+      }
+    }
   }
 }
 

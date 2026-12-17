@@ -99,7 +99,8 @@ export type Feature = {
 };
 
 export type FeaturesSection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   items: Feature[];
@@ -124,7 +125,8 @@ export type PriceGroup = {
 };
 
 export type PricingSection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   groups: PriceGroup[];
@@ -163,7 +165,8 @@ export type AboutSection = {
 };
 
 export type GallerySection = {
-  eyebrow: string;
+  /** Shown in the standard layout only. */
+  eyebrow?: string;
   heading: string;
   intro: string;
   /** Five images fill the mosaic: the first is the large one. Placeholders stand in until a photo is large enough. */
@@ -178,6 +181,69 @@ export type FaqItem = {
 export type FaqSection = {
   heading: string;
   items: FaqItem[];
+};
+
+/* ------------------------------------------------------ Editorial sections */
+/* The editorial layout (Talim Point, DESIGN.md §7): hairlines and photography instead of cards. */
+
+export type EditorialHero = {
+  /** One entry per line; break where the thought breaks. */
+  headline: string[];
+  subline: string;
+  /** Short proof line next to the primary action. One star only when there is a real rating behind it. */
+  proof?: { text: string; star: boolean };
+  image: ImageSlot;
+};
+
+export type EditorialServicesSection = {
+  heading: string;
+  intro: string;
+  items: Service[];
+};
+
+export type FeaturedTestimonial = Testimonial & {
+  /** 48px round portrait of the guest. Leave out when there is none: the name then stands alone. */
+  avatar?: ImageSlot;
+};
+
+export type EditorialProofSection = {
+  /** Gives the section an accessible name. Shown only when there is no featured review. */
+  heading: string;
+  /** Leave out when the client has no reviews: the heading and stats list then stand alone. */
+  featured?: FeaturedTestimonial;
+  stats: Stat[];
+  /** The smaller reviews below, two columns. */
+  testimonials?: Testimonial[];
+};
+
+export type EditorialAboutSection = {
+  heading: string;
+  paragraphs: string[];
+  link: Action;
+  /** Landscape photo, top right of the collage. */
+  mainImage: ImageSlot;
+  /** Portrait detail photo overlapping it bottom left. */
+  detailImage: ImageSlot;
+  /** Round badge, for example "Est." over "2014". */
+  badge: { label: string; value: string };
+};
+
+export type EditorialFaqSection = {
+  heading: string;
+  /** Help line under the heading: `before`, an inline link, then `after`. */
+  help: { before: string; link: Action; after: string };
+  items: FaqItem[];
+};
+
+export type EditorialCtaSection = {
+  heading: string[];
+  subline: string;
+  /** Footnote under the booking bar, followed by `secondary` as a link. */
+  footnote: string;
+  secondary: Action;
+  image: ImageSlot;
+  /** A booking form renders as the one row bar; an inquiry form as a centered glass panel. */
+  form: CtaFormContent;
 };
 
 /* ------------------------------------------------------------------- Forms */
@@ -277,7 +343,14 @@ export type HomeSection =
   | { type: "about"; content: AboutSection }
   | { type: "gallery"; content: GallerySection }
   | { type: "faq"; content: FaqSection }
-  | { type: "cta"; content: CtaSection };
+  | { type: "cta"; content: CtaSection }
+  | { type: "editorialHero"; content: EditorialHero }
+  | { type: "editorialTagline"; content: Tagline }
+  | { type: "editorialServices"; content: EditorialServicesSection }
+  | { type: "editorialProof"; content: EditorialProofSection }
+  | { type: "editorialAbout"; content: EditorialAboutSection }
+  | { type: "editorialFaq"; content: EditorialFaqSection }
+  | { type: "editorialCta"; content: EditorialCtaSection };
 
 export type FooterColumn = {
   heading: string;
@@ -285,6 +358,7 @@ export type FooterColumn = {
 };
 
 export type FooterContent = {
+  /** Brand name; the editorial footer sets it as a large wordmark. */
   brand: string;
   description: string;
   columns: FooterColumn[];
@@ -303,7 +377,8 @@ export type FooterContent = {
 export type PlaceholderPageContent = {
   title: string;
   description: string;
-  eyebrow: string;
+  /** Shown above the heading in the standard layout. The editorial layout has no eyebrows. */
+  eyebrow?: string;
   heading: string;
   body: string;
 };
@@ -330,9 +405,17 @@ export type BrandAssets = {
   mark: { kind: "waves" } | { kind: "logo"; file: string };
 };
 
+/**
+ * Which nav, footer and sub page layout the client uses. `standard` is the floating pill nav;
+ * `editorial` is the full width ruled nav and wordmark footer (Talim Point, DESIGN.md §7).
+ */
+export type Chrome = "standard" | "editorial";
+
 export type SiteContent = {
   /** URL segment and theme name: /<slug>, data-theme="<slug>". */
   slug: string;
+  /** Defaults to `standard`. */
+  chrome?: Chrome;
   status: ContentStatus;
   name: string;
   shortName: string;
@@ -350,6 +433,8 @@ export type SiteContent = {
      */
     wordmark?: { width: number; height: number };
   };
+  /** Small uppercase line under the name in the editorial nav, for example "Dive resort". */
+  wordmarkSub?: string;
   brand: BrandAssets;
   primaryAction: Action;
   nav: Action[];

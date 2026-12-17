@@ -9,15 +9,19 @@ import {
   type InquiryField,
 } from "@/lib/schemas";
 
-/** The form in the client's home page CTA, if there is one. */
+/** The form in the client's home page CTA (standard or editorial), if there is one. */
 function ctaForm(slug: string) {
   const site = getClient(slug);
-  return site ? findHomeSection(site, "cta")?.content.form : undefined;
+  if (!site) return undefined;
+  return (
+    findHomeSection(site, "cta")?.content.form ??
+    findHomeSection(site, "editorialCta")?.content.form
+  );
 }
 
 /**
  * Demo mode: validates the request with the shared schema and reports success without sending anything.
- * Bound to the client slug in Cta.tsx, so error messages come from that client's content.
+ * Bound to the client slug in Cta.tsx and EditorialCta.tsx, so error messages come from that client's content.
  * TODO(integration): forward valid requests to the resort's booking inbox or system.
  */
 export async function requestAvailability(

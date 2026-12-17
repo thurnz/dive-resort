@@ -20,6 +20,8 @@ export default async function OpengraphImage({ params }: OpengraphImageProps) {
   const site = getClient((await params).client);
   if (!site) notFound();
   const hero = findHomeSection(site, "hero")?.content;
+  const headline = (hero ?? findHomeSection(site, "editorialHero")?.content)
+    ?.headline;
   const { brand } = site;
   const logoSrc = await loadLogo(brand);
 
@@ -44,10 +46,10 @@ export default async function OpengraphImage({ params }: OpengraphImageProps) {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ fontSize: 72, lineHeight: 1, letterSpacing: "-0.02em" }}>
-          {hero ? hero.headline.join(" ") : site.title}
+          {headline ? headline.join(" ") : site.title}
         </div>
         <div style={{ fontSize: 28, color: brand.muted }}>
-          {hero ? hero.eyebrow : site.description}
+          {hero?.eyebrow ?? site.description}
         </div>
       </div>
     </div>,
