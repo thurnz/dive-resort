@@ -117,6 +117,7 @@ const email = "info@walltowalldiving.com";
 export const wallToWall: SiteContent = {
   slug: "wall-to-wall",
   status: "client supplied",
+  chrome: "editorial",
   name: "Wall to Wall Diving",
   shortName: "Wall to Wall",
   title: "Wall to Wall Diving · Small group boat diving in Grand Cayman",
@@ -162,23 +163,28 @@ export const wallToWall: SiteContent = {
 
   home: [
     {
-      type: "hero",
+      type: "editorialHero",
       content: {
-        eyebrow: "Grand Cayman · Since 2001",
         headline: ["Big boats.", "Small groups."],
         subline:
           "Personally guided diving on Grand Cayman's walls, reefs and wrecks, with never more than 8 divers on our custom 36 ft and 32 ft boats. Beginners and expert divers welcome.",
         proof: {
           text: "Free pickup from Seven Mile Beach hotels and condos",
-          stars: false,
+          star: false,
         },
         image: photos.hero,
       },
     },
     {
-      type: "services",
+      type: "editorialTagline",
       content: {
-        eyebrow: "Dive with us",
+        lead: "Uncrowded. Unhurried.",
+        rest: "Unrivaled.",
+      },
+    },
+    {
+      type: "editorialServices",
+      content: {
         heading: "Every side of the island, your way",
         intro:
           "Choose 1, 2 or 3 tank trips to the West, North, South and East walls, learn to dive in a private course, or take a boat for your own group.",
@@ -211,13 +217,6 @@ export const wallToWall: SiteContent = {
             image: photos.tursiops,
           },
         ],
-      },
-    },
-    {
-      type: "tagline",
-      content: {
-        lead: "Uncrowded. Unhurried.",
-        rest: "Unrivaled.",
       },
     },
     {
@@ -348,25 +347,21 @@ export const wallToWall: SiteContent = {
       },
     },
     {
-      type: "socialProof",
+      type: "editorialProof",
       content: {
-        eyebrow: "Small by design",
-        heading: "Wall to Wall in numbers",
-        headingVisible: true,
+        heading: "Small by design",
         stats: [
           { value: "2001", label: "The year Giles and Deanna started" },
           { value: "8", label: "Divers at most on a regular trip" },
           { value: "2", label: "Custom built boats, 36 ft and 32 ft" },
           { value: "234", label: "Moored dive sites around Grand Cayman" },
         ],
-        // TODO(content): add current guest reviews once the client supplies them.
-        testimonials: [],
+        // TODO(content): add a featured review and testimonials once the client supplies current reviews.
       },
     },
     {
-      type: "about",
+      type: "editorialAbout",
       content: {
-        eyebrow: "Our story",
         heading: "A husband and wife dream, since 2001",
         paragraphs: [
           "Giles and Deanna Charlton-Jones met in Grand Cayman while working together at Bob Soto's Diving, and started Wall to Wall Diving in 2001.",
@@ -374,7 +369,9 @@ export const wallToWall: SiteContent = {
           "Giles has been instructing and guiding in Cayman since 1995. Today he dives with Steve, Fredrikke and Matt, a crew who love what they do.",
         ],
         link: { label: "Meet the crew", href: page("crew") },
-        image: photos.giles,
+        mainImage: photos.boatDeck,
+        detailImage: photos.giles,
+        badge: { label: "Since", value: "2001" },
       },
     },
     {
@@ -394,9 +391,15 @@ export const wallToWall: SiteContent = {
       },
     },
     {
-      type: "faq",
+      type: "editorialFaq",
       content: {
         heading: "Before your first dive with us",
+        help: {
+          before: "Still have a question?",
+          link: { label: "Contact us", href: page("contact") },
+          // Non-breaking spaces keep the phone number on one line.
+          after: `or call ${phone.label.replace(/ /g, "\u00a0")}.`,
+        },
         items: [
           {
             question: "Do you pick us up?",
@@ -442,16 +445,15 @@ export const wallToWall: SiteContent = {
       },
     },
     {
-      type: "cta",
+      type: "editorialCta",
       content: {
         heading: ["Jump into", "our world."],
         subline:
           "Tell us your dates and which dives or course you'd like. We'll confirm your trip and send the liability release and medical forms.",
-        guarantee: "Free pickup from Seven Mile Beach hotels and condos.",
+        footnote: "Free pickup from Seven Mile Beach hotels and condos.",
         secondary: {
-          label: `Call ${phone.label}`,
+          label: `Or call ${phone.label}`,
           href: phone.href,
-          icon: "phone",
         },
         image: photos.aerial,
         form: {
