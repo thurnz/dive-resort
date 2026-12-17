@@ -11,13 +11,24 @@ type LogoProps = {
   image?: SiteContent["logo"];
   /** Text color of the name; defaults to ink. */
   className?: string;
+  /** Extra classes for a wide logo's link, such as a plate behind it. */
+  wordmarkClassName?: string;
 };
 
-export function Logo({ name, href, image, className }: LogoProps) {
+export function Logo({
+  name,
+  href,
+  image,
+  className,
+  wordmarkClassName,
+}: LogoProps) {
   // A wide logo that already spells the name stands alone; its alt text names the link.
   if (image?.wordmark) {
     return (
-      <Link href={href} className="inline-flex min-h-11 items-center">
+      <Link
+        href={href}
+        className={cn("inline-flex min-h-11 items-center", wordmarkClassName)}
+      >
         <Image
           src={image.src}
           alt={image.alt}

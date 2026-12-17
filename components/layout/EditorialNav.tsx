@@ -51,6 +51,8 @@ export function EditorialNav({
             href={homeHref}
             image={logo}
             className="text-nav-ink focus-visible:outline-nav-accent"
+            // A wide logo made for light backgrounds sits on a nav glass plate, so it reads over the hero photo.
+            wordmarkClassName="rounded-xl border border-line-glass bg-glass-nav px-3 py-1 backdrop-blur-md focus-visible:outline-nav-accent"
           />
         ) : (
           <Link

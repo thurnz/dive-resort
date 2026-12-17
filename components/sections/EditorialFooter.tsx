@@ -16,7 +16,8 @@ export function EditorialFooter({ content }: EditorialFooterProps) {
       <Container size="editorial">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="lg:shrink-0">
-            <p className="display-xl whitespace-nowrap text-footer-ink">
+            {/* Long names wrap on phones (balanced), and stay on one line from md up. */}
+            <p className="display-xl text-balance text-footer-ink md:whitespace-nowrap">
               {content.brand}
             </p>
             <p className="mt-4 max-w-sm label text-footer-muted">
