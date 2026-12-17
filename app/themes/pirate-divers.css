@@ -64,3 +64,53 @@
 
   /* Flat: no card shadow (DESIGN.md §6). */
 }
+
+/*
+ * Editorial layout (home sections, nav and footer laid out like docs/design/mockup-home.png).
+ * Pirate Divers' own type, radius and colors from docs/clients/pirate-divers/DESIGN.md §2, §3, §5 and §7.
+ */
+:root:has([data-theme="pirate-divers"]) {
+  /* Display styles map to the heading styles: display-1 → heading-1, display-2 → heading-2, display-3 and display-4 → heading-4. */
+  --display-weight: 600;
+  /* The footer wordmark takes heading-1 (DESIGN.md §7, Footer). */
+  --display-xl-size: 3.75rem;
+  --display-xl-size-sm: 2.25rem;
+  --display-1-size: 3.75rem;
+  --display-1-size-sm: 2.25rem;
+  --display-1-leading-sm: 2.5rem;
+  --display-1-tracking: 0;
+  --display-2-size: 3rem;
+  --display-2-size-sm: 1.875rem;
+  --display-2-leading-sm: 2.25rem;
+  --display-2-tracking: 0;
+  --display-3-size: 1.875rem;
+  --display-3-leading: 2.25rem;
+  --display-4-size: 1.875rem;
+  --display-4-leading: 2.25rem;
+  --title-size: 1.125rem; /* title-2 */
+  --title-weight: 600;
+
+  /* Buttons: primary 12px 24px rounded-xl; nav CTA 8px 16px rounded-full. Photos rounded-3xl. */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-pad-sm-y: 0.5rem;
+  --button-pad-sm-x: 1rem;
+  --radius-button: 0.75rem;
+  --radius-nav-button: 9999px;
+  --radius-media: 1.5rem;
+
+  --container-hero-heading: 680px;
+  --container-hero-sub: 680px;
+
+  --color-scrim-card: rgb(18 17 17 / 0.55); /* same as scrim-hero */
+  --color-glass-bar: rgb(18 17 17 / 0.85); /* glass-form */
+  --color-glass-badge: rgb(18 17 17 / 0.75); /* glass-card */
+  --color-hairline: rgb(243 237 226 / 0.1); /* line */
+  --color-line-nav: rgb(243 237 226 / 0.1); /* line */
+  --color-line-nav-media: rgb(243 237 226 / 0.1); /* line, over the hero */
+  --color-line-photo: rgb(
+    243 237 226 / 0.2
+  ); /* line-strong: rule inside service images */
+  --color-ink-soft: #ddd5c8; /* sand: review quotes, if the client ever sends some */
+  --color-footer-heading: #f3ede2; /* footer-ink */
+}

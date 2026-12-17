@@ -50,7 +50,7 @@ Dark theme. Token names are the shared semantic names every theme fills in (`app
 | `media-ink` | `#F3EDE2` (bone) | Headings on photos (CTA), secondary button text |
 | `media-muted` | `#DDD5C8` (sand) | Sublines and proof text on photos |
 | `media-accent` | `#5ED0C9` (shallows) | Hero eyebrow, secondary button hover border |
-| `glass-ink` | `#F3EDE2` | Text on dark glass (service card caption, booking form) |
+| `glass-ink` | `#F3EDE2` | Text on dark glass (booking form) |
 | `glass-muted` | `#D2CABD` | Descriptions and form labels on glass |
 | `control` | `#211E1C` (deck) | Input and select fill |
 | `control-ink` | `#F3EDE2` | Input text |
@@ -66,13 +66,14 @@ Dark theme. Token names are the shared semantic names every theme fills in (`app
 |---|---|---|
 | `scrim-hero` | `rgb(18 17 17 / 0.55)` | Flat layer over the hero photo |
 | `scrim-cta` | `rgb(18 17 17 / 0.65)` | Flat layer over the CTA photo |
+| `scrim-card` | `rgb(18 17 17 / 0.55)` | Layer over service column images (same as `scrim-hero`) |
 | `glass-nav` | `rgb(18 17 17 / 0.6)` | Nav pill, with background blur |
-| `glass-card` | `rgb(18 17 17 / 0.75)` | Service card caption panel |
+| `glass-card` | `rgb(18 17 17 / 0.75)` | Boats collage badge ("Max 6"), set as `glass-badge` |
 | `glass-form` | `rgb(18 17 17 / 0.85)` | Booking form panel |
 | `line-subtle` | `rgb(243 237 226 / 0.08)` | Card borders |
-| `line` | `rgb(243 237 226 / 0.1)` | Dividers |
+| `line` | `rgb(243 237 226 / 0.1)` | Dividers, hairlines in the stats and FAQ lists, the nav rule |
 | `line-glass` | `rgb(243 237 226 / 0.14)` | Glass panel borders |
-| `line-strong` | `rgb(243 237 226 / 0.2)` | Input borders |
+| `line-strong` | `rgb(243 237 226 / 0.2)` | Input borders; the price rule inside service columns (`line-photo`) |
 | `line-button` | `rgb(243 237 226 / 0.35)` | Secondary button border on photos |
 | `heading-from` → `heading-to` | `#FFFFFF` → `#B3AA9D` | Hero heading text gradient, sailcloth to driftwood |
 
@@ -99,11 +100,11 @@ Shared with every theme (`app/globals.css`). Same names, sizes and line heights 
 
 | Style | Size / line height | Font, weight | Use |
 |---|---|---|---|
-| `heading-1` | 60/60 (36/40 on phones) | Display 600 | Hero, tagline, CTA heading, page titles |
+| `heading-1` | 60/60 (36/40 on phones) | Display 600 | Hero, tagline, CTA heading, page titles, footer wordmark |
 | `heading-2` | 48/48 (30/36 on phones) | Display 600 | Section headings |
-| `heading-4` | 30/36 | Display 600 | Service card titles, mobile menu links |
+| `heading-4` | 30/36 | Display 600 | Service column titles, stat values, badge value, mobile menu links |
 | `heading-6` | 20/28 | Barlow 600 | Feature titles, form title |
-| `stat` | 60/60 (48 on phones) | Display 600 | Stat numbers |
+| `stat` | 60/60 (48 on phones) | Display 600 | Not used on Home: the stats list sets values in `heading-4` |
 | `title-2` | 18/28 | Barlow 600 | FAQ questions |
 | `body-lg` | 18/28 | Barlow 400 | Hero and CTA sublines |
 | `body` | 16/24 | Barlow 400 | Body copy |
@@ -124,12 +125,12 @@ Sailcloth to driftwood, left to right, on the text, over the scrimmed photo. Max
 
 ## 4. Spacing and layout
 
-Same scale and layout as the shared system: only 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96px. Container 1280px including 64px side padding (24px on phones). Sections 96px top and bottom (64px on phones).
+Same scale and layout as the shared system: only 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96px. Home follows the shared editorial layout (`docs/design/mockup-home.png`): container 1344px including 48px side padding (24px on phones). Sub pages keep the 1280px container. Sections 96px top and bottom (64px on phones).
 
 ### Grids
-- Services: 3 columns desktop, 2 tablet, 1 phone; 24px gap (16px phone).
+- Services: 3 columns from 1280px wide with 24px gaps, stacked below that with 32px gaps.
 - Why (features): 4 columns desktop, 2 tablet, 1 phone.
-- Stats: 4 columns desktop, 2 below.
+- Stats: heading on the left, the stats list on the right across two thirds of the width from 1024px; stacked below.
 - Gallery: 4 column mosaic on desktop, the lead tile spans 2 columns and 2 rows; 2 columns on phones with the lead tile full width and square.
 
 ---
@@ -138,8 +139,8 @@ Same scale and layout as the shared system: only 0, 2, 4, 8, 12, 16, 24, 32, 40,
 
 | Element | Radius |
 |---|---|
-| Cards, feature cards, form panel, Our boats image | `rounded-3xl` (24px) |
-| Service caption panel (8px inset), FAQ items, gallery tiles, feature icon chip | `rounded-2xl` (16px) |
+| Service columns, feature cards, form panel, boats collage images | `rounded-3xl` (24px) |
+| Gallery tiles, feature icon chip | `rounded-2xl` (16px) |
 | Buttons | `rounded-xl` (12px) |
 | Inputs | `rounded-lg` (8px) |
 | Nav pill, nav CTA, avatars | `rounded-full` |
@@ -159,7 +160,7 @@ Same scale and layout as the shared system: only 0, 2, 4, 8, 12, 16, 24, 32, 40,
 All components are shared; this section lists what Pirate Divers uses and how the theme dresses them.
 
 ### Navigation
-Dark glass pill (`glass-nav`, `line-glass` border, blur) floating 24px from the top. The skull and cutlasses mark in bone (32px, `logo-mark.png`) and "Pirate Divers" in `body-strong`, six links in `label` `ink` (hover `accent`), then the red "Book your dive" pill. Phones: mark, CTA and menu button; the full height menu panel is `page` at 95% with blur and `heading-4` links.
+The shared editorial nav: a full width transparent bar over the hero, padding 24px 48px, bottom rule in `line`. The skull and cutlasses mark in bone (32px, `logo-mark.png`) and "Pirate Divers" in `body-strong` on the left; six links in `label` `ink` (hover `accent`) and the red "Book your dive" pill on the right. Below 640px the pill hides (the hero's button is on the first screen); below 1024px the links move into the full height menu panel, `page` at 95% with blur and `heading-4` links.
 
 ### Buttons
 | Variant | Style |
@@ -171,23 +172,29 @@ Dark glass pill (`glass-nav`, `line-glass` border, blur) floating 24px from the 
 
 States as in the shared spec: hover brightens the fill, active `scale(0.98)`, focus a 2px `accent` outline with 2px offset, disabled 40%, minimum height 44px.
 
-### Service card
-Full bleed image (placeholder until high resolution photos arrive), min height 520px, `rounded-3xl`. Dark glass caption: fact line (`caption`, `accent`), title (`heading-4`), description (`body-sm`, `glass-muted`), link text. The image scales to 1.04 on hover. The fact line holds the trip format, not a price: the client publishes no dive or course prices.
+### Service column
+The shared service column. "Three ways to get wet": a hairline above, heading left and intro right, then three columns.
+- Each column is one link to its sub page: min height 680px, `rounded-3xl`, full bleed image (placeholder until high resolution photos arrive) under `scrim-card`, padding 40px, content at the bottom.
+- Content: title (`heading-4`, `media-ink`), description (`body`, `media-muted`), then a `line-photo` rule with the trip format on the left and the link text with "→" on the right, both `label-strong` `media-ink`. The trip format stands where other clients show a price: the client publishes no dive or course prices.
+- Hover or keyboard focus: the image scales to 1.04; the `scrim-card` layer lifts off the top of the image while the bottom 45%, behind the text, stays as dark as at rest; the link text turns `media-accent` and its "→" nudges 4px right. Press: the column scales to 0.98. Timings as in the shared spec §11.
 
 ### Feature card (Why Pirate Divers)
 `card` fill, `line-subtle` border, `rounded-3xl`, padding 32px, 16px gaps. A 48px `band` chip with a 24px Phosphor icon in `accent`, then the title (`heading-6`) and one or two lines of `body` `ink-muted`.
 
-### Stat
-`stat` number in `ink`, label in `body-sm` `ink-muted`. Only facts from the client: divers per boat, boats, Kittiwake trips a week, PADI specialties. No testimonials: the client's site has none to quote.
+### Stats ("Small by design")
+The shared proof section without reviews: the heading (`heading-2`) on the left, a list of four hairline rows on the right, label in `label` `ink-muted` and value in `heading-4` `ink`. Only facts from the client: divers per boat, boats, Kittiwake trips a week, PADI specialties. No featured review or testimonials: the client's site has none to quote. Add them in the shared layout once the client sends real reviews.
 
-### FAQ item
-`<details>` on `card` with border, `rounded-2xl`. Question `title-2`, answer `body` `ink-muted`, rotating plus icon.
+### Our boats (collage)
+Heading (`heading-2`), three paragraphs in `body` `ink-muted` and the "Meet Saffron and Serenity" link on the left. On the right, the shared collage: a wide placeholder for both boats top right, the client's Saffron photo bottom left with an 8px `band` border, and a round badge on the wide image's left edge: "Max" in `accent` over "6" in `heading-4` `ink`, on `glass-badge` with an `accent` ring. The badge holds their main promise, six divers at most, because the client publishes no founding year.
+
+### FAQ
+Heading (`heading-2`) on the left with a help line under it: "Still have a question? Contact us or call +1 345 324 3271." The phone number never wraps. Questions on the right as a hairline list of `<details>`, the first one open: question `title-2` `ink`, answer `body` `ink-muted`, a plus in `accent` that turns into a minus. Answers open and close as in the shared spec §11.
 
 ### Booking form
-Dark glass panel (`glass-form`), `rounded-3xl`, padding 32px. The shared inquiry form: Name and Email; "I'd like to" (full width); Preferred date (optional) and Group size; Message (optional). Labels in `label` `glass-muted`; inputs `control` fill with `line-strong` border. Errors inline under the field with the border in `action`. Success replaces the form: "Thanks, Sam. We'll reply to sam@example.com to confirm times and pickup."
+On the CTA photo: the heading, subline and footnote ("Pickup and drop off from your resort on every trip. · Or call +1 345 324 3271") on the left and the form panel on the right from 1024px; stacked and centered below that, with the footnote under the form. Dark glass panel (`glass-form`), `rounded-3xl`, padding 32px. The shared inquiry form: Name and Email; "I'd like to" (full width); Preferred date (optional) and Group size; Message (optional). Labels in `label` `glass-muted`; inputs `control` fill with `line-strong` border. Errors inline under the field with the border in `action`. Success replaces the form: "Thanks, Sam. We'll reply to sam@example.com to confirm times and pickup."
 
 ### Footer
-`footer` black, `footer-ink` headings, `footer-muted` links (hover `footer-accent`). Columns: brand line, Dive, Pirate Divers, Visit us (address, phone, email). Bottom row: copyright; privacy and social links.
+The shared editorial footer: "Pirate Divers" as a large wordmark (`heading-1`) with the brand line under it. `footer` black, `footer-ink` headings, `footer-muted` links (hover `footer-accent`). Columns: brand line, Dive, Pirate Divers, Visit us (address, phone, email). Bottom row: copyright; privacy and social links.
 
 ---
 
@@ -195,16 +202,16 @@ Dark glass panel (`glass-form`), `rounded-3xl`, padding 32px. The shared inquiry
 
 | # | Section | Background | Notes |
 |---|---|---|---|
-| 1 | Hero | Placeholder (then photo) + `scrim-hero` | Eyebrow, two line heading, subline, primary CTA, "6 divers max" proof line |
-| 2 | Services | `page` | "Three ways to get wet": dive trips, PADI training, Stingray City and island trips |
-| 3 | Tagline | `page` | "Fewer divers on the boat, / more time with the cool stuff below it." Word by word reveal |
-| 4 | Why (features) | `band` | Four reasons from their home and Cayman Diving pages |
-| 5 | Stats | `page` | Visible heading "Small by design", four stats, no testimonials |
-| 6 | Our boats (about) | `band` | Saffron and Serenity, from their Boats page |
-| 7 | Gallery | `page` | Lead placeholder plus four client photos |
+| 1 | Hero | Placeholder (then photo) + `scrim-hero` | Two line heading, subline, primary CTA, "6 divers max" proof line. No eyebrow in the editorial hero |
+| 2 | Tagline | `page` | "Fewer divers on the boat, / more time with the cool stuff below it." Word by word reveal |
+| 3 | Services | `page` | "Three ways to get wet": dive trips, PADI training, Stingray City and island trips, as tall service columns |
+| 4 | Why (features) | `band` | Four reasons from their home and Cayman Diving pages. Not in the mockup; kept from the client's content |
+| 5 | Stats | `page` | "Small by design": heading left, four stats right, no reviews |
+| 6 | Our boats (collage) | `band` | Saffron and Serenity, from their Boats page; "Max 6" badge |
+| 7 | Gallery | `page` | Lead placeholder plus four client photos. Not in the mockup; kept from the client's content |
 | 8 | FAQ | `page` | Seven questions answered from their site, charter prices included |
-| 9 | Book your dive (CTA) | Placeholder (then photo) + `scrim-cta` | Booking form; phone as the quieter option |
-| 10 | Footer | `footer` | |
+| 9 | Book your dive (CTA) | Placeholder (then photo) + `scrim-cta` | Headline left, booking form right; phone as the quieter option |
+| 10 | Footer | `footer` | Editorial footer with the large wordmark |
 
 No pricing section: the only prices on their site are private charters ($500 half day, $900 full day), which sit in the FAQ. Add a pricing section once the client sends dive and course prices.
 
@@ -219,7 +226,7 @@ Phosphor, Regular weight (Bold for small check marks). 24px in feature chips, 20
 ## 10. Imagery
 
 - Only the client's own photos, stored in `public/clients/pirate-divers/`. Never stock photos of identifiable people.
-- The client's photos top out at 440 × 310px. Use them only where they render at or below that size: the four small gallery tiles. Never upscale them into the hero, service cards, Our boats or the CTA.
+- The client's photos top out at 440 × 310px. Use them only where they render at or below that size: the four small gallery tiles and the small detail photo in the boats collage (Saffron, about 300px wide on desktop). Never upscale them into the hero, the service columns, the collage's wide image or the CTA.
 - Every larger slot is a placeholder that says which photo belongs there, marked `TODO(asset)`.
 - Collages, tilted snapshots and cut outs from the old site are not reused.
 - The logo mark is the skull and cutlasses from their logo, recolored bone, with the "Pirate Divers / Grand Cayman" lettering removed so it reads at 32px.
@@ -229,7 +236,7 @@ Phosphor, Regular weight (Bold for small check marks). 24px in feature chips, 20
 
 ## 11. Motion
 
-Shared motion: sections rise 32px and fade in once (700ms, `cubic-bezier(0.22, 1, 0.36, 1)`), the tagline reveals word by word, service images scale on hover, the menu icon morphs. Reduced motion: fades only, tagline shown in full.
+Shared motion: sections rise 32px and fade in once (700ms, `cubic-bezier(0.22, 1, 0.36, 1)`), the tagline reveals word by word, service columns zoom and brighten on hover or keyboard focus and scale to 0.98 when pressed, FAQ answers open and close, the menu links fade up 30ms apart (400ms total), the menu icon morphs. Reduced motion: fades only, tagline shown in full.
 
 ---
 

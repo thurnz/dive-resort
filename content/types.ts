@@ -207,12 +207,13 @@ export type FeaturedTestimonial = Testimonial & {
 };
 
 export type EditorialProofSection = {
-  /** Not shown; gives the section an accessible name. */
+  /** Gives the section an accessible name. Shown only when there is no featured review. */
   heading: string;
-  featured: FeaturedTestimonial;
+  /** Leave out when the client has no reviews: the heading and stats list then stand alone. */
+  featured?: FeaturedTestimonial;
   stats: Stat[];
   /** The smaller reviews below, two columns. */
-  testimonials: Testimonial[];
+  testimonials?: Testimonial[];
 };
 
 export type EditorialAboutSection = {
