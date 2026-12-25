@@ -15,6 +15,7 @@ type MediaProps = {
 
 const focusClasses: Record<ImageFocus, string> = {
   center: "object-center",
+  "center-right": "object-center-right",
   top: "object-top",
   bottom: "object-bottom",
   left: "object-left",

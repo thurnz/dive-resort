@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/content/types";
 import { cocoView } from "./coco-view";
+import { malapascua } from "./malapascua";
 import { passionDive } from "./passion-dive";
 import { pirateDivers } from "./pirate-divers";
 import { talimPoint } from "./talim-point";
@@ -14,6 +15,7 @@ export const clients = {
   "coco-view": cocoView,
   "tropical-divers": tropicalDivers,
   "wall-to-wall": wallToWall,
+  malapascua,
 } satisfies Record<string, SiteContent>;
 
 export type ClientSlug = keyof typeof clients;

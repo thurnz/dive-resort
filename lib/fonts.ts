@@ -1,4 +1,5 @@
 import {
+  Archivo,
   Barlow,
   Barlow_Condensed,
   Bricolage_Grotesque,
@@ -96,4 +97,12 @@ export const sora = Sora({
   weight: ["600"],
   display: "swap",
   variable: "--font-sora",
+});
+
+/** Malapascua Exotic: one family for everything. 700 is for display styles only. */
+export const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-archivo",
 });

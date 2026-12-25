@@ -58,9 +58,16 @@ clients:
     primary_action: Reserve your dive
     content_status: client supplied            # from their public site, 2026-12-15
     pages: [diving, courses, charters, rental, boats, rates, dive-sites, crew, contact, terms, privacy]  # placeholders
+  - slug: malapascua                           # /malapascua
+    status: mockup to code                     # home page only so far
+    design_spec: ./docs/clients/malapascua/DESIGN.md
+    design_source: https://www.malapascua.net/   # redesign of their live site
+    primary_action: Book your stay
+    content_status: client supplied            # from their public site, 2026-12-25
+    pages: [diving, dive-rates, go-pro, rooms, restaurant-bar, getting-here, attractions, about, contact, privacy]  # placeholders
 notes: >
   Talim Point prices, stats, names and reviews are sample content. Passion Dive,
-  Pirate Divers, CoCo View, Tropical Divers and Wall to Wall facts come from the clients' public sites;
+  Pirate Divers, CoCo View, Tropical Divers, Wall to Wall and Malapascua Exotic facts come from the clients' public sites;
   have them confirm before go live. Tropical Divers' two seasonal offers expire 2026-12-31. Pirate Divers' photos are 440px wide, so large slots are placeholders.
   Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```

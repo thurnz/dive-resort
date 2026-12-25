@@ -21,7 +21,8 @@ export type PlaceholderImage = {
 };
 
 /** Which part of the photo stays in frame when it is cropped. */
-export type ImageFocus = "center" | "top" | "bottom" | "left" | "right";
+export type ImageFocus =
+  "center" | "center-right" | "top" | "bottom" | "left" | "right";
 
 export type PhotoImage = {
   kind: "photo";

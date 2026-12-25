@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { demoIndex } from "@/content/demos";
 import {
+  archivo,
   barlow,
   barlowCondensed,
   bricolage,
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable} ${figtree.variable} ${bricolage.variable} ${cormorant.variable} ${sourceSans.variable} ${sora.variable}`}
+      className={`${manrope.variable} ${poppins.variable} ${barlow.variable} ${barlowCondensed.variable} ${dmSans.variable} ${fraunces.variable} ${figtree.variable} ${bricolage.variable} ${cormorant.variable} ${sourceSans.variable} ${sora.variable} ${archivo.variable}`}
       // globals.css smooth scrolls anchor links; this lets Next.js skip it on route changes.
       data-scroll-behavior="smooth"
     >
