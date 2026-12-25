@@ -65,9 +65,16 @@ clients:
     primary_action: Book your stay
     content_status: client supplied            # from their public site, 2026-12-25
     pages: [diving, dive-rates, go-pro, rooms, restaurant-bar, getting-here, attractions, about, contact, privacy]  # placeholders
+  - slug: cebu-seaview                         # /cebu-seaview
+    status: mockup to code                     # home page only so far
+    design_spec: ./docs/clients/cebu-seaview/DESIGN.md
+    design_source: https://cebu-seaview.com/   # redesign of their live site
+    primary_action: Make a reservation
+    content_status: client supplied            # from their public site, 2026-12-25
+    pages: [rooms, diving, courses, dining, rates, leisure, about, contact, booking-policy, privacy]  # placeholders
 notes: >
   Talim Point prices, stats, names and reviews are sample content. Passion Dive,
-  Pirate Divers, CoCo View, Tropical Divers, Wall to Wall and Malapascua Exotic facts come from the clients' public sites;
+  Pirate Divers, CoCo View, Tropical Divers, Wall to Wall, Malapascua Exotic and Cebu Seaview facts come from the clients' public sites;
   have them confirm before go live. Tropical Divers' two seasonal offers expire 2026-12-31. Pirate Divers' photos are 440px wide, so large slots are placeholders.
   Each client's visuals follow its own design_spec; themes live in app/themes/.
 ```

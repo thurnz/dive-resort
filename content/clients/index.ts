@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/content/types";
+import { cebuSeaview } from "./cebu-seaview";
 import { cocoView } from "./coco-view";
 import { malapascua } from "./malapascua";
 import { passionDive } from "./passion-dive";
@@ -16,6 +17,7 @@ export const clients = {
   "tropical-divers": tropicalDivers,
   "wall-to-wall": wallToWall,
   malapascua,
+  "cebu-seaview": cebuSeaview,
 } satisfies Record<string, SiteContent>;
 
 export type ClientSlug = keyof typeof clients;

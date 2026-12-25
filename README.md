@@ -11,10 +11,11 @@ Website demos for dive centers and resorts. Every client runs on the same compon
 | Tropical Divers Resort, Bonaire | `/tropical-divers` | From the client's public site | Request a quote |
 | Wall to Wall Diving, Grand Cayman | `/wall-to-wall` | From the client's public site | Reserve your dive |
 | Malapascua Exotic, Malapascua, Cebu | `/malapascua` | From the client's public site | Book your stay |
+| Cebu Seaview, Moalboal, Cebu | `/cebu-seaview` | From the client's public site | Make a reservation |
 
 `/` lists the demos. Everything is `noindex`.
 
-> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file. Tropical Divers' facts come from tropicaldiversbonaire.com (read 2026-12-15); its two seasonal offers can only be booked until 2026-12-31, and the facts that disagree across their pages are listed at the top of its content file. Wall to Wall's facts come from walltowalldiving.com (read 2026-12-15); its Rates page and Reservation form disagree on prices (listed at the top of its content file), and it has no reviews until the client supplies current ones. Malapascua Exotic's facts come from malapascua.net (read 2026-12-25); the founding year and some fees disagree across their pages (listed at the top of its content file), and room rates and reviews are still missing.
+> **Check the content before anything goes live.** Talim Point's prices, stats, names, reviews and contact details are placeholders; values that must never ship as they are look like `{{placeholder}}`. Passion Dive's facts were taken from passiondivecenter.com on 2026-12-15 and need the client's confirmation. Pirate Divers' facts come from piratediversgrandcayman.com (read 2026-12-15, last updated 2014); confirm they still apply, and replace the `TODO(asset)` placeholders with high resolution photos. CoCo View's facts come from cocoviewresort.com (read 2026-12-15); a few disagree across their own pages, listed at the top of its content file. Tropical Divers' facts come from tropicaldiversbonaire.com (read 2026-12-15); its two seasonal offers can only be booked until 2026-12-31, and the facts that disagree across their pages are listed at the top of its content file. Wall to Wall's facts come from walltowalldiving.com (read 2026-12-15); its Rates page and Reservation form disagree on prices (listed at the top of its content file), and it has no reviews until the client supplies current ones. Malapascua Exotic's facts come from malapascua.net (read 2026-12-25); the founding year and some fees disagree across their pages (listed at the top of its content file), and room rates and reviews are still missing. Cebu Seaview's facts come from cebu-seaview.com (read 2026-12-25); its rates are valid until 2027-09-30, and open points are listed at the top of its content file.
 
 ## Stack
 
@@ -79,6 +80,8 @@ Each client gets a home page at `/<slug>` and placeholder sub pages at `/<slug>/
 | `/wall-to-wall/diving`, `courses`, `charters`, `rental`, `boats`, `rates`, `dive-sites`, `crew`, `contact`, `terms`, `privacy` | Placeholder pages |
 | `/malapascua` | Hero, tagline, services, why us, rates, stats, story, gallery, FAQ, booking CTA |
 | `/malapascua/diving`, `dive-rates`, `go-pro`, `rooms`, `restaurant-bar`, `getting-here`, `attractions`, `about`, `contact`, `privacy` | Placeholder pages |
+| `/cebu-seaview` | Hero, tagline, services, why us, rates, reviews, about, gallery, FAQ, booking CTA |
+| `/cebu-seaview/rooms`, `diving`, `courses`, `dining`, `rates`, `leisure`, `about`, `contact`, `booking-policy`, `privacy` | Placeholder pages |
 
 ## Project structure
 
@@ -129,6 +132,7 @@ The routes, sub pages, icons and Open Graph image follow from the config.
 - [`docs/clients/tropical-divers/DESIGN.md`](docs/clients/tropical-divers/DESIGN.md) is Tropical Divers' visual spec.
 - [`docs/clients/wall-to-wall/DESIGN.md`](docs/clients/wall-to-wall/DESIGN.md) is Wall to Wall's visual spec.
 - [`docs/clients/malapascua/DESIGN.md`](docs/clients/malapascua/DESIGN.md) is Malapascua Exotic's visual spec.
+- [`docs/clients/cebu-seaview/DESIGN.md`](docs/clients/cebu-seaview/DESIGN.md) is Cebu Seaview's visual spec.
 - Components use semantic color tokens (`page`, `ink`, `accent`, `action`, …). Each DESIGN.md maps its palette to them; the values live in `app/globals.css` (defaults, Talim Point) and `app/themes/`.
 
 ## Contributing

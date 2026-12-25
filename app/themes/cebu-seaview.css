@@ -1,0 +1,111 @@
+/*
+ * Cebu Seaview theme: sunset side, light. Values from docs/clients/cebu-seaview/DESIGN.md §2, §3 and §6.
+ * Overrides the semantic tokens defined in app/globals.css. Set on :root (through :has) so the
+ * page background, overscroll area, scrollbars and form controls all follow the theme.
+ */
+:root:has([data-theme="cebu-seaview"]) {
+  color-scheme: light;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --display-tracking: -0.02em;
+
+  --color-page: #fffdfb; /* linen */
+  --color-band: #fdf0e3; /* afterglow */
+  --color-card: #ffffff; /* white */
+  --color-media-fallback: #1f6f74; /* reef flat */
+  --color-footer: #122130; /* nightfall */
+
+  --color-ink: #17293b; /* deep navy */
+  --color-ink-muted: #50606f; /* slate */
+  --color-accent: #a84508; /* ember */
+
+  --color-media-ink: #ffffff;
+  --color-media-muted: #f3ede6; /* sea haze */
+  --color-media-accent: #ffc678; /* low sun */
+
+  --color-glass-ink: #17293b;
+  --color-glass-muted: #50606f;
+
+  --color-control: #ffffff;
+  --color-control-ink: #17293b;
+  --color-control-placeholder: #687582;
+
+  --color-action: #ff9d1e; /* seaview sun */
+  --color-on-action: #17293b; /* deep navy */
+  --color-highlight: #ffc678; /* low sun */
+
+  --color-footer-ink: #fffdfb;
+  --color-footer-muted: #b3c0cc;
+  --color-footer-accent: #ffc678; /* low sun */
+  --color-footer-line: rgb(255 255 255 / 0.12);
+
+  --color-placeholder-1: #fbe7d3;
+  --color-placeholder-2: #f8e0c7;
+  --color-placeholder-3: #f5d9bc;
+  --color-placeholder-label: #7a4a22;
+
+  --color-scrim-hero: rgb(12 32 46 / 0.52);
+  --color-scrim-cta: rgb(12 32 46 / 0.4);
+  --color-glass-nav: rgb(255 253 251 / 0.94);
+  --color-glass-card: rgb(255 253 251 / 0.95);
+  --color-glass-form: rgb(255 253 251 / 0.97);
+
+  --color-line-subtle: rgb(23 41 59 / 0.08);
+  --color-line: rgb(23 41 59 / 0.12);
+  --color-line-glass: rgb(23 41 59 / 0.1);
+  --color-line-strong: rgb(23 41 59 / 0.24);
+  --color-line-button: rgb(255 255 255 / 0.6);
+
+  --color-heading-from: #ffffff;
+  --color-heading-to: #ffd9a3; /* sunlit */
+
+  --elevation-card:
+    0 1px 2px rgb(23 41 59 / 0.05), 0 12px 32px rgb(120 70 20 / 0.08);
+}
+
+/*
+ * Editorial layout (home sections, nav and footer laid out like docs/design/mockup-home.png).
+ * Cebu Seaview's own type, radius and colors from docs/clients/cebu-seaview/DESIGN.md §2, §3 and §5.
+ */
+:root:has([data-theme="cebu-seaview"]) {
+  /* Display styles map to the heading styles: display-1 → heading-1, display-2 → heading-2, display-3 and display-4 → heading-4. */
+  --display-weight: 600;
+  --display-xl-size: 3.75rem;
+  --display-xl-size-sm: 2.25rem;
+  --display-1-size: 3.75rem;
+  --display-1-size-sm: 2.25rem;
+  --display-1-leading-sm: 2.5rem;
+  --display-1-tracking: -0.02em;
+  --display-2-size: 3rem;
+  --display-2-size-sm: 1.875rem;
+  --display-2-leading-sm: 2.25rem;
+  --display-2-tracking: -0.02em;
+  --display-3-size: 1.875rem;
+  --display-3-leading: 2.25rem;
+  --display-4-size: 1.875rem;
+  --display-4-leading: 2.25rem;
+  --title-size: 1.125rem; /* title-2 */
+  --title-weight: 600;
+
+  /* Buttons: primary 12px 24px and nav CTA 8px 16px, both rounded-full like the sun in the logo. Photos rounded-3xl. */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-pad-sm-y: 0.5rem;
+  --button-pad-sm-x: 1rem;
+  --radius-button: 9999px;
+  --radius-nav-button: 9999px;
+  --radius-media: 1.5rem;
+
+  --container-hero-heading: 680px;
+  --container-hero-sub: 560px;
+
+  --color-scrim-card: rgb(12 32 46 / 0.58);
+  --color-glass-bar: rgb(255 253 251 / 0.97); /* glass-form: booking bar */
+  --color-glass-badge: rgb(255 253 251 / 0.95); /* glass-card */
+  --color-hairline: rgb(23 41 59 / 0.12); /* line */
+  --color-line-nav: rgb(23 41 59 / 0.12); /* line */
+  --color-line-nav-media: rgb(255 255 255 / 0.3); /* rule over the hero */
+  --color-line-photo: rgb(255 255 255 / 0.3); /* rule inside service photos */
+  --color-ink-soft: #17293b; /* ink: review quotes */
+  --color-footer-heading: #fffdfb; /* footer-ink */
+}

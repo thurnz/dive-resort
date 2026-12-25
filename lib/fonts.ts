@@ -8,6 +8,7 @@ import {
   Figtree,
   Fraunces,
   Manrope,
+  Outfit,
   Poppins,
   Sora,
   Source_Sans_3,
@@ -105,4 +106,12 @@ export const archivo = Archivo({
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-archivo",
+});
+
+/** Cebu Seaview: one family for everything. */
+export const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-outfit",
 });

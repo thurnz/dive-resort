@@ -6,6 +6,7 @@
 @import "./themes/tropical-divers.css";
 @import "./themes/wall-to-wall.css";
 @import "./themes/malapascua.css";
+@import "./themes/cebu-seaview.css";
 
 /*
  * Semantic color tokens. Components use these names only; each client theme maps them to its palette.
